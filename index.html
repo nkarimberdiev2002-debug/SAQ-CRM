@@ -84,12 +84,13 @@
       body { padding-bottom: 32px; }
     }
 
-    body.lock-scroll { overflow: hidden; }
-
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      line-height: 1.15;
+    body.lock-scroll {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -266,15 +267,20 @@
       background: linear-gradient(135deg, #231D15, #171410);
       border: 1px solid var(--gold);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 12px 14px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       opacity: 0;
       pointer-events: none;
       transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+    }
+    .live-alert > div {
+      flex: 1 1 180px;
+      min-width: 0;
     }
     .live-alert.show {
       transform: translate(-50%, 0);
@@ -289,19 +295,19 @@
       left: 50%;
       transform: translate(-50%, 24px);
       z-index: 260;
-      padding: 11px 18px;
-      border-radius: 999px;
+      padding: 10px 16px;
+      border-radius: 14px;
       background: var(--surface-3);
       border: 1px solid var(--border-strong);
       color: var(--text);
       font-size: 13px;
       font-weight: 500;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.35;
       max-width: calc(100% - 28px);
-      overflow: hidden;
-      text-overflow: ellipsis;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -311,11 +317,15 @@
        TOP HEADER & DESKTOP NAVIGATION
        ========================================================================= */
     .topbar {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: 100%;
       z-index: 90;
       padding-top: var(--safe-top);
-      background: rgba(13, 12, 11, 0.9);
+      background: rgba(13, 12, 11, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -325,69 +335,60 @@
       max-width: 1320px;
       margin: 0 auto;
       height: var(--header-h);
-      padding: 0 clamp(12px, 3vw, 28px);
+      padding: 0 clamp(10px, 3vw, 28px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       min-width: 0;
     }
 
     .brand-block {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
     }
     .brand-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
+      font-size: clamp(20px, 5vw, 24px);
       letter-spacing: 0.14em;
       color: var(--gold-light);
       line-height: 1;
+      flex-shrink: 0;
     }
     .conn-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 5px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--surface-1);
       color: var(--muted);
       white-space: nowrap;
+      max-width: 124px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .conn-pill #connLabel {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .conn-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
+      flex-shrink: 0;
       background: var(--st-new);
     }
     .conn-pill.live .conn-dot { background: var(--st-confirmed); }
     .conn-pill.live { color: #9EDBB9; border-color: rgba(95, 168, 130, 0.35); }
-
-    .desktop-tabs {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-1);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .desktop-tab {
-      min-height: 36px;
-      padding: 6px 14px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
+    .conn-pill.err { color: #EEA0A0; border-color: rgba(217, 115, 115, 0.45); }
+    .conn-pill.err .conn-dot { background: var(--st-cancelled); }
       align-items: center;
       gap: 7px;
       transition: all 0.2s ease;
@@ -415,20 +416,23 @@
        ========================================================================= */
     .app-main {
       max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
-      padding: 18px clamp(12px, 3vw, 28px) 28px;
+      padding: calc(var(--header-h) + var(--safe-top) + 14px) clamp(12px, 3vw, 28px) 28px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
+      min-width: 0;
     }
 
-    .view-panel { display: none; flex-direction: column; gap: 18px; }
+    .view-panel { display: none; flex-direction: column; gap: 16px; min-width: 0; max-width: 100%; }
     .view-panel.active { display: flex; }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
+      width: 100%;
     }
     @media (min-width: 760px) {
       .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -438,30 +442,101 @@
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 12px 12px;
       min-width: 0;
+      overflow: hidden;
+    }
+    @media (min-width: 760px) {
+      .kpi-card { padding: 14px 16px; }
     }
     .kpi-card.highlight {
       border-color: rgba(229, 184, 105, 0.45);
       background: linear-gradient(180deg, rgba(229, 184, 105, 0.08), var(--surface-1));
     }
     .kpi-label {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
+      min-width: 0;
+    }
+    .kpi-label span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .kpi-val {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(24px, 4vw, 32px);
+      font-size: clamp(19px, 5vw, 32px);
       font-weight: 600;
       color: var(--text);
       line-height: 1.1;
+      overflow-wrap: anywhere;
     }
     .kpi-card.highlight .kpi-val { color: var(--st-new); }
+
+    /* Compact "Free Today" strip inside Bookings tab */
+    .today-avail-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .today-avail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .today-avail-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .today-avail-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      max-width: 100%;
+    }
+    .today-avail-strip::-webkit-scrollbar { display: none; }
+    .mini-cabin-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease;
+    }
+    .mini-cabin-pill:hover { border-color: var(--gold); }
+    .mini-cabin-pill.free { border-color: rgba(95, 168, 130, 0.42); }
+    .mini-cabin-pill.partial { border-color: rgba(229, 184, 105, 0.42); }
+    .mini-cabin-pill.full { border-color: rgba(217, 115, 115, 0.42); }
+    .mini-cabin-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .mini-cabin-stat { font-size: 10.5px; color: var(--muted); }
+    .mini-cabin-pill.free .mini-cabin-stat { color: #84CFA7; }
+    .mini-cabin-pill.partial .mini-cabin-stat { color: #E5B869; }
+    .mini-cabin-pill.full .mini-cabin-stat { color: #EEA0A0; }
 
     /* =========================================================================
        FILTERS & BOOKINGS LIST
@@ -620,7 +695,27 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px 12px;
+      min-width: 0;
+    }
+    .b-main > div { min-width: 0; }
+    .b-cabin {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--text);
+      line-height: 1.1;
+      overflow-wrap: break-word;
+    }
+    .b-when {
+      font-size: 12.5px;
+      color: var(--gold-light);
+      margin-top: 3px;
+    }
+    .b-money {
+      text-align: left;
+    }
+    @media (min-width: 420px) {
+      .b-money { text-align: right; }
     }
     .b-cabin {
       font-family: 'Cormorant Garamond', serif;
@@ -666,6 +761,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      overflow-wrap: anywhere;
     }
     .b-extras strong { color: #D7CFC3; font-weight: 500; }
 
@@ -676,8 +772,7 @@
       padding-top: 8px;
       border-top: 1px solid rgba(212, 181, 141, 0.1);
     }
-    .b-actions .btn { flex: 1 1 auto; }
-
+    .b-actions .btn { flex: 1 1 120px; min-width: 0; }
     .empty-state {
       text-align: center;
       padding: 48px 20px;
@@ -688,95 +783,425 @@
     }
 
     /* =========================================================================
-       SCHEDULE / SHAKHMATKA VIEW
+       AVAILABILITY & SCHEDULE (SHAKHMATKA + MONTH CALENDAR + TIMELINE)
        ========================================================================= */
     .date-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 12px;
+      min-width: 0;
+    }
+    @media (min-width: 780px) {
+      .date-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+      }
     }
     .date-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
     }
+    @media (min-width: 780px) { .date-nav { width: auto; } }
     .date-input-clean {
-      min-height: 40px;
-      padding: 6px 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 42px;
+      padding: 6px 10px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--text);
       font-size: 16px;
+      display: block;
       color-scheme: dark;
     }
-
-    .schedule-list {
+    .date-bar-actions {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .cabin-row {
+    /* 14-day quick horizontal strip */
+    .sched-date-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding: 2px 0 4px;
+      width: 100%;
+      max-width: 100%;
+    }
+    .sched-date-strip::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .day-pill:hover { border-color: var(--border-strong); }
+    .day-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0D0C0B;
+    }
+    .day-pill-wd {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .day-pill-num {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .day-pill-dot-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      margin-top: 2px;
+      color: #84CFA7;
+    }
+    .day-pill-dot-row.partial { color: #E5B869; }
+    .day-pill-dot-row.busy { color: #EEA0A0; }
+    .day-pill.active .day-pill-wd,
+    .day-pill.active .day-pill-num,
+    .day-pill.active .day-pill-dot-row {
+      color: #0D0C0B;
+    }
+
+    /* Collapsible Month Calendar */
+    .sched-cal-card {
+      display: none;
+      background: var(--surface-1);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      min-width: 0;
+    }
+    .sched-cal-card.open { display: block; }
+    .scal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .scal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--gold-light);
+      text-transform: capitalize;
+    }
+    .scal-weekdays, .scal-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      text-align: center;
+      width: 100%;
+    }
+    .scal-weekdays span {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding-bottom: 4px;
+    }
+    .scal-day {
+      min-width: 0;
+      min-height: 46px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .scal-day.is-past { opacity: 0.4; }
+    .scal-day.is-today { border-color: rgba(212, 181, 141, 0.55); }
+    .scal-day.is-selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0D0C0B;
+      opacity: 1;
+    }
+    .scal-day-num { font-size: 13px; font-weight: 600; line-height: 1; }
+    .scal-day-tag {
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1;
+      color: #84CFA7;
+    }
+    .scal-day-tag.partial { color: #E5B869; }
+    .scal-day-tag.busy { color: #EEA0A0; }
+    .scal-day.is-selected .scal-day-tag { color: #1F1912; }
+
+    /* Summary & Cabin filter bar */
+    .sched-summary-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 12px 14px;
     }
     @media (min-width: 780px) {
-      .cabin-row {
+      .sched-summary-bar {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
       }
     }
-
-    .cabin-row-head {
-      min-width: 190px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    @media (min-width: 780px) {
-      .cabin-row-head { flex-direction: column; align-items: flex-start; gap: 3px; }
-    }
-
-    .cabin-slots-wrap {
-      flex: 1;
+    .sched-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
       align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-dot.free { background: var(--st-confirmed); }
+    .legend-dot.new { background: var(--st-new); }
+    .legend-dot.busy { background: var(--st-cancelled); }
+
+    .sched-cabin-filter {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      max-width: 100%;
+    }
+    .sched-cabin-filter::-webkit-scrollbar { display: none; }
+    .sched-cabin-filter .filter-pill { flex: 0 0 auto; }
+
+    /* Detailed Cabin Availability Cards */
+    .schedule-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+    @media (min-width: 980px) {
+      .schedule-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     }
 
+    .avail-cabin-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .avail-cabin-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .avail-cabin-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .avail-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .avail-status-pill.free { background: var(--st-confirmed-bg); color: #84CFA7; }
+    .avail-status-pill.partial { background: var(--st-new-bg); color: var(--st-new); }
+    .avail-status-pill.full { background: var(--st-cancelled-bg); color: #EEA0A0; }
+
+    /* Visual 10:00 -> 02:00 Hourly Bar */
+    .timeline-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+    }
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: 2px;
+      width: 100%;
+      height: 16px;
+    }
+    .t-seg {
+      border-radius: 3px;
+      background: rgba(95, 168, 130, 0.34);
+      border: 1px solid rgba(95, 168, 130, 0.45);
+      min-width: 0;
+    }
+    .t-seg.new {
+      background: rgba(229, 184, 105, 0.72);
+      border-color: var(--st-new);
+    }
+    .t-seg.confirmed {
+      background: rgba(217, 115, 115, 0.78);
+      border-color: var(--st-cancelled);
+    }
+    .timeline-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Clickable Slot Matrix */
+    .slot-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    @media (min-width: 420px) {
+      .slot-matrix { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .matrix-slot {
+      min-width: 0;
+      min-height: 48px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.12s ease;
+    }
+    .matrix-slot:active { transform: scale(0.97); }
+    .matrix-slot.free {
+      border-color: rgba(95, 168, 130, 0.36);
+      background: rgba(95, 168, 130, 0.06);
+    }
+    .matrix-slot.free:hover { border-color: #84CFA7; }
+    .matrix-slot.new {
+      border-color: rgba(229, 184, 105, 0.55);
+      background: var(--st-new-bg);
+    }
+    .matrix-slot.confirmed {
+      border-color: rgba(217, 115, 115, 0.45);
+      background: var(--st-cancelled-bg);
+    }
+    .matrix-slot-time { font-size: 12.5px; font-weight: 700; line-height: 1.1; }
+    .matrix-slot-sub {
+      font-size: 10px;
+      line-height: 1.15;
+      color: #84CFA7;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .matrix-slot.new .matrix-slot-sub { color: var(--st-new); }
+    .matrix-slot.confirmed .matrix-slot-sub { color: #EEA0A0; }
+
+    .avail-free-text {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid rgba(212, 181, 141, 0.1);
+      line-height: 1.4;
+    }
+    .avail-free-text strong { color: var(--gold-light); font-weight: 600; }
+
+    .cabin-slots-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
     .slot-chip {
+      width: 100%;
+      min-width: 0;
       padding: 9px 12px;
-      border-radius: 11px;
+      border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 165px;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.2s ease;
     }
-    .slot-chip:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .slot-chip:hover { border-color: var(--gold); }
     .slot-chip.new { border-color: rgba(229, 184, 105, 0.55); background: var(--st-new-bg); }
-    .slot-chip.confirmed { border-color: rgba(95, 168, 130, 0.55); background: var(--st-confirmed-bg); }
-    .slot-chip-time { font-size: 13px; font-weight: 700; color: var(--text); }
-    .slot-chip-client { font-size: 12px; color: #D7CFC3; }
+    .slot-chip.confirmed { border-color: rgba(217, 115, 115, 0.45); background: var(--st-cancelled-bg); }
+    .slot-chip-main { min-width: 0; flex: 1; }
+    .slot-chip-time { display: block; font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .slot-chip-client {
+      display: block;
+      font-size: 11.5px;
+      color: #D7CFC3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
     /* =========================================================================
        SETTINGS VIEW
@@ -805,9 +1230,11 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
+      max-width: 100%;
     }
     .field-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -815,6 +1242,8 @@
     }
     .field-input, .field-select, .field-textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       min-height: 44px;
       padding: 10px 12px;
       border-radius: 10px;
@@ -822,36 +1251,53 @@
       background: var(--bg);
       color: var(--text);
       font-size: 16px;
+      display: block;
       outline: none;
       color-scheme: dark;
+    }
+    .field-input[type="date"],
+    .date-input-clean[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
     }
     .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--gold); }
 
     .setting-toggle-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 12px;
       border-radius: 12px;
       background: var(--bg);
       border: 1px solid var(--border);
+      min-width: 0;
     }
+    .setting-toggle-row > div { flex: 1 1 180px; min-width: 0; }
 
     /* =========================================================================
-       MODALS (CREATE / EDIT BOOKING)
+       MODALS (ROCK-SOLID FIXED HEADER + SCROLLABLE BODY + FIXED FOOTER)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100dvh;
       z-index: 240;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: flex-end;
       justify-content: center;
       padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
     }
     @media (min-width: 680px) {
       .modal-backdrop { align-items: center; padding: 20px; }
@@ -859,36 +1305,114 @@
     .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
+      position: relative;
       width: 100%;
       max-width: 620px;
-      max-height: 92dvh;
-      overflow-y: auto;
+      max-height: min(92dvh, calc(100dvh - 12px - var(--safe-top)));
+      display: flex;
+      flex-direction: column;
       background: var(--surface-1);
       border: 1px solid var(--border-strong);
       border-radius: 22px 22px 0 0;
-      padding: 20px 18px calc(22px + var(--safe-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      overflow: hidden;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
     }
     @media (min-width: 680px) {
-      .modal-sheet { border-radius: var(--radius-lg); padding: 24px; }
+      .modal-sheet {
+        border-radius: var(--radius-lg);
+        max-height: 90dvh;
+      }
     }
 
+    .modal-grabber {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(212, 181, 141, 0.32);
+      margin: 8px auto 0;
+      flex: 0 0 auto;
+    }
+    @media (min-width: 680px) { .modal-grabber { display: none; } }
+
     .modal-head {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 12px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
+      background: var(--surface-1);
     }
-    .modal-head h3 { font-size: 26px; color: var(--gold-light); }
+    @media (min-width: 680px) { .modal-head { padding: 18px 22px 14px; } }
+    .modal-head h3 { font-size: 25px; color: var(--gold-light); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    @media (min-width: 680px) { .modal-body { padding: 18px 22px; } }
+
+    .modal-foot {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface-1);
+    }
+    @media (min-width: 680px) { .modal-foot { padding: 14px 22px; } }
+
+    .modal-avail-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      border: 1px solid rgba(95, 168, 130, 0.35);
+      background: var(--st-confirmed-bg);
+      color: #9EDBB9;
+    }
+    .modal-avail-box.conflict {
+      border-color: rgba(217, 115, 115, 0.5);
+      background: var(--st-cancelled-bg);
+      color: #F2B1B1;
+    }
+    .modal-avail-box.pending {
+      border-color: rgba(229, 184, 105, 0.5);
+      background: var(--st-new-bg);
+      color: #F0D29A;
+    }
+    .modal-avail-box.cancelled {
+      border-color: var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
 
     .form-2col {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 12px;
+      width: 100%;
     }
     @media (min-width: 540px) {
       .form-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1009,7 +1533,7 @@
         </button>
         <button type="button" class="desktop-tab" data-view="schedule">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Шахматка
+          Свободно / Сетка
         </button>
         <button type="button" class="desktop-tab" data-view="settings">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1060,6 +1584,14 @@
 
     <!-- VIEW 1: BOOKINGS LIST -->
     <section class="view-panel active" id="view-bookings">
+      <div class="today-avail-card">
+        <div class="today-avail-head">
+          <span class="today-avail-title">Свободные бани сегодня</span>
+          <button type="button" class="btn btn-outline btn-sm" id="jumpToScheduleBtn">Открыть сетку →</button>
+        </div>
+        <div class="today-avail-strip" id="todayAvailStrip"></div>
+      </div>
+
       <div class="toolbar">
         <div class="filter-pills" id="statusFilters"></div>
         <div class="search-box">
@@ -1071,7 +1603,7 @@
       <div class="bookings-grid" id="bookingsList"></div>
     </section>
 
-    <!-- VIEW 2: SCHEDULE (SHAKHMATKA) -->
+    <!-- VIEW 2: SCHEDULE (AVAILABILITY + CALENDAR + TIMELINE) -->
     <section class="view-panel" id="view-schedule">
       <div class="date-bar">
         <div class="date-nav">
@@ -1082,11 +1614,56 @@
           <button type="button" class="icon-btn" id="schedNextDay" aria-label="Следующий день">
             <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-          <button type="button" class="btn btn-outline btn-sm" id="schedTodayBtn">Сегодня</button>
         </div>
-        <span id="schedDaySummary" style="font-size:13px; color:var(--muted);">—</span>
+        <div class="date-bar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="schedTodayBtn">Сегодня</button>
+          <button type="button" class="btn btn-outline btn-sm" id="toggleMonthCalBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Календарь
+          </button>
+          <button type="button" class="btn btn-gold btn-sm" id="copyFreeBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Скопировать свободные
+          </button>
+        </div>
       </div>
 
+      <!-- 14-day quick selector with occupancy status -->
+      <div class="sched-date-strip" id="schedDateStrip"></div>
+
+      <!-- Collapsible full month calendar with occupancy per day -->
+      <div class="sched-cal-card" id="schedCalCard">
+        <div class="scal-head">
+          <div class="scal-title" id="scalMonthTitle"></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="icon-btn" style="width:36px; height:36px;" id="scalPrevBtn" aria-label="Предыдущий месяц">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" style="width:36px; height:36px;" id="scalNextBtn" aria-label="Следующий месяц">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="scal-weekdays">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div class="scal-days tabular" id="scalDaysGrid"></div>
+      </div>
+
+      <!-- Summary & Legend -->
+      <div class="sched-summary-bar">
+        <div id="schedDaySummary" style="font-size:13px; color:var(--text); font-weight:500;">—</div>
+        <div class="sched-legend">
+          <span class="legend-item"><span class="legend-dot free"></span>Свободно</span>
+          <span class="legend-item"><span class="legend-dot new"></span>Ожидает</span>
+          <span class="legend-item"><span class="legend-dot busy"></span>Занято</span>
+        </div>
+      </div>
+
+      <!-- Filter by cabin or only-free -->
+      <div class="sched-cabin-filter" id="schedCabinFilter"></div>
+
+      <!-- Detailed cabins schedule cards -->
       <div class="schedule-list" id="scheduleList"></div>
     </section>
 
@@ -1181,7 +1758,7 @@
     </button>
     <button type="button" class="mobile-nav-btn" data-view="schedule">
       <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>Шахматка</span>
+      <span>Свободно</span>
     </button>
     <button type="button" class="mobile-nav-btn add-btn" id="openNewBookingMobile">
       <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -1194,10 +1771,11 @@
   </nav>
 
   <!-- =========================================================================
-       MODAL: CREATE / EDIT BOOKING
+       MODAL: CREATE / EDIT BOOKING (FIXED HEADER & FOOTER, SCROLLABLE BODY)
        ========================================================================= -->
   <div class="modal-backdrop" id="bookingModal">
-    <div class="modal-sheet">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-grabber" aria-hidden="true"></div>
       <div class="modal-head">
         <h3 id="modalTitle">Новая бронь</h3>
         <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Закрыть">
@@ -1205,118 +1783,129 @@
         </button>
       </div>
 
-      <form id="crmBookingForm" style="display:flex; flex-direction:column; gap:14px;">
-        <input type="hidden" id="fId" />
+      <form id="crmBookingForm" class="modal-form">
+        <div class="modal-body">
+          <input type="hidden" id="fId" />
 
-        <div class="form-2col">
-          <div class="field-group">
-            <label class="field-label" for="fCabin">Сруб</label>
-            <select id="fCabin" class="field-select" required></select>
+          <div class="form-2col">
+            <div class="field-group">
+              <label class="field-label" for="fCabin">Сруб</label>
+              <select id="fCabin" class="field-select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fStatus">Статус</label>
+              <select id="fStatus" class="field-select">
+                <option value="new">Новая (ожидает ответа)</option>
+                <option value="confirmed">Подтверждена</option>
+                <option value="completed">Завершена</option>
+                <option value="cancelled">Отменена</option>
+              </select>
+            </div>
           </div>
+
+          <div class="form-2col">
+            <div class="field-group">
+              <label class="field-label" for="fDate">Дата визита</label>
+              <input type="date" id="fDate" class="field-input tabular" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fStartTime">Время заезда</label>
+              <select id="fStartTime" class="field-select tabular">
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00" selected>18:00</option>
+                <option value="19:00">19:00</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+                <option value="22:00">22:00</option>
+                <option value="23:00">23:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-2col">
+            <div class="field-group">
+              <label class="field-label" for="fDuration">Длительность / Пакет</label>
+              <select id="fDuration" class="field-select">
+                <option value="3 часа">3 часа</option>
+                <option value="4 часа" selected>4 часа</option>
+                <option value="5 часов">5 часов</option>
+                <option value="6 часов">6 часов</option>
+                <option value="Дневной пакет (12:00–18:00)">Дневной пакет (12:00–18:00)</option>
+                <option value="Вечерний пакет (19:00–01:00)">Вечерний пакет (19:00–01:00)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fGuests">Количество гостей</label>
+              <input type="number" id="fGuests" class="field-input tabular" min="1" max="40" value="8" required />
+            </div>
+          </div>
+
+          <!-- Live availability & overlap check inside modal -->
+          <div class="modal-avail-box" id="modalAvailBox">Проверка доступности...</div>
+
+          <div class="form-2col">
+            <div class="field-group">
+              <label class="field-label" for="fClientName">Имя клиента</label>
+              <input type="text" id="fClientName" class="field-input" placeholder="Арман" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fClientPhone">Телефон / WhatsApp</label>
+              <input type="tel" id="fClientPhone" class="field-input tabular" placeholder="+7 701 000 00 00" required />
+            </div>
+          </div>
+
+          <div class="form-2col">
+            <div class="field-group">
+              <label class="field-label" for="fTotalPrice">Итого сумма (₸)</label>
+              <input type="number" id="fTotalPrice" class="field-input tabular" min="0" step="1000" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fPrepayment">Предоплата получена (₸)</label>
+              <input type="number" id="fPrepayment" class="field-input tabular" min="0" step="1000" value="0" />
+            </div>
+          </div>
+
+          <div class="form-2col">
+            <div class="field-group">
+              <label class="field-label" for="fSource">Источник заявки</label>
+              <select id="fSource" class="field-select">
+                <option value="CRM / Телефон">CRM / Телефон</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="2ГИС">2ГИС</option>
+                <option value="Сайт">Сайт</option>
+                <option value="Постоянный гость">Постоянный гость</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fServicesText">Доп. услуги (чан, пармастер)</label>
+              <input type="text" id="fServicesText" class="field-input" placeholder="Горячий чан, пармастер" />
+            </div>
+          </div>
+
           <div class="field-group">
-            <label class="field-label" for="fStatus">Статус</label>
-            <select id="fStatus" class="field-select">
-              <option value="new">Новая (ожидает ответа)</option>
-              <option value="confirmed">Подтверждена</option>
-              <option value="completed">Завершена</option>
-              <option value="cancelled">Отменена</option>
-            </select>
+            <label class="field-label" for="fMenuText">Предзаказ по меню</label>
+            <input type="text" id="fMenuText" class="field-input" placeholder="Сырне 2 кг, самовар на дровах..." />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fManagerNote">Заметка менеджера / комментарий гостя</label>
+            <textarea id="fManagerNote" rows="2" class="field-textarea" placeholder="Например: прогреть чан к 17:30, Kaspi чек получен"></textarea>
+          </div>
+
+          <div id="modalFormError" style="display:none; font-size:13px; color:var(--st-cancelled);">
+            Заполните имя клиента, телефон и дату визита.
           </div>
         </div>
 
-        <div class="form-2col">
-          <div class="field-group">
-            <label class="field-label" for="fDate">Дата визита</label>
-            <input type="date" id="fDate" class="field-input tabular" required />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="fStartTime">Время заезда</label>
-            <select id="fStartTime" class="field-select tabular">
-              <option value="10:00">10:00</option>
-              <option value="12:00">12:00</option>
-              <option value="14:00">14:00</option>
-              <option value="16:00">16:00</option>
-              <option value="18:00" selected>18:00</option>
-              <option value="19:00">19:00</option>
-              <option value="20:00">20:00</option>
-              <option value="22:00">22:00</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-2col">
-          <div class="field-group">
-            <label class="field-label" for="fDuration">Длительность / Пакет</label>
-            <select id="fDuration" class="field-select">
-              <option value="3 часа">3 часа</option>
-              <option value="4 часа" selected>4 часа</option>
-              <option value="5 часов">5 часов</option>
-              <option value="6 часов">6 часов</option>
-              <option value="Дневной пакет (12:00–18:00)">Дневной пакет (12:00–18:00)</option>
-              <option value="Вечерний пакет (19:00–01:00)">Вечерний пакет (19:00–01:00)</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="fGuests">Количество гостей</label>
-            <input type="number" id="fGuests" class="field-input tabular" min="1" max="40" value="8" required />
-          </div>
-        </div>
-
-        <div class="form-2col">
-          <div class="field-group">
-            <label class="field-label" for="fClientName">Имя клиента</label>
-            <input type="text" id="fClientName" class="field-input" placeholder="Арман" required />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="fClientPhone">Телефон / WhatsApp</label>
-            <input type="tel" id="fClientPhone" class="field-input tabular" placeholder="+7 701 000 00 00" required />
-          </div>
-        </div>
-
-        <div class="form-2col">
-          <div class="field-group">
-            <label class="field-label" for="fTotalPrice">Итого сумма (₸)</label>
-            <input type="number" id="fTotalPrice" class="field-input tabular" min="0" step="1000" required />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="fPrepayment">Предоплата получена (₸)</label>
-            <input type="number" id="fPrepayment" class="field-input tabular" min="0" step="1000" value="0" />
-          </div>
-        </div>
-
-        <div class="form-2col">
-          <div class="field-group">
-            <label class="field-label" for="fSource">Источник заявки</label>
-            <select id="fSource" class="field-select">
-              <option value="CRM / Телефон">CRM / Телефон</option>
-              <option value="WhatsApp">WhatsApp</option>
-              <option value="2ГИС">2ГИС</option>
-              <option value="Сайт">Сайт</option>
-              <option value="Постоянный гость">Постоянный гость</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="fServicesText">Доп. услуги (чан, пармастер)</label>
-            <input type="text" id="fServicesText" class="field-input" placeholder="Горячий чан, пармастер" />
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="fMenuText">Предзаказ по меню</label>
-          <input type="text" id="fMenuText" class="field-input" placeholder="Сырне 2 кг, самовар на дровах..." />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="fManagerNote">Заметка менеджера / комментарий гостя</label>
-          <textarea id="fManagerNote" rows="2" class="field-textarea" placeholder="Например: прогреть чан к 17:30, Kaspi чек получен"></textarea>
-        </div>
-
-        <div id="modalFormError" style="display:none; font-size:13px; color:var(--st-cancelled);">
-          Заполните имя клиента, телефон и дату визита.
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:6px;">
-          <button type="submit" class="btn btn-gold" style="flex:1;">Сохранить бронь</button>
+        <div class="modal-foot">
+          <button type="submit" class="btn btn-gold" style="flex:1 1 160px;">Сохранить бронь</button>
           <button type="button" class="btn btn-danger" id="deleteBookingBtn" style="display:none;">Удалить</button>
         </div>
       </form>
@@ -1324,35 +1913,17 @@
   </div>
 
   <script>
-    // =========================================================================
-    // SAQ CRM CONFIG & CONSTANTS
-    // =========================================================================
-    const CABINS = [
-      { id: 'berel', name: 'Берел', maxGuests: 12, hourlyPrice: 35000, packagePrice: 120000 },
-      { id: 'tangaly', name: 'Тангалы', maxGuests: 15, hourlyPrice: 45000, packagePrice: 160000 },
-      { id: 'issyk', name: 'Иссык', maxGuests: 20, hourlyPrice: 55000, packagePrice: 200000 },
-      { id: 'uygarak', name: 'Уйгарак', maxGuests: 25, hourlyPrice: 65000, packagePrice: 240000 },
-      { id: 'eleke', name: 'Елеке Сазы', maxGuests: 40, hourlyPrice: 85000, packagePrice: 320000 }
-    ];
-
-    const STATUS_META = {
-      new: { label: 'Новая', cls: 'new' },
-      confirmed: { label: 'Подтверждена', cls: 'confirmed' },
-      completed: { label: 'Завершена', cls: 'completed' },
-      cancelled: { label: 'Отменена', cls: 'cancelled' }
-    };
-
-    const STORAGE_CFG = 'saq_crm_config_v1';
-    const STORAGE_DEMO = 'saq_crm_demo_bookings_v1';
-    const STORAGE_SITE_BRIDGE = 'saq_local_bookings_bridge';
-
-    // Default Settings (you can also hardcode your GAS URL right here before deploying!)
+    // Default Settings (pre-connected to your Google Apps Script!)
     const DEFAULT_CFG = {
-      apiUrl: 'https://script.google.com/macros/s/AKfycbztiNgZtaTVHFZJIdOrFQZW7xdU6rhDzD008l8MkQ9Z0WPHwBEbYjzt55z-Mhxt-ORh/exec', // Вставьте URL Google Apps Script сюда, чтобы сразу работало у всех менеджеров
+      apiUrl: 'https://script.google.com/macros/s/AKfycbztiNgZtaTVHFZJIdOrFQZW7xdU6rhDzD008l8MkQ9Z0WPHwBEbYjzt55z-Mhxt-ORh/exec',
       pin: '1234',
       pollSec: 15,
       soundEnabled: true
     };
+
+    const QUICK_SLOTS = ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'];
+    const WEEKDAYS_SHORT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+    const MONTHS_FULL = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 
     let cfg = loadConfig();
     let bookings = [];
@@ -1363,78 +1934,174 @@
     let activeStatusFilter = 'all';
     let searchQuery = '';
     let deleteArmId = null;
+    let savedScrollY = 0;
 
-    const todayISO = toLocalISO(new Date());
+    const todayDateObj = new Date();
+    const todayISO = toLocalISO(todayDateObj);
     let scheduleDate = todayISO;
+    let schedCalYear = todayDateObj.getFullYear();
+    let schedCalMonth = todayDateObj.getMonth();
+    let schedCabinFilter = 'all'; // 'all' | 'free_only' | cabin.id
 
     // =========================================================================
-    // HELPERS
+    // HELPERS (DATES, RANGES, OVERLAPS, CLIPBOARD)
     // =========================================================================
-    function toLocalISO(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    function formatHour(h) {
+      return `${String(h % 24).padStart(2, '0')}:00`;
     }
 
-    function addDaysISO(iso, delta) {
-      const [y, m, d] = iso.split('-').map(Number);
-      const dt = new Date(y, m - 1, d + delta);
-      return toLocalISO(dt);
+    function normalizeDateStr(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return iso[0];
+      const ru = s.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+      if (ru) return `${ru[3]}-${ru[2]}-${ru[1]}`;
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) return toLocalISO(parsed);
+      return s;
     }
 
-    function formatPrice(n) {
-      const val = Math.round(Number(n) || 0);
-      return `${val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₸`;
+    function normalizeTimeStr(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      const m = s.match(/(\d{1,2}):(\d{2})/);
+      return m ? `${String(m[1]).padStart(2, '0')}:${m[2]}` : s;
     }
 
-    function formatDateRu(iso) {
-      if (!iso) return '—';
-      const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-      const parts = iso.split('-');
-      if (parts.length !== 3) return iso;
-      const day = parseInt(parts[2], 10);
-      const mon = months[parseInt(parts[1], 10) - 1] || '';
-      if (iso === todayISO) return `Сегодня, ${day} ${mon}`;
-      if (iso === addDaysISO(todayISO, 1)) return `Завтра, ${day} ${mon}`;
-      return `${day} ${mon} ${parts[0]}`;
+    function parseBookingRange(b) {
+      const m = String(b.timeInterval || '').match(/(\d{1,2}):\d{2}\s*[—–-]\s*(\d{1,2}):\d{2}/);
+      if (m) {
+        const start = parseInt(m[1], 10);
+        let end = parseInt(m[2], 10);
+        if (end <= start) end += 24;
+        return { start, end };
+      }
+      const durStr = String(b.durationLabel || '').toLowerCase();
+      if (durStr.includes('дневн')) return { start: 12, end: 18 };
+      if (durStr.includes('вечер')) return { start: 19, end: 25 };
+      const st = normalizeTimeStr(b.startTime) || '18:00';
+      const start = parseInt(st.split(':')[0], 10);
+      const hours = parseInt(durStr, 10) || 4;
+      return { start, end: start + hours };
     }
 
-    function computeInterval(startTime, durationLabel) {
-      if (!durationLabel) return startTime || '—';
-      if (durationLabel.includes('12:00')) return '12:00 — 18:00';
-      if (durationLabel.includes('19:00')) return '19:00 — 01:00';
-      const hours = parseInt(durationLabel, 10) || 4;
-      const startH = parseInt((startTime || '18:00').split(':')[0], 10) || 18;
-      const endH = (startH + hours) % 24;
-      return `${String(startH).padStart(2, '0')}:00 — ${String(endH).padStart(2, '0')}:00`;
+    function rangesOverlap(aStart, aEnd, bStart, bEnd) {
+      return aStart < bEnd && bStart < aEnd;
     }
 
-    function computeAutoPrice(cabinId, durationLabel) {
-      const c = CABINS.find((x) => x.id === cabinId) || CABINS[0];
-      if ((durationLabel || '').toLowerCase().includes('пакет')) return c.packagePrice;
-      const hours = parseInt(durationLabel, 10) || 4;
-      return c.hourlyPrice * hours;
+    function getCabinDayBookings(cabin, dateISO, excludeId = '') {
+      const cId = String(cabin.id || '').toLowerCase();
+      const cName = String(cabin.name || '').toLowerCase();
+      return bookings
+        .filter((b) => {
+          if (b.date !== dateISO || b.status === 'cancelled') return false;
+          if (excludeId && String(b.id) === String(excludeId)) return false;
+          const bId = String(b.cabinId || '').trim().toLowerCase();
+          const bName = String(b.cabinName || '').trim().toLowerCase();
+          return (bId && bId === cId) || (bName && bName === cName);
+        })
+        .sort((a, b) => parseBookingRange(a).start - parseBookingRange(b).start);
     }
 
-    function cleanPhone(phone) {
-      const digits = String(phone || '').replace(/\D/g, '');
-      if (digits.startsWith('8') && digits.length === 11) return '7' + digits.slice(1);
-      return digits;
+    function getHourlyOccupancyMap(cabin, dateISO) {
+      const list = getCabinDayBookings(cabin, dateISO);
+      const map = {};
+      for (let h = 10; h <= 25; h++) map[h] = { state: 'free', booking: null };
+      list.forEach((b) => {
+        const r = parseBookingRange(b);
+        for (let h = Math.max(10, r.start); h < Math.min(26, r.end); h++) {
+          if (map[h].state !== 'confirmed') {
+            map[h] = {
+              state: b.status === 'new' ? 'new' : 'confirmed',
+              booking: b
+            };
+          }
+        }
+      });
+      return map;
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+    function getFreeRangesText(cabin, dateISO) {
+      const occ = getHourlyOccupancyMap(cabin, dateISO);
+      const ranges = [];
+      let start = null;
+      for (let h = 10; h <= 25; h++) {
+        if (occ[h].state === 'free') {
+          if (start === null) start = h;
+        } else if (start !== null) {
+          ranges.push(`${formatHour(start)}–${formatHour(h)}`);
+          start = null;
+        }
+      }
+      if (start !== null) ranges.push(`${formatHour(start)}–02:00`);
+      if (ranges.length === 0) return 'занято весь день';
+      if (ranges.length === 1 && ranges[0] === '10:00–02:00') return 'весь день (10:00–02:00)';
+      return ranges.join(', ');
+    }
+
+    function getCabinFreeHoursCount(cabin, dateISO) {
+      const occ = getHourlyOccupancyMap(cabin, dateISO);
+      let cnt = 0;
+      for (let h = 10; h <= 25; h++) if (occ[h].state === 'free') cnt++;
+      return cnt;
+    }
+
+    function getDayOverviewStats(dateISO) {
+      let fullFreeCabins = 0;
+      let partialCabins = 0;
+      let fullBusyCabins = 0;
+      let activeBookings = 0;
+      CABINS.forEach((c) => {
+        const list = getCabinDayBookings(c, dateISO);
+        activeBookings += list.length;
+        const freeH = getCabinFreeHoursCount(c, dateISO);
+        if (freeH === 16) fullFreeCabins++;
+        else if (freeH === 0) fullBusyCabins++;
+        else partialCabins++;
+      });
+      return { fullFreeCabins, partialCabins, fullBusyCabins, activeBookings };
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+
+    function lockBodyScroll() {
+      if (document.body.classList.contains('lock-scroll')) return;
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.classList.add('lock-scroll');
+    }
+
+    function unlockBodyScroll() {
+      if (!document.body.classList.contains('lock-scroll')) return;
+      document.body.classList.remove('lock-scroll');
+      document.body.style.top = '';
+      window.scrollTo(0, savedScrollY);
     }
 
     function loadConfig() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || '{}');
-        return { ...DEFAULT_CFG, ...saved };
+        const merged = { ...DEFAULT_CFG, ...saved };
+        if (!merged.apiUrl && DEFAULT_CFG.apiUrl) merged.apiUrl = DEFAULT_CFG.apiUrl;
+        return merged;
       } catch {
         return { ...DEFAULT_CFG };
       }
@@ -1709,12 +2376,17 @@
           const res = await fetch(url);
           const data = await res.json();
           if (!data.ok) throw new Error(data.error || 'Ошибка доступа к таблице');
-          fetched = Array.isArray(data.bookings) ? data.bookings : [];
+          fetched = (Array.isArray(data.bookings) ? data.bookings : []).map((b) => ({
+            ...b,
+            date: normalizeDateStr(b.date),
+            startTime: normalizeTimeStr(b.startTime)
+          }));
+          pill.classList.remove('err');
           pill.classList.add('live');
           label.textContent = 'Google Sheets';
         } else {
           fetched = loadDemoBookings();
-          pill.classList.remove('live');
+          pill.classList.remove('live', 'err');
           label.textContent = 'Демо';
         }
 
@@ -1733,282 +2405,249 @@
       } catch (err) {
         console.error(err);
         pill.classList.remove('live');
-        label.textContent = 'Ошибка связи';
+        pill.classList.add('err');
+        label.textContent = 'Нет связи';
         if (!silent) showToast(`Ошибка: ${err.message}`);
       } finally {
         syncBtn.classList.remove('spinning');
       }
     }
-
-    async function pushMutation(action, payload) {
-      if (cfg.apiUrl && cfg.apiUrl.trim().startsWith('http')) {
-        const res = await fetch(cfg.apiUrl.trim(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, pin: cfg.pin, ...payload })
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Не удалось сохранить в таблицу');
-        await syncBookings({ silent: true });
-        return data;
-      } else {
-        // Local Demo Mode persistence
-        let list = loadDemoBookings();
-        if (action === 'create_booking') {
-          const b = {
-            ...payload.booking,
-            id: payload.booking.id || `SAQ-${Math.floor(1050 + Math.random() * 8900)}`,
-            createdAt: new Date().toISOString()
-          };
-          list.unshift(b);
-          saveDemoBookings(list);
-          knownIds.add(b.id);
-        } else if (action === 'update_booking') {
-          list = list.map((item) => (item.id === payload.booking.id ? { ...item, ...payload.booking } : item));
-          saveDemoBookings(list);
-        } else if (action === 'delete_booking') {
-          list = list.filter((item) => item.id !== payload.id);
-          saveDemoBookings(list);
-        }
-        bookings = list;
-        renderAll();
-        return { ok: true };
-      }
-    }
-
-    // =========================================================================
-    // RENDER: KPI, FILTERS, BOOKINGS, SCHEDULE
-    // =========================================================================
-    function renderKPI() {
-      const newCount = bookings.filter((b) => b.status === 'new').length;
-      const todayCount = bookings.filter((b) => b.date === todayISO && b.status !== 'cancelled').length;
-      const confirmedRev = bookings
-        .filter((b) => b.status === 'confirmed' || b.status === 'completed')
-        .reduce((acc, b) => acc + (Number(b.totalPrice) || 0), 0);
-      const totalPrepay = bookings
-        .filter((b) => b.status !== 'cancelled')
-        .reduce((acc, b) => acc + (Number(b.prepayment) || 0), 0);
-
-      document.getElementById('kpiNew').textContent = newCount;
-      document.getElementById('kpiToday').textContent = todayCount;
-      document.getElementById('kpiRevenue').textContent = formatPrice(confirmedRev);
-      document.getElementById('kpiPrepay').textContent = formatPrice(totalPrepay);
-
-      const badge = document.getElementById('newBadgeCount');
-      badge.textContent = newCount;
-      badge.classList.toggle('visible', newCount > 0);
-    }
-
-    function renderFilters() {
-      const counts = {
-        all: bookings.length,
-        new: bookings.filter((b) => b.status === 'new').length,
-        confirmed: bookings.filter((b) => b.status === 'confirmed').length,
-        completed: bookings.filter((b) => b.status === 'completed').length,
-        cancelled: bookings.filter((b) => b.status === 'cancelled').length
-      };
-
-      const defs = [
-        { id: 'all', label: 'Все' },
-        { id: 'new', label: 'Новые' },
-        { id: 'confirmed', label: 'Подтверждены' },
-        { id: 'completed', label: 'Завершены' },
-        { id: 'cancelled', label: 'Отменены' }
-      ];
-
-      const container = document.getElementById('statusFilters');
-      container.innerHTML = defs.map((d) => `
-        <button type="button" class="filter-pill ${activeStatusFilter === d.id ? 'active' : ''}" data-filter="${d.id}">
-          <span>${d.label}</span>
-          <span class="pill-count tabular">${counts[d.id]}</span>
-        </button>
-      `).join('');
-
-      container.querySelectorAll('[data-filter]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeStatusFilter = btn.dataset.filter;
-          renderFilters();
-          renderBookingsList();
-        });
-      });
-    }
-
-    function buildWhatsAppConfirmUrl(b) {
-      const phone = cleanPhone(b.clientPhone);
-      const text = [
-        `Здравствуйте, ${b.clientName}!`,
-        `Ваша бронь в сакском банном комплексе SAQ подтверждена:`,
-        `Сруб: ${b.cabinName}`,
-        `Дата: ${formatDateRu(b.date)}`,
-        `Время: ${b.timeInterval}`,
-        `Гостей: ${b.guests}`,
-        `Сумма: ${formatPrice(b.totalPrice)}`,
-        b.prepayment > 0 ? `Предоплата получена: ${formatPrice(b.prepayment)}` : null,
-        `Ждём вас! Парная будет прогрета точно к вашему приезду. Маршрут в 2ГИС: https://2gis.kz/almaty/firm/70000001116530269`
-      ].filter(Boolean).join('\n');
-      return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-    }
-
-    function renderBookingsList() {
-      const container = document.getElementById('bookingsList');
-      const q = searchQuery.trim().toLowerCase();
-
-      const filtered = bookings
-        .filter((b) => activeStatusFilter === 'all' || b.status === activeStatusFilter)
-        .filter((b) => {
-          if (!q) return true;
-          const hay = `${b.id} ${b.clientName} ${b.clientPhone} ${b.cabinName} ${b.date} ${b.managerNote || ''}`.toLowerCase();
-          return hay.includes(q);
-        })
-        .sort((a, b) => {
-          // New bookings always float to the top
-          if (a.status === 'new' && b.status !== 'new') return -1;
-          if (b.status === 'new' && a.status !== 'new') return 1;
-          return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
-        });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">Заявок по выбранному фильтру пока нет</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map((b) => {
-        const meta = STATUS_META[b.status] || STATUS_META.new;
-        const prepay = Number(b.prepayment) || 0;
+    function renderTodayAvailStrip() {
+      const strip = document.getElementById('todayAvailStrip');
+      if (!strip) return;
+      strip.innerHTML = CABINS.map((c) => {
+        const freeH = getCabinFreeHoursCount(c, todayISO);
+        const cls = freeH === 16 ? 'free' : (freeH === 0 ? 'full' : 'partial');
+        const label = freeH === 16 ? 'Весь день свободно' : (freeH === 0 ? 'Занят весь день' : `Свободно: ${freeH} ч`);
         return `
-          <article class="b-card status-${b.status}">
-            <div class="b-top">
-              <div class="b-id-wrap">
-                <span class="b-id tabular">${b.id}</span>
-                <span class="b-source">${b.source || 'Сайт'}</span>
-              </div>
-              <span class="status-badge ${meta.cls}">
-                ${b.status === 'new' ? '<span class="pulse-dot"></span>' : ''}
-                ${meta.label}
-              </span>
-            </div>
-
-            <div class="b-main">
-              <div>
-                <div class="b-cabin">${b.cabinName}</div>
-                <div class="b-when tabular">${formatDateRu(b.date)} • ${b.timeInterval} • ${b.guests} чел.</div>
-              </div>
-              <div class="b-money tabular">
-                <div class="b-total">${formatPrice(b.totalPrice)}</div>
-                <div class="b-prepay ${prepay > 0 ? 'paid' : ''}">
-                  ${prepay > 0 ? `Предоплата: ${formatPrice(prepay)}` : 'Без предоплаты'}
-                </div>
-              </div>
-            </div>
-
-            <div class="b-client">
-              <div>
-                <strong style="color:var(--text);">${b.clientName}</strong>
-                <div class="tabular" style="font-size:12px; color:var(--muted);">${b.clientPhone}</div>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <a href="tel:+${cleanPhone(b.clientPhone)}" class="icon-btn" style="width:36px; height:36px;" title="Позвонить">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </a>
-                <a href="${buildWhatsAppConfirmUrl(b)}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="width:36px; height:36px; color:#84CFA7;" title="Написать в WhatsApp">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                </a>
-              </div>
-            </div>
-
-            ${(b.servicesText || b.menuText || b.managerNote) ? `
-              <div class="b-extras">
-                ${b.servicesText ? `<div><strong>Услуги:</strong> ${b.servicesText}</div>` : ''}
-                ${b.menuText ? `<div><strong>Меню:</strong> ${b.menuText}</div>` : ''}
-                ${b.managerNote ? `<div><strong>Заметка:</strong> ${b.managerNote}</div>` : ''}
-              </div>
-            ` : ''}
-
-            <div class="b-actions">
-              ${b.status === 'new' ? `
-                <button type="button" class="btn btn-gold btn-sm" data-quick-status="confirmed" data-id="${b.id}">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                  Подтвердить
-                </button>
-                <button type="button" class="btn btn-danger btn-sm" data-quick-status="cancelled" data-id="${b.id}">Отменить</button>
-              ` : ''}
-              ${b.status === 'confirmed' ? `
-                <button type="button" class="btn btn-success btn-sm" data-quick-status="completed" data-id="${b.id}">Завершить визит</button>
-              ` : ''}
-              ${(b.status === 'cancelled' || b.status === 'completed') ? `
-                <button type="button" class="btn btn-outline btn-sm" data-quick-status="confirmed" data-id="${b.id}">Вернуть в работу</button>
-              ` : ''}
-              <button type="button" class="btn btn-outline btn-sm" data-edit-id="${b.id}">Редактировать</button>
-            </div>
-          </article>
+          <button type="button" class="mini-cabin-pill ${cls}" data-jump-cabin="${c.id}">
+            <span class="mini-cabin-name">${c.name}</span>
+            <span class="mini-cabin-stat tabular">${label}</span>
+          </button>
         `;
       }).join('');
 
-      container.querySelectorAll('[data-quick-status]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const id = btn.dataset.id;
-          const nextStatus = btn.dataset.quickStatus;
-          const b = bookings.find((x) => x.id === id);
-          if (!b) return;
-          btn.disabled = true;
-          try {
-            await pushMutation('update_booking', { booking: { ...b, status: nextStatus } });
-            showToast(`Бронь ${id}: ${STATUS_META[nextStatus].label}`);
-          } catch (e) {
-            showToast(`Ошибка: ${e.message}`);
-          } finally {
-            btn.disabled = false;
-          }
-        });
-      });
-
-      container.querySelectorAll('[data-edit-id]').forEach((btn) => {
+      strip.querySelectorAll('[data-jump-cabin]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const b = bookings.find((x) => x.id === btn.dataset.editId);
-          if (b) openBookingModal(b);
+          scheduleDate = todayISO;
+          schedCabinFilter = btn.dataset.jumpCabin;
+          switchView('schedule');
+          renderSchedule();
         });
       });
+    }
+
+    function renderScheduleDateStrip() {
+      const strip = document.getElementById('schedDateStrip');
+      if (!strip) return;
+      const items = [];
+      for (let i = 0; i < 14; i++) {
+        const iso = addDaysISO(todayISO, i);
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const stats = getDayOverviewStats(iso);
+        const wd = i === 0 ? 'Сег' : (i === 1 ? 'Зав' : WEEKDAYS_SHORT[dt.getDay()]);
+        const cls = stats.fullBusyCabins >= 4 ? 'busy' : (stats.activeBookings > 0 ? 'partial' : '');
+        const tag = stats.fullBusyCabins === 5 ? 'занято' : (stats.activeBookings > 0 ? `${stats.activeBookings} бр.` : 'своб.');
+        items.push(`
+          <button type="button" class="day-pill ${iso === scheduleDate ? 'active' : ''}" data-pick-day="${iso}">
+            <span class="day-pill-wd">${wd}</span>
+            <span class="day-pill-num tabular">${d}</span>
+            <span class="day-pill-dot-row tabular ${cls}">${tag}</span>
+          </button>
+        `);
+      }
+      strip.innerHTML = items.join('');
+      strip.querySelectorAll('[data-pick-day]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          scheduleDate = btn.dataset.pickDay;
+          const [y, m] = scheduleDate.split('-').map(Number);
+          schedCalYear = y;
+          schedCalMonth = m - 1;
+          renderSchedule();
+        });
+      });
+    }
+
+    function renderScheduleCalendar() {
+      const card = document.getElementById('schedCalCard');
+      if (!card || !card.classList.contains('open')) return;
+      document.getElementById('scalMonthTitle').textContent = `${MONTHS_FULL[schedCalMonth]} ${schedCalYear}`;
+      const grid = document.getElementById('scalDaysGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(schedCalYear, schedCalMonth, 1);
+      let startOffset = firstDay.getDay() - 1;
+      if (startOffset < 0) startOffset = 6;
+      const daysInMonth = new Date(schedCalYear, schedCalMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dt = new Date(schedCalYear, schedCalMonth, day);
+        const iso = toLocalISO(dt);
+        const stats = getDayOverviewStats(iso);
+        const tagCls = stats.fullBusyCabins >= 4 ? 'busy' : (stats.activeBookings > 0 ? 'partial' : '');
+        const tagText = stats.fullBusyCabins === 5 ? 'полно' : (stats.activeBookings > 0 ? `${stats.activeBookings} бр.` : 'своб');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `scal-day${iso < todayISO ? ' is-past' : ''}${iso === todayISO ? ' is-today' : ''}${iso === scheduleDate ? ' is-selected' : ''}`;
+        btn.innerHTML = `<span class="scal-day-num">${day}</span><span class="scal-day-tag ${tagCls}">${tagText}</span>`;
+        btn.addEventListener('click', () => {
+          scheduleDate = iso;
+          card.classList.remove('open');
+          renderSchedule();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderScheduleCabinFilter() {
+      const el = document.getElementById('schedCabinFilter');
+      if (!el) return;
+      const defs = [
+        { id: 'all', label: 'Все бани (5)' },
+        { id: 'free_only', label: 'Есть свободные окна' },
+        ...CABINS.map((c) => ({ id: c.id, label: c.name }))
+      ];
+      el.innerHTML = defs.map((d) => `
+        <button type="button" class="filter-pill ${schedCabinFilter === d.id ? 'active' : ''}" data-scab="${d.id}">${d.label}</button>
+      `).join('');
+      el.querySelectorAll('[data-scab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          schedCabinFilter = btn.dataset.scab;
+          renderSchedule();
+        });
+      });
+    }
+
+    function buildFreeScheduleText(dateISO) {
+      const lines = [`Свободное время в SAQ на ${formatDateRu(dateISO)}:`];
+      CABINS.forEach((c) => {
+        lines.push(`• ${c.name} (до ${c.maxGuests} чел.): ${getFreeRangesText(c, dateISO)}`);
+      });
+      return lines.join('\n');
     }
 
     function renderSchedule() {
       document.getElementById('schedDateInput').value = scheduleDate;
-      const dayBookings = bookings.filter((b) => b.date === scheduleDate && b.status !== 'cancelled');
+      const stats = getDayOverviewStats(scheduleDate);
       document.getElementById('schedDaySummary').textContent =
-        `${formatDateRu(scheduleDate)} • Активных броней: ${dayBookings.length}`;
+        `${formatDateRu(scheduleDate)}: ${stats.fullFreeCabins} свободно • ${stats.partialCabins} частично • ${stats.fullBusyCabins} занято (${stats.activeBookings} бр.)`;
+
+      renderScheduleDateStrip();
+      renderScheduleCalendar();
+      renderScheduleCabinFilter();
+
+      const cabinsToShow = CABINS.filter((c) => {
+        if (schedCabinFilter === 'all') return true;
+        if (schedCabinFilter === 'free_only') return getCabinFreeHoursCount(c, scheduleDate) > 0;
+        return c.id === schedCabinFilter;
+      });
 
       const listEl = document.getElementById('scheduleList');
-      listEl.innerHTML = CABINS.map((c) => {
-        const cabinBookings = dayBookings
-          .filter((b) => b.cabinId === c.id || b.cabinName === c.name)
-          .sort((a, b) => String(a.startTime || '').localeCompare(String(b.startTime || '')));
+      if (cabinsToShow.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">На эту дату нет свободных окон</div>`;
+        return;
+      }
+
+      listEl.innerHTML = cabinsToShow.map((c) => {
+        const cabinBookings = getCabinDayBookings(c, scheduleDate);
+        const occ = getHourlyOccupancyMap(c, scheduleDate);
+        const freeH = getCabinFreeHoursCount(c, scheduleDate);
+        const stCls = freeH === 16 ? 'free' : (freeH === 0 ? 'full' : 'partial');
+        const stLabel = freeH === 16 ? 'Весь день свободно' : (freeH === 0 ? 'Занято весь день' : `Свободно: ${freeH} ч`);
+        const freeText = getFreeRangesText(c, scheduleDate);
+
+        // Build 16-hour visual timeline (10:00 -> 02:00)
+        let timelineHtml = '';
+        for (let h = 10; h <= 25; h++) {
+          const cell = occ[h];
+          const segTitle = cell.booking
+            ? `${formatHour(h)}–${formatHour(h + 1)}: ${cell.booking.clientName} (${STATUS_META[cell.booking.status]?.label || ''})`
+            : `${formatHour(h)}–${formatHour(h + 1)}: свободно`;
+          timelineHtml += `<span class="t-seg ${cell.state}" title="${segTitle}"></span>`;
+        }
+
+        // Build clickable quick time slots matrix
+        const slotsHtml = QUICK_SLOTS.map((slotStr) => {
+          const sh = parseInt(slotStr.split(':')[0], 10);
+          const cell = occ[sh];
+          if (cell.booking) {
+            const subLabel = cell.booking.clientName || (cell.state === 'new' ? 'Ожидает' : 'Занято');
+            return `
+              <button type="button" class="matrix-slot ${cell.state}" data-open-sched="${cell.booking.id}">
+                <span class="matrix-slot-time tabular">${slotStr}</span>
+                <span class="matrix-slot-sub">${subLabel}</span>
+              </button>
+            `;
+          }
+          return `
+            <button type="button" class="matrix-slot free" data-add-slot-cabin="${c.id}" data-add-slot-time="${slotStr}">
+              <span class="matrix-slot-time tabular">${slotStr}</span>
+              <span class="matrix-slot-sub">Свободно</span>
+            </button>
+          `;
+        }).join('');
 
         return `
-          <div class="cabin-row">
-            <div class="cabin-row-head">
-              <div>
-                <div class="serif" style="font-size:24px; color:var(--text);">${c.name}</div>
-                <div style="font-size:12px; color:var(--muted);">до ${c.maxGuests} чел. • ${formatPrice(c.hourlyPrice)}/ч</div>
+          <article class="avail-cabin-card">
+            <div class="avail-cabin-top">
+              <div style="min-width:0;">
+                <div class="serif" style="font-size:24px; color:var(--text); line-height:1.1;">${c.name}</div>
+                <div class="avail-cabin-meta tabular">до ${c.maxGuests} гостей • ${formatPrice(c.hourlyPrice)}/ч</div>
               </div>
-              <button type="button" class="btn btn-outline btn-sm" data-add-cabin="${c.id}">+ Бронь</button>
+              <span class="avail-status-pill ${stCls} tabular">${stLabel}</span>
             </div>
 
-            <div class="cabin-slots-wrap">
-              ${cabinBookings.length === 0
-                ? `<span style="font-size:13px; color:var(--muted);">Свободен весь день</span>`
-                : cabinBookings.map((b) => `
-                    <button type="button" class="slot-chip ${b.status}" data-open-sched="${b.id}">
-                      <span class="slot-chip-time tabular">${b.timeInterval} (${STATUS_META[b.status]?.label || ''})</span>
-                      <span class="slot-chip-client">${b.clientName} • ${b.guests} чел.</span>
-                    </button>
-                  `).join('')}
+            <div class="timeline-wrap">
+              <div class="timeline-bar">${timelineHtml}</div>
+              <div class="timeline-ticks tabular">
+                <span>10:00</span><span>14:00</span><span>18:00</span><span>22:00</span><span>02:00</span>
+              </div>
             </div>
-          </div>
+
+            <div class="avail-free-text tabular"><strong>Окна:</strong> ${freeText}</div>
+
+            <div class="slot-matrix">${slotsHtml}</div>
+
+            ${cabinBookings.length > 0 ? `
+              <div class="cabin-slots-wrap">
+                ${cabinBookings.map((b) => `
+                  <button type="button" class="slot-chip ${b.status}" data-open-sched="${b.id}">
+                    <div class="slot-chip-main">
+                      <span class="slot-chip-time tabular">${b.timeInterval} • ${STATUS_META[b.status]?.label || ''}</span>
+                      <span class="slot-chip-client">${b.clientName} • ${b.guests} чел. • ${b.clientPhone}</span>
+                    </div>
+                    <svg class="icon icon-sm" style="color:var(--gold); flex-shrink:0;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <button type="button" class="btn btn-outline btn-sm" data-add-cabin="${c.id}" style="width:100%;">
+              + Поставить бронь в «${c.name}»
+            </button>
+          </article>
         `;
       }).join('');
 
       listEl.querySelectorAll('[data-add-cabin]').forEach((btn) => {
         btn.addEventListener('click', () => {
           openBookingModal(null, { cabinId: btn.dataset.addCabin, date: scheduleDate });
+        });
+      });
+
+      listEl.querySelectorAll('[data-add-slot-cabin]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBookingModal(null, {
+            cabinId: btn.dataset.addSlotCabin,
+            date: scheduleDate,
+            startTime: btn.dataset.addSlotTime
+          });
         });
       });
 
@@ -2022,6 +2661,7 @@
 
     function renderAll() {
       renderKPI();
+      renderTodayAvailStrip();
       renderFilters();
       renderBookingsList();
       renderSchedule();
@@ -2038,6 +2678,57 @@
       ).join('');
     }
 
+    function ensureSelectOption(selectEl, val) {
+      if (!val) return;
+      const exists = Array.from(selectEl.options).some((o) => o.value === val);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        selectEl.appendChild(opt);
+      }
+      selectEl.value = val;
+    }
+
+    function updateModalAvailabilityCheck() {
+      const box = document.getElementById('modalAvailBox');
+      if (!box) return;
+      const id = document.getElementById('fId').value;
+      const cabinId = document.getElementById('fCabin').value;
+      const status = document.getElementById('fStatus').value;
+      const date = document.getElementById('fDate').value;
+      const startTime = document.getElementById('fStartTime').value;
+      const durationLabel = document.getElementById('fDuration').value;
+      const cabin = CABINS.find((c) => c.id === cabinId) || CABINS[0];
+
+      box.className = 'modal-avail-box';
+      if (status === 'cancelled') {
+        box.classList.add('cancelled');
+        box.textContent = 'Статус «Отменена»: это время автоматически освободится на сайте и в сетке.';
+        return;
+      }
+
+      const interval = computeInterval(startTime, durationLabel);
+      const candRange = parseBookingRange({ startTime, durationLabel, timeInterval: interval });
+      const dayList = getCabinDayBookings(cabin, date, id);
+      const conflicts = dayList.filter((b) => {
+        const r = parseBookingRange(b);
+        return rangesOverlap(candRange.start, candRange.end, r.start, r.end);
+      });
+
+      if (conflicts.length > 0) {
+        const hasConfirmed = conflicts.some((c) => c.status !== 'new');
+        box.classList.add(hasConfirmed ? 'conflict' : 'pending');
+        const listStr = conflicts.map((c) => `${c.timeInterval} (${c.clientName}, ${STATUS_META[c.status]?.label || ''})`).join('; ');
+        box.textContent = `Внимание — пересечение! В «${cabin.name}» уже есть: ${listStr}`;
+      } else {
+        const otherStr = dayList.length > 0
+          ? ` Другие брони в этот день: ${dayList.map((b) => b.timeInterval).join(', ')}.`
+          : ' Остальное время свободно.';
+        box.textContent = `Свободно: «${cabin.name}», ${interval}.${otherStr}`;
+      }
+    }
+
     function openBookingModal(booking = null, preset = {}) {
       deleteArmId = null;
       const delBtn = document.getElementById('deleteBookingBtn');
@@ -2049,28 +2740,29 @@
         document.getElementById('fId').value = booking.id;
         document.getElementById('fCabin').value = booking.cabinId || CABINS[0].id;
         document.getElementById('fStatus').value = booking.status || 'new';
-        document.getElementById('fDate').value = booking.date || todayISO;
-        document.getElementById('fStartTime').value = booking.startTime || '18:00';
-        document.getElementById('fDuration').value = booking.durationLabel || '4 часа';
+        document.getElementById('fDate').value = normalizeDateStr(booking.date) || todayISO;
+        ensureSelectOption(document.getElementById('fStartTime'), normalizeTimeStr(booking.startTime) || '18:00');
+        ensureSelectOption(document.getElementById('fDuration'), booking.durationLabel || '4 часа');
         document.getElementById('fGuests').value = booking.guests || 8;
         document.getElementById('fClientName').value = booking.clientName || '';
         document.getElementById('fClientPhone').value = booking.clientPhone || '';
         document.getElementById('fTotalPrice').value = booking.totalPrice || 0;
         document.getElementById('fPrepayment').value = booking.prepayment || 0;
-        document.getElementById('fSource').value = booking.source || 'Сайт';
+        ensureSelectOption(document.getElementById('fSource'), booking.source || 'Сайт');
         document.getElementById('fServicesText').value = booking.servicesText || '';
         document.getElementById('fMenuText').value = booking.menuText || '';
         document.getElementById('fManagerNote').value = booking.managerNote || '';
         delBtn.style.display = 'inline-flex';
       } else {
         const cId = preset.cabinId || CABINS[0].id;
+        const st = preset.startTime || '18:00';
         const dur = '4 часа';
         document.getElementById('modalTitle').textContent = 'Новая бронь';
         document.getElementById('fId').value = '';
         document.getElementById('fCabin').value = cId;
         document.getElementById('fStatus').value = 'confirmed';
         document.getElementById('fDate').value = preset.date || todayISO;
-        document.getElementById('fStartTime').value = '18:00';
+        ensureSelectOption(document.getElementById('fStartTime'), st);
         document.getElementById('fDuration').value = dur;
         document.getElementById('fGuests').value = 8;
         document.getElementById('fClientName').value = '';
@@ -2084,17 +2776,22 @@
         delBtn.style.display = 'none';
       }
 
+      const bodyEl = bookingModal.querySelector('.modal-body');
+      if (bodyEl) bodyEl.scrollTop = 0;
+
       bookingModal.classList.add('open');
-      document.body.classList.add('lock-scroll');
+      lockBodyScroll();
+      updateModalAvailabilityCheck();
     }
 
     function closeBookingModal() {
       bookingModal.classList.remove('open');
-      document.body.classList.remove('lock-scroll');
+      unlockBodyScroll();
     }
 
     // Auto recalculate price when creating a new booking
     function maybeAutoRecalc() {
+      updateModalAvailabilityCheck();
       if (document.getElementById('fId').value) return;
       const cId = document.getElementById('fCabin').value;
       const dur = document.getElementById('fDuration').value;
@@ -2198,72 +2895,63 @@
       document.getElementById('openNewBookingMobile').addEventListener('click', () => openBookingModal(null));
       document.getElementById('closeModalBtn').addEventListener('click', closeBookingModal);
       bookingModal.addEventListener('click', (e) => { if (e.target === bookingModal) closeBookingModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bookingModal.classList.contains('open')) closeBookingModal();
+      });
       document.getElementById('fCabin').addEventListener('change', maybeAutoRecalc);
       document.getElementById('fDuration').addEventListener('change', maybeAutoRecalc);
+      document.getElementById('fDate').addEventListener('change', updateModalAvailabilityCheck);
+      document.getElementById('fStartTime').addEventListener('change', updateModalAvailabilityCheck);
+      document.getElementById('fStatus').addEventListener('change', updateModalAvailabilityCheck);
 
-      // Save booking form
-      document.getElementById('crmBookingForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const id = document.getElementById('fId').value;
-        const cabinId = document.getElementById('fCabin').value;
-        const cabin = CABINS.find((c) => c.id === cabinId) || CABINS[0];
-        const date = document.getElementById('fDate').value;
-        const startTime = document.getElementById('fStartTime').value;
-        const durationLabel = document.getElementById('fDuration').value;
-        const clientName = document.getElementById('fClientName').value.trim();
-        const clientPhone = document.getElementById('fClientPhone').value.trim();
-
-        if (!date || !clientName || !clientPhone) {
-          document.getElementById('modalFormError').style.display = 'block';
-          return;
-        }
-        document.getElementById('modalFormError').style.display = 'none';
-
-        const bookingObj = {
-          id: id || undefined,
-          status: document.getElementById('fStatus').value,
-          source: document.getElementById('fSource').value,
-          cabinId: cabin.id,
-          cabinName: cabin.name,
-          date,
-          startTime,
-          durationLabel,
-          timeInterval: computeInterval(startTime, durationLabel),
-          guests: Number(document.getElementById('fGuests').value) || 1,
-          clientName,
-          clientPhone,
-          totalPrice: Number(document.getElementById('fTotalPrice').value) || 0,
-          prepayment: Number(document.getElementById('fPrepayment').value) || 0,
-          servicesText: document.getElementById('fServicesText').value.trim(),
-          menuText: document.getElementById('fMenuText').value.trim(),
-          managerNote: document.getElementById('fManagerNote').value.trim()
-        };
-
-        try {
-          await pushMutation(id ? 'update_booking' : 'create_booking', { booking: bookingObj });
-          closeBookingModal();
-          showToast(id ? 'Изменения сохранены' : 'Бронь успешно создана');
-        } catch (err) {
-          showToast(`Ошибка: ${err.message}`);
+      // Jump from Bookings tab "Free Today" card
+      document.getElementById('jumpToScheduleBtn').addEventListener('click', () => {
+        scheduleDate = todayISO;
+        schedCabinFilter = 'all';
+        switchView('schedule');
+        renderSchedule();
+      });
+      // Schedule date & calendar controls
+      document.getElementById('schedDateInput').addEventListener('change', (e) => {
+        if (e.target.value) {
+          scheduleDate = e.target.value;
+          const [y, m] = scheduleDate.split('-').map(Number);
+          schedCalYear = y;
+          schedCalMonth = m - 1;
+          renderSchedule();
         }
       });
-
-      // Safe two-tap delete (no browser confirm())
-      document.getElementById('deleteBookingBtn').addEventListener('click', async (e) => {
-        const id = document.getElementById('fId').value;
-        if (!id) return;
-        if (deleteArmId !== id) {
-          deleteArmId = id;
-          e.currentTarget.textContent = 'Нажмите ещё раз для удаления';
-          return;
-        }
-        try {
-          await pushMutation('delete_booking', { id });
-          closeBookingModal();
-          showToast(`Бронь ${id} удалена`);
-        } catch (err) {
-          showToast(`Ошибка: ${err.message}`);
-        }
+      document.getElementById('schedPrevDay').addEventListener('click', () => {
+        scheduleDate = addDaysISO(scheduleDate, -1);
+        renderSchedule();
+      });
+      document.getElementById('schedNextDay').addEventListener('click', () => {
+        scheduleDate = addDaysISO(scheduleDate, 1);
+        renderSchedule();
+      });
+      document.getElementById('schedTodayBtn').addEventListener('click', () => {
+        scheduleDate = todayISO;
+        schedCalYear = todayDateObj.getFullYear();
+        schedCalMonth = todayDateObj.getMonth();
+        renderSchedule();
+      });
+      document.getElementById('toggleMonthCalBtn').addEventListener('click', () => {
+        document.getElementById('schedCalCard').classList.toggle('open');
+        renderScheduleCalendar();
+      });
+      document.getElementById('scalPrevBtn').addEventListener('click', () => {
+        schedCalMonth--;
+        if (schedCalMonth < 0) { schedCalMonth = 11; schedCalYear--; }
+        renderScheduleCalendar();
+      });
+      document.getElementById('scalNextBtn').addEventListener('click', () => {
+        schedCalMonth++;
+        if (schedCalMonth > 11) { schedCalMonth = 0; schedCalYear++; }
+        renderScheduleCalendar();
+      });
+      document.getElementById('copyFreeBtn').addEventListener('click', () => {
+        const text = buildFreeScheduleText(scheduleDate);
+        copyTextSafe(text).then(() => showToast('Свободные окна скопированы для WhatsApp'));
       });
 
       // Search
