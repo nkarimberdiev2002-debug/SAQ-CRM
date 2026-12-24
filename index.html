@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
@@ -94,7 +94,7 @@
     }
 
     body {
-      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
       line-height: 1.5;
       background: var(--bg);
@@ -124,7 +124,7 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; color: inherit; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .serif { font-family: 'Tenor Sans', 'Onest', sans-serif; }
 
     /* Unified Minimalist SVG Icons */
     .icon {
@@ -389,10 +389,10 @@
       min-width: 0;
     }
     .brand-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-family: 'Tenor Sans', 'Onest', sans-serif;
+      font-size: 23px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
       color: var(--primary);
       line-height: 1;
       flex-shrink: 0;
@@ -2060,9 +2060,10 @@
     const STORAGE_CACHE = 'saq_crm_cache_v2';
     const STORAGE_UNLOCKED = 'saq_crm_unlocked_v2';
     const STORAGE_SITE_BRIDGE = 'saq_local_bookings_bridge';
+    const OLD_API_ID = 'AKfycbztiNgZtaTVHFZJIdOrFQZW7xdU6rhDzD008l8MkQ9Z0WPHwBEbYjzt55z-Mhxt-ORh';
 
     const DEFAULT_CFG = {
-      apiUrl: 'https://script.google.com/macros/s/AKfycbztiNgZtaTVHFZJIdOrFQZW7xdU6rhDzD008l8MkQ9Z0WPHwBEbYjzt55z-Mhxt-ORh/exec',
+      apiUrl: 'https://script.google.com/macros/s/AKfycbw4-oG-5T-Qp3NzuTOXHDa1T49e6Wo-ZvO_jvjnkDcHhEvIFlsZ50ziW8FZE2oW4KvW_w/exec',
       pin: '1234',
       pollSec: 15,
       soundEnabled: true
@@ -2083,7 +2084,7 @@
       cancelled: { label: 'Отменена', cls: 'cancelled' }
     };
 
-    const QUICK_SLOTS = ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'];
+    const QUICK_SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'];
     const WEEKDAYS_SHORT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
     const MONTHS_FULL = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
     const MONTHS_GEN = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
@@ -2391,7 +2392,11 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || '{}');
         const merged = { ...DEFAULT_CFG, ...saved };
-        if (!merged.apiUrl) merged.apiUrl = DEFAULT_CFG.apiUrl;
+        // Автоматическая миграция со старого /exec URL на новый
+        if (!merged.apiUrl || merged.apiUrl.includes(OLD_API_ID)) {
+          merged.apiUrl = DEFAULT_CFG.apiUrl;
+          localStorage.setItem(STORAGE_CFG, JSON.stringify(merged));
+        }
         return merged;
       } catch {
         return { ...DEFAULT_CFG };
@@ -2540,7 +2545,7 @@
         }
 
         const url = `${cfg.apiUrl.trim()}?action=list&pin=${encodeURIComponent(cfg.pin)}&t=${Date.now()}`;
-        const res = await fetch(url);
+        const res = await fetch(url, { cache: 'no-store' });
         const data = await res.json();
         if (!data || !data.ok) throw new Error((data && data.error) || 'Ошибка доступа к Google Таблице');
 
