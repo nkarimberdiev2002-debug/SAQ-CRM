@@ -3,50 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0D0C0B" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="SAQ CRM" />
-  <title>SAQ CRM — Панель менеджера</title>
+  <title>SAQ CRM — Управление бронированиями</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       SAQ MANAGER CRM — ETHNO-LUXURY DESIGN SYSTEM (PWA MOBILE + DESKTOP)
+       SAQ MANAGER CRM — CLEAN LIGHT THEME (CALM, FAST, MOBILE + DESKTOP)
        ========================================================================= */
     :root {
-      --bg: #0D0C0B;
-      --surface-1: #151412;
-      --surface-2: #1C1A17;
-      --surface-3: #25221D;
-      --gold: #D4B58D;
-      --gold-light: #E7CEAA;
-      --gold-dim: rgba(212, 181, 141, 0.14);
-      --border: rgba(212, 181, 141, 0.16);
-      --border-strong: rgba(212, 181, 141, 0.38);
-      --text: #F3EDE2;
-      --muted: #9A9185;
+      --bg: #F4F5F7;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FAFB;
+      --surface-hover: #F3F4F6;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
 
-      /* Status Palette */
-      --st-new: #E5B869;
-      --st-new-bg: rgba(229, 184, 105, 0.14);
-      --st-confirmed: #5FA882;
-      --st-confirmed-bg: rgba(95, 168, 130, 0.14);
-      --st-completed: #8A96A8;
-      --st-completed-bg: rgba(138, 150, 168, 0.14);
-      --st-cancelled: #D97373;
-      --st-cancelled-bg: rgba(217, 115, 115, 0.14);
+      --text: #111827;
+      --text-soft: #374151;
+      --muted: #6B7280;
+
+      /* Calm SAQ Brand Accents */
+      --primary: #18181B;
+      --primary-hover: #27272A;
+      --brand: #9A7443;
+      --brand-bg: #FBF6EE;
+      --brand-border: #E7D5BA;
+
+      /* Soft Eye-Friendly Status Colors */
+      --st-new-bg: #FFFBEB;
+      --st-new-border: #F59E0B;
+      --st-new-text: #92400E;
+
+      --st-conf-bg: #ECFDF5;
+      --st-conf-border: #10B981;
+      --st-conf-text: #065F46;
+
+      --st-done-bg: #F3F4F6;
+      --st-done-border: #9CA3AF;
+      --st-done-text: #374151;
+
+      --st-canc-bg: #FEF2F2;
+      --st-canc-border: #EF4444;
+      --st-canc-text: #991B1B;
+
+      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.06);
+      --shadow-lg: 0 18px 48px rgba(17, 24, 39, 0.16);
 
       --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 20px;
-      --header-h: 64px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --header-h: 60px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Gantt dimensions */
+      --gantt-left: 96px;
+      --gantt-col: 58px;
+    }
+
+    @media (min-width: 760px) {
+      :root {
+        --gantt-left: 148px;
+        --gantt-col: 68px;
+      }
     }
 
     *, *::before, *::after {
@@ -67,7 +95,7 @@
 
     body {
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.5;
       background: var(--bg);
       color: var(--text);
@@ -96,6 +124,7 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; color: inherit; }
     .tabular { font-variant-numeric: tabular-nums; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
     /* Unified Minimalist SVG Icons */
     .icon {
@@ -103,13 +132,13 @@
       height: 18px;
       flex-shrink: 0;
       stroke: currentColor;
-      stroke-width: 1.6;
+      stroke-width: 1.75;
       stroke-linecap: round;
       stroke-linejoin: round;
       fill: none;
     }
     .icon-sm { width: 15px; height: 15px; }
-    .icon-lg { width: 22px; height: 22px; }
+    .icon-lg { width: 21px; height: 21px; }
 
     /* Buttons */
     .btn {
@@ -117,76 +146,78 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 44px;
-      padding: 9px 16px;
-      border-radius: 12px;
+      min-height: 42px;
+      padding: 8px 15px;
+      border-radius: 10px;
       border: 1px solid transparent;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
-      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.15s ease;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 12px; border-radius: 9px; }
-    .btn-gold { background: var(--gold); color: #0D0C0B; }
-    .btn-gold:hover { background: var(--gold-light); }
-    .btn-outline { background: rgba(255,255,255,0.02); border-color: var(--border-strong); color: var(--text); }
-    .btn-outline:hover { border-color: var(--gold); background: var(--gold-dim); color: var(--gold-light); }
-    .btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
-    .btn-ghost:hover { color: var(--text); border-color: var(--border-strong); }
-    .btn-success { background: var(--st-confirmed-bg); border-color: rgba(95, 168, 130, 0.45); color: #84CFA7; }
-    .btn-success:hover { background: rgba(95, 168, 130, 0.24); }
-    .btn-danger { background: var(--st-cancelled-bg); border-color: rgba(217, 115, 115, 0.45); color: #EEA0A0; }
-    .btn-danger:hover { background: rgba(217, 115, 115, 0.24); }
+    .btn-sm { min-height: 34px; padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-brand { background: var(--brand); color: #FFFFFF; }
+    .btn-brand:hover { background: #846236; }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-soft); border-color: #9CA3AF; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn-ghost:hover { background: var(--surface-hover); color: var(--text); }
+    .btn-success { background: var(--st-conf-bg); border-color: #A7F3D0; color: var(--st-conf-text); }
+    .btn-success:hover { background: #D1FAE5; }
+    .btn-danger { background: var(--st-canc-bg); border-color: #FECACA; color: var(--st-canc-text); }
+    .btn-danger:hover { background: #FEE2E2; }
 
     .icon-btn {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
-      border-radius: 11px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface-1);
-      color: var(--text);
+      background: var(--surface);
+      color: var(--text-soft);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
-      transition: border-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .icon-btn.spinning svg { animation: spin 0.9s linear infinite; }
+    .icon-btn:hover { background: var(--surface-soft); border-color: var(--border-strong); color: var(--text); }
+    .icon-btn.spinning svg { animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .badge-dot {
       position: absolute;
-      top: 6px;
-      right: 6px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
       border-radius: 999px;
-      background: var(--st-new);
-      color: #0D0C0B;
-      font-size: 10px;
+      background: var(--st-new-border);
+      color: #FFFFFF;
+      font-size: 10.5px;
       font-weight: 700;
       display: none;
       align-items: center;
       justify-content: center;
+      border: 2px solid var(--surface);
     }
     .badge-dot.visible { display: inline-flex; }
 
     /* =========================================================================
-       PIN LOCK SCREEN
+       PIN LOCK SCREEN (LIGHT)
        ========================================================================= */
     .lock-screen {
       position: fixed;
       inset: 0;
       z-index: 300;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(212, 181, 141, 0.12), transparent 55%),
-        var(--bg);
+      background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -197,30 +228,30 @@
     .lock-card {
       width: 100%;
       max-width: 360px;
-      background: var(--surface-1);
-      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--shadow-lg);
     }
 
     .pin-dots {
       display: flex;
       justify-content: center;
       gap: 14px;
-      margin: 22px 0 12px;
+      margin: 20px 0 10px;
     }
     .pin-dot {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 1.5px solid var(--border-strong);
-      transition: background-color 0.18s ease, transform 0.18s ease;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
     .pin-dot.filled {
-      background: var(--gold);
-      border-color: var(--gold);
+      background: var(--primary);
+      border-color: var(--primary);
       transform: scale(1.1);
     }
 
@@ -228,33 +259,49 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
     .pin-key {
-      min-height: 54px;
-      border-radius: 14px;
+      min-height: 52px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-soft);
       color: var(--text);
       font-size: 20px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.12s ease;
     }
-    .pin-key:hover { border-color: var(--gold); background: var(--surface-2); }
+    .pin-key:hover { background: var(--surface-hover); }
     .pin-key:active { transform: scale(0.96); }
 
-    .pin-error {
-      min-height: 20px;
+    .pin-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
       font-size: 12.5px;
-      color: var(--st-cancelled);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pin-remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .pin-error {
+      min-height: 18px;
+      font-size: 12.5px;
+      color: var(--st-canc-text);
+      font-weight: 500;
     }
 
     /* =========================================================================
-       LIVE NOTIFICATION BANNER (NEW BOOKING ALERT)
+       LIVE ALERT & TOAST
        ========================================================================= */
     .live-alert {
       position: fixed;
@@ -264,11 +311,11 @@
       z-index: 220;
       width: calc(100% - 24px);
       max-width: 520px;
-      background: linear-gradient(135deg, #231D15, #171410);
-      border: 1px solid var(--gold);
+      background: var(--surface);
+      border: 1.5px solid var(--st-new-border);
       border-radius: var(--radius-md);
       padding: 12px 14px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -276,11 +323,7 @@
       gap: 10px;
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
-    }
-    .live-alert > div {
-      flex: 1 1 180px;
-      min-width: 0;
+      transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
     }
     .live-alert.show {
       transform: translate(-50%, 0);
@@ -288,33 +331,30 @@
       pointer-events: auto;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
-      bottom: calc(86px + var(--safe-bottom));
+      bottom: calc(84px + var(--safe-bottom));
       left: 50%;
-      transform: translate(-50%, 24px);
+      transform: translate(-50%, 20px);
       z-index: 260;
       padding: 10px 16px;
-      border-radius: 14px;
-      background: var(--surface-3);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
       font-size: 13px;
       font-weight: 500;
       text-align: center;
       opacity: 0;
       pointer-events: none;
-      white-space: normal;
-      line-height: 1.35;
       max-width: calc(100% - 28px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: var(--shadow-lg);
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    @media (min-width: 960px) { .toast { bottom: 28px; } }
+    @media (min-width: 960px) { .toast { bottom: 24px; } }
 
     /* =========================================================================
-       TOP HEADER & DESKTOP NAVIGATION
+       TOPBAR
        ========================================================================= */
     .topbar {
       position: fixed;
@@ -322,81 +362,120 @@
       left: 0;
       right: 0;
       width: 100%;
-      max-width: 100%;
       z-index: 90;
       padding-top: var(--safe-top);
-      background: rgba(13, 12, 11, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       height: var(--header-h);
-      padding: 0 clamp(10px, 3vw, 28px);
+      padding: 0 clamp(12px, 3vw, 24px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
 
     .brand-block {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
-      flex: 1 1 auto;
     }
     .brand-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(20px, 5vw, 24px);
+      font-size: 24px;
+      font-weight: 700;
       letter-spacing: 0.14em;
-      color: var(--gold-light);
+      color: var(--primary);
       line-height: 1;
       flex-shrink: 0;
     }
+    .brand-sub {
+      color: var(--brand);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: none;
+    }
+    @media (min-width: 460px) { .brand-sub { display: inline; } }
+
     .conn-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
+      gap: 6px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       border: 1px solid var(--border);
-      background: var(--surface-1);
+      background: var(--surface-soft);
       color: var(--muted);
       white-space: nowrap;
-      max-width: 124px;
-      min-width: 0;
+      max-width: 136px;
       overflow: hidden;
     }
-    .conn-pill #connLabel {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .conn-pill #connLabel { overflow: hidden; text-overflow: ellipsis; }
     .conn-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: var(--st-new);
+      background: #9CA3AF;
     }
-    .conn-pill.live .conn-dot { background: var(--st-confirmed); }
-    .conn-pill.live { color: #9EDBB9; border-color: rgba(95, 168, 130, 0.35); }
-    .conn-pill.err { color: #EEA0A0; border-color: rgba(217, 115, 115, 0.45); }
-    .conn-pill.err .conn-dot { background: var(--st-cancelled); }
+    .conn-pill.live { background: var(--st-conf-bg); border-color: #A7F3D0; color: var(--st-conf-text); }
+    .conn-pill.live .conn-dot { background: var(--st-conf-border); }
+    .conn-pill.syncing { background: var(--st-new-bg); border-color: #FDE68A; color: var(--st-new-text); }
+    .conn-pill.syncing .conn-dot { background: var(--st-new-border); }
+    .conn-pill.err { background: var(--st-canc-bg); border-color: #FECACA; color: var(--st-canc-text); }
+    .conn-pill.err .conn-dot { background: var(--st-canc-border); }
+
+    .desktop-tabs {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .desktop-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
+    .desktop-tab:hover { color: var(--text); }
     .desktop-tab.active {
-      background: var(--gold-dim);
-      color: var(--gold-light);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
     }
+    .tab-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--st-new-border);
+      color: #FFFFFF;
+      display: none;
+    }
+    .tab-badge.visible { display: inline-flex; }
 
     .topbar-actions {
       display: flex;
@@ -404,7 +483,6 @@
       gap: 8px;
       flex-shrink: 0;
     }
-
     .desktop-only { display: none; }
     @media (min-width: 960px) {
       .desktop-tabs { display: flex; }
@@ -412,134 +490,667 @@
     }
 
     /* =========================================================================
-       MAIN CONTAINER & KPI STRIP
+       MAIN WORKSPACE
        ========================================================================= */
     .app-main {
-      max-width: 1320px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
-      padding: calc(var(--header-h) + var(--safe-top) + 14px) clamp(12px, 3vw, 28px) 28px;
+      padding: calc(var(--header-h) + var(--safe-top) + 14px) clamp(10px, 3vw, 24px) 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
-    .view-panel { display: none; flex-direction: column; gap: 16px; min-width: 0; max-width: 100%; }
+    .view-panel { display: none; flex-direction: column; gap: 14px; min-width: 0; max-width: 100%; }
     .view-panel.active { display: flex; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      width: 100%;
-    }
-    @media (min-width: 760px) {
-      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    }
-
-    .kpi-card {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 12px;
-      min-width: 0;
-      overflow: hidden;
-    }
-    @media (min-width: 760px) {
-      .kpi-card { padding: 14px 16px; }
-    }
-    .kpi-card.highlight {
-      border-color: rgba(229, 184, 105, 0.45);
-      background: linear-gradient(180deg, rgba(229, 184, 105, 0.08), var(--surface-1));
-    }
-    .kpi-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      min-width: 0;
-    }
-    .kpi-label span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .kpi-val {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(19px, 5vw, 32px);
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.1;
-      overflow-wrap: anywhere;
-    }
-    .kpi-card.highlight .kpi-val { color: var(--st-new); }
-
-    /* Compact "Free Today" strip inside Bookings tab */
-    .today-avail-card {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
+    /* =========================================================================
+       PENDING INBOX STRIP (ALWAYS VISIBLE WHEN NEW REQUESTS EXIST)
+       ========================================================================= */
+    .pending-box {
+      display: none;
+      background: var(--st-new-bg);
+      border: 1px solid #FCD34D;
       border-radius: var(--radius-md);
       padding: 12px 14px;
-      display: flex;
       flex-direction: column;
       gap: 10px;
-      min-width: 0;
     }
-    .today-avail-head {
+    .pending-box.visible { display: flex; }
+    .pending-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .today-avail-title {
+    .pending-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--st-new-text);
+    }
+    .pending-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 820px) {
+      .pending-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pending-item {
+      background: var(--surface);
+      border: 1px solid #FDE68A;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      min-width: 0;
+    }
+    .pending-info { min-width: 0; flex: 1 1 180px; }
+    .pending-info strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pending-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pending-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       KPI COMPACT STRIP
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-xs);
+      min-width: 0;
+    }
+    .kpi-card.alert {
+      border-color: #FCD34D;
+      background: #FFFDF5;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-val {
+      font-size: clamp(18px, 4.2vw, 24px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .kpi-card.alert .kpi-val { color: var(--st-new-text); }
+
+    /* =========================================================================
+       DATE NAV + 21-DAY STRIP + CALENDAR POPOVER
+       ========================================================================= */
+    .board-controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+      min-width: 0;
+    }
+
+    .board-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .date-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .date-trigger-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .date-trigger-btn:hover { background: var(--surface-hover); }
+
+    .board-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Segmented View Switch (Gantt vs Cards) */
+    .seg-control {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .today-avail-strip {
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Scrollable 21-Day Date Strip */
+    .date-strip {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
-      padding-bottom: 2px;
+      padding: 2px 0;
       max-width: 100%;
     }
-    .today-avail-strip::-webkit-scrollbar { display: none; }
-    .mini-cabin-pill {
+    .date-strip::-webkit-scrollbar { display: none; }
+
+    .day-pill {
       flex: 0 0 auto;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      padding: 8px 11px;
-      border-radius: 10px;
+      min-width: 64px;
+      padding: 7px 8px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
       cursor: pointer;
-      text-align: left;
-      transition: border-color 0.2s ease;
+      position: relative;
+      transition: all 0.15s ease;
     }
-    .mini-cabin-pill:hover { border-color: var(--gold); }
-    .mini-cabin-pill.free { border-color: rgba(95, 168, 130, 0.42); }
-    .mini-cabin-pill.partial { border-color: rgba(229, 184, 105, 0.42); }
-    .mini-cabin-pill.full { border-color: rgba(217, 115, 115, 0.42); }
-    .mini-cabin-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
-    .mini-cabin-stat { font-size: 10.5px; color: var(--muted); }
-    .mini-cabin-pill.free .mini-cabin-stat { color: #84CFA7; }
-    .mini-cabin-pill.partial .mini-cabin-stat { color: #E5B869; }
-    .mini-cabin-pill.full .mini-cabin-stat { color: #EEA0A0; }
+    .day-pill:hover { border-color: var(--border-strong); background: var(--surface); }
+    .day-pill.is-today { border-color: var(--brand); }
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .day-pill-wd {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .day-pill-num {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .day-pill-meta {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--st-conf-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .day-pill-meta.has-bookings { color: var(--brand); }
+    .day-pill-meta.has-new { color: var(--st-new-text); }
+    .day-pill.active .day-pill-wd,
+    .day-pill.active .day-pill-num,
+    .day-pill.active .day-pill-meta { color: #FFFFFF; }
+    .day-new-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--st-new-border);
+    }
+
+    /* Collapsible Month Calendar */
+    .cal-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cal-card.open { display: block; }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-title {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-weekdays span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      min-height: 44px;
+      padding: 4px 2px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .cal-day:hover { background: var(--surface-soft); }
+    .cal-day.is-past { opacity: 0.45; }
+    .cal-day.is-today { border-color: var(--brand); }
+    .cal-day.is-selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      opacity: 1;
+    }
+    .cal-day-num { font-size: 13px; font-weight: 700; line-height: 1; }
+    .cal-day-tag { font-size: 9.5px; font-weight: 600; color: var(--muted); line-height: 1; }
+    .cal-day-tag.busy { color: var(--st-conf-text); }
+    .cal-day-tag.has-new { color: var(--st-new-text); }
+    .cal-day.is-selected .cal-day-tag { color: rgba(255,255,255,0.85); }
 
     /* =========================================================================
-       FILTERS & BOOKINGS LIST
+       TRUE VISUAL SHAKHMATKA (GANTT GRID: CABINS x HOURS 10:00 - 02:00)
+       ========================================================================= */
+    .gantt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .gantt-topbar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-soft);
+      font-size: 12px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+    }
+    .legend-swatch.free { background: #FFFFFF; border-color: var(--border-strong); }
+    .legend-swatch.new { background: var(--st-new-bg); border-color: var(--st-new-border); }
+    .legend-swatch.confirmed { background: var(--st-conf-bg); border-color: var(--st-conf-border); }
+    .legend-swatch.completed { background: var(--st-done-bg); border-color: var(--st-done-border); }
+
+    .gantt-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      position: relative;
+    }
+
+    .gantt-table {
+      width: calc(var(--gantt-left) + 16 * var(--gantt-col));
+      min-width: 100%;
+      position: relative;
+    }
+
+    .gantt-header-row {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .gantt-corner {
+      width: var(--gantt-left);
+      flex: 0 0 var(--gantt-left);
+      position: sticky;
+      left: 0;
+      z-index: 6;
+      background: var(--surface-soft);
+      border-right: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+    }
+
+    .gantt-hours-head {
+      display: grid;
+      grid-template-columns: repeat(16, var(--gantt-col));
+      flex: 1;
+    }
+
+    .gantt-hour-label {
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      border-right: 1px solid #F1F2F4;
+    }
+    .gantt-hour-label.is-now {
+      color: #DC2626;
+      font-weight: 700;
+      background: #FEF2F2;
+    }
+
+    .gantt-row {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      min-height: 70px;
+      position: relative;
+    }
+    .gantt-row:last-child { border-bottom: none; }
+
+    .gantt-cabin-cell {
+      width: var(--gantt-left);
+      flex: 0 0 var(--gantt-left);
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 2px 0 6px rgba(17, 24, 39, 0.03);
+    }
+    .gantt-cabin-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .gantt-cabin-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .gantt-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(16, var(--gantt-col));
+      flex: 1;
+      background: var(--surface);
+    }
+
+    .gantt-cell {
+      border: none;
+      border-right: 1px solid #F1F3F5;
+      background: transparent;
+      cursor: pointer;
+      min-height: 70px;
+      position: relative;
+      transition: background-color 0.12s ease;
+    }
+    .gantt-cell:hover { background: #F0FDF4; }
+    .gantt-cell:hover::after {
+      content: "+";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--st-conf-border);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Current time red vertical line */
+    .now-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #EF4444;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Positioned Booking Block inside Gantt Track */
+    .gantt-block {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      z-index: 4;
+      border-radius: 9px;
+      border: 1px solid var(--st-conf-border);
+      border-left: 4px solid var(--st-conf-border);
+      background: var(--st-conf-bg);
+      color: var(--st-conf-text);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .gantt-block:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.14);
+      z-index: 5;
+    }
+    .gantt-block.status-new {
+      background: var(--st-new-bg);
+      border-color: var(--st-new-border);
+      color: var(--st-new-text);
+    }
+    .gantt-block.status-completed {
+      background: var(--st-done-bg);
+      border-color: var(--st-done-border);
+      color: var(--st-done-text);
+    }
+
+    .gb-title {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gb-meta {
+      font-size: 10.5px;
+      opacity: 0.9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       CARDS MODE FOR DAY AVAILABILITY (ALTERNATIVE TO GANTT)
+       ========================================================================= */
+    .day-cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .day-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .cabin-day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+    .cabin-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cabin-day-title { font-size: 16px; font-weight: 700; color: var(--text); }
+    .cabin-day-free {
+      font-size: 12px;
+      color: var(--text-soft);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .cabin-day-free strong { color: var(--st-conf-text); }
+
+    .slot-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 380px) {
+      .slot-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .slot-pill {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .slot-pill.free { border-color: #A7F3D0; background: #F0FDF4; color: var(--st-conf-text); }
+    .slot-pill.new { border-color: #FCD34D; background: var(--st-new-bg); color: var(--st-new-text); }
+    .slot-pill.confirmed { border-color: #93C5FD; background: #EFF6FF; color: #1E40AF; }
+    .slot-pill strong { font-size: 12px; }
+    .slot-pill span { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .day-booking-chip {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--st-conf-border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .day-booking-chip.new { border-left-color: var(--st-new-border); background: var(--st-new-bg); }
+    .day-booking-chip:hover { background: var(--surface-hover); }
+
+    /* =========================================================================
+       BOOKINGS LIST VIEW (ALL DATES + FILTERS + SEARCH)
        ========================================================================= */
     .toolbar {
       display: flex;
@@ -547,11 +1158,7 @@
       gap: 10px;
     }
     @media (min-width: 820px) {
-      .toolbar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
+      .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
     }
 
     .filter-pills {
@@ -564,32 +1171,29 @@
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface-1);
+      background: var(--surface);
       color: var(--muted);
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
     }
     .filter-pill.active {
-      background: var(--gold-dim);
-      border-color: var(--gold);
-      color: var(--gold-light);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
     }
     .pill-count {
       font-size: 11px;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.06);
+      background: rgba(17, 24, 39, 0.08);
     }
+    .filter-pill.active .pill-count { background: rgba(255, 255, 255, 0.2); }
 
-    .search-box {
-      position: relative;
-      width: 100%;
-    }
+    .search-box { position: relative; width: 100%; }
     @media (min-width: 820px) { .search-box { width: 280px; } }
     .search-box svg {
       position: absolute;
@@ -601,41 +1205,42 @@
     }
     .search-input {
       width: 100%;
-      min-height: 42px;
+      min-height: 40px;
       padding: 8px 12px 8px 36px;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface-1);
+      background: var(--surface);
       color: var(--text);
       font-size: 16px;
       outline: none;
     }
-    .search-input:focus { border-color: var(--gold); }
+    .search-input:focus { border-color: var(--primary); }
 
     .bookings-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
-    @media (min-width: 880px) {
+    @media (min-width: 860px) {
       .bookings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .b-card {
-      background: var(--surface-1);
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
       min-width: 0;
-      transition: border-color 0.2s ease;
     }
-    .b-card.status-new { border-left: 3px solid var(--st-new); }
-    .b-card.status-confirmed { border-left: 3px solid var(--st-confirmed); }
-    .b-card.status-completed { border-left: 3px solid var(--st-completed); opacity: 0.85; }
-    .b-card.status-cancelled { border-left: 3px solid var(--st-cancelled); opacity: 0.7; }
+    .b-card.status-new { border-left-color: var(--st-new-border); }
+    .b-card.status-confirmed { border-left-color: var(--st-conf-border); }
+    .b-card.status-completed { border-left-color: var(--st-done-border); opacity: 0.85; }
+    .b-card.status-cancelled { border-left-color: var(--st-canc-border); opacity: 0.72; }
 
     .b-top {
       display: flex;
@@ -644,23 +1249,12 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .b-id-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .b-id {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-    }
+    .b-id { font-size: 12px; font-weight: 700; color: var(--brand); }
     .b-source {
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--surface-2);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       color: var(--muted);
     }
@@ -668,79 +1262,30 @@
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 5px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .status-badge.new { background: var(--st-new-bg); color: var(--st-new); }
-    .status-badge.confirmed { background: var(--st-confirmed-bg); color: #84CFA7; }
-    .status-badge.completed { background: var(--st-completed-bg); color: #B4C0D2; }
-    .status-badge.cancelled { background: var(--st-cancelled-bg); color: #EEA0A0; }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      animation: pulse 1.6s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.75); }
-    }
+    .status-badge.new { background: var(--st-new-bg); color: var(--st-new-text); border: 1px solid #FDE68A; }
+    .status-badge.confirmed { background: var(--st-conf-bg); color: var(--st-conf-text); border: 1px solid #A7F3D0; }
+    .status-badge.completed { background: var(--st-done-bg); color: var(--st-done-text); border: 1px solid var(--border); }
+    .status-badge.cancelled { background: var(--st-canc-bg); color: var(--st-canc-text); border: 1px solid #FECACA; }
 
     .b-main {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px 12px;
-      min-width: 0;
     }
-    .b-main > div { min-width: 0; }
-    .b-cabin {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      color: var(--text);
-      line-height: 1.1;
-      overflow-wrap: break-word;
-    }
-    .b-when {
-      font-size: 12.5px;
-      color: var(--gold-light);
-      margin-top: 3px;
-    }
-    .b-money {
-      text-align: left;
-    }
-    @media (min-width: 420px) {
-      .b-money { text-align: right; }
-    }
-    .b-cabin {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 25px;
-      color: var(--text);
-      line-height: 1.1;
-    }
-    .b-when {
-      font-size: 13px;
-      color: var(--gold-light);
-      margin-top: 3px;
-    }
-    .b-money {
-      text-align: right;
-    }
-    .b-total {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .b-prepay {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .b-prepay.paid { color: #84CFA7; }
+    .b-cabin { font-size: 19px; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .b-when { font-size: 13px; color: var(--brand); font-weight: 600; margin-top: 2px; }
+    .b-money { text-align: left; }
+    @media (min-width: 420px) { .b-money { text-align: right; } }
+    .b-total { font-size: 17px; font-weight: 700; color: var(--text); }
+    .b-prepay { font-size: 11.5px; color: var(--muted); }
+    .b-prepay.paid { color: var(--st-conf-text); font-weight: 600; }
 
     .b-client {
       display: flex;
@@ -748,10 +1293,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid rgba(212, 181, 141, 0.1);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       font-size: 13px;
     }
 
@@ -760,447 +1305,27 @@
       color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       overflow-wrap: anywhere;
     }
-    .b-extras strong { color: #D7CFC3; font-weight: 500; }
+    .b-extras strong { color: var(--text-soft); font-weight: 600; }
 
     .b-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       padding-top: 8px;
-      border-top: 1px solid rgba(212, 181, 141, 0.1);
+      border-top: 1px solid var(--border);
     }
-    .b-actions .btn { flex: 1 1 120px; min-width: 0; }
+    .b-actions .btn { flex: 1 1 115px; min-width: 0; }
+
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
-      background: var(--surface-1);
-      border: 1px dashed var(--border);
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
       color: var(--muted);
-    }
-
-    /* =========================================================================
-       AVAILABILITY & SCHEDULE (SHAKHMATKA + MONTH CALENDAR + TIMELINE)
-       ========================================================================= */
-    .date-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      min-width: 0;
-    }
-    @media (min-width: 780px) {
-      .date-bar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 14px 16px;
-      }
-    }
-    .date-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-      min-width: 0;
-    }
-    @media (min-width: 780px) { .date-nav { width: auto; } }
-    .date-input-clean {
-      flex: 1 1 auto;
-      min-width: 0;
-      max-width: 100%;
-      min-height: 42px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      display: block;
-      color-scheme: dark;
-    }
-    .date-bar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* 14-day quick horizontal strip */
-    .sched-date-strip {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      padding: 2px 0 4px;
-      width: 100%;
-      max-width: 100%;
-    }
-    .sched-date-strip::-webkit-scrollbar { display: none; }
-    .day-pill {
-      flex: 0 0 auto;
-      min-width: 68px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .day-pill:hover { border-color: var(--border-strong); }
-    .day-pill.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #0D0C0B;
-    }
-    .day-pill-wd {
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    .day-pill-num {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--text);
-    }
-    .day-pill-dot-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 9.5px;
-      font-weight: 600;
-      margin-top: 2px;
-      color: #84CFA7;
-    }
-    .day-pill-dot-row.partial { color: #E5B869; }
-    .day-pill-dot-row.busy { color: #EEA0A0; }
-    .day-pill.active .day-pill-wd,
-    .day-pill.active .day-pill-num,
-    .day-pill.active .day-pill-dot-row {
-      color: #0D0C0B;
-    }
-
-    /* Collapsible Month Calendar */
-    .sched-cal-card {
-      display: none;
-      background: var(--surface-1);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      min-width: 0;
-    }
-    .sched-cal-card.open { display: block; }
-    .scal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .scal-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      color: var(--gold-light);
-      text-transform: capitalize;
-    }
-    .scal-weekdays, .scal-days {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-      text-align: center;
-      width: 100%;
-    }
-    .scal-weekdays span {
-      font-size: 10.5px;
-      color: var(--muted);
-      text-transform: uppercase;
-      padding-bottom: 4px;
-    }
-    .scal-day {
-      min-width: 0;
-      min-height: 46px;
-      padding: 4px 2px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-    }
-    .scal-day.is-past { opacity: 0.4; }
-    .scal-day.is-today { border-color: rgba(212, 181, 141, 0.55); }
-    .scal-day.is-selected {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #0D0C0B;
-      opacity: 1;
-    }
-    .scal-day-num { font-size: 13px; font-weight: 600; line-height: 1; }
-    .scal-day-tag {
-      font-size: 9px;
-      font-weight: 600;
-      line-height: 1;
-      color: #84CFA7;
-    }
-    .scal-day-tag.partial { color: #E5B869; }
-    .scal-day-tag.busy { color: #EEA0A0; }
-    .scal-day.is-selected .scal-day-tag { color: #1F1912; }
-
-    /* Summary & Cabin filter bar */
-    .sched-summary-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-    }
-    @media (min-width: 780px) {
-      .sched-summary-bar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-    .sched-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .legend-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .legend-dot.free { background: var(--st-confirmed); }
-    .legend-dot.new { background: var(--st-new); }
-    .legend-dot.busy { background: var(--st-cancelled); }
-
-    .sched-cabin-filter {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-      max-width: 100%;
-    }
-    .sched-cabin-filter::-webkit-scrollbar { display: none; }
-    .sched-cabin-filter .filter-pill { flex: 0 0 auto; }
-
-    /* Detailed Cabin Availability Cards */
-    .schedule-list {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-      width: 100%;
-    }
-    @media (min-width: 980px) {
-      .schedule-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    }
-
-    .avail-cabin-card {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
-      max-width: 100%;
-    }
-    .avail-cabin-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      min-width: 0;
-    }
-    .avail-cabin-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .avail-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .avail-status-pill.free { background: var(--st-confirmed-bg); color: #84CFA7; }
-    .avail-status-pill.partial { background: var(--st-new-bg); color: var(--st-new); }
-    .avail-status-pill.full { background: var(--st-cancelled-bg); color: #EEA0A0; }
-
-    /* Visual 10:00 -> 02:00 Hourly Bar */
-    .timeline-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      width: 100%;
-      min-width: 0;
-    }
-    .timeline-bar {
-      display: grid;
-      grid-template-columns: repeat(16, minmax(0, 1fr));
-      gap: 2px;
-      width: 100%;
-      height: 16px;
-    }
-    .t-seg {
-      border-radius: 3px;
-      background: rgba(95, 168, 130, 0.34);
-      border: 1px solid rgba(95, 168, 130, 0.45);
-      min-width: 0;
-    }
-    .t-seg.new {
-      background: rgba(229, 184, 105, 0.72);
-      border-color: var(--st-new);
-    }
-    .t-seg.confirmed {
-      background: rgba(217, 115, 115, 0.78);
-      border-color: var(--st-cancelled);
-    }
-    .timeline-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    /* Clickable Slot Matrix */
-    .slot-matrix {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      width: 100%;
-    }
-    @media (min-width: 420px) {
-      .slot-matrix { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    .matrix-slot {
-      min-width: 0;
-      min-height: 48px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 2px;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.18s ease, transform 0.12s ease;
-    }
-    .matrix-slot:active { transform: scale(0.97); }
-    .matrix-slot.free {
-      border-color: rgba(95, 168, 130, 0.36);
-      background: rgba(95, 168, 130, 0.06);
-    }
-    .matrix-slot.free:hover { border-color: #84CFA7; }
-    .matrix-slot.new {
-      border-color: rgba(229, 184, 105, 0.55);
-      background: var(--st-new-bg);
-    }
-    .matrix-slot.confirmed {
-      border-color: rgba(217, 115, 115, 0.45);
-      background: var(--st-cancelled-bg);
-    }
-    .matrix-slot-time { font-size: 12.5px; font-weight: 700; line-height: 1.1; }
-    .matrix-slot-sub {
-      font-size: 10px;
-      line-height: 1.15;
-      color: #84CFA7;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .matrix-slot.new .matrix-slot-sub { color: var(--st-new); }
-    .matrix-slot.confirmed .matrix-slot-sub { color: #EEA0A0; }
-
-    .avail-free-text {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: var(--bg);
-      border: 1px solid rgba(212, 181, 141, 0.1);
-      line-height: 1.4;
-    }
-    .avail-free-text strong { color: var(--gold-light); font-weight: 600; }
-
-    .cabin-slots-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-    .slot-chip {
-      width: 100%;
-      min-width: 0;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-      transition: border-color 0.2s ease;
-    }
-    .slot-chip:hover { border-color: var(--gold); }
-    .slot-chip.new { border-color: rgba(229, 184, 105, 0.55); background: var(--st-new-bg); }
-    .slot-chip.confirmed { border-color: rgba(217, 115, 115, 0.45); background: var(--st-cancelled-bg); }
-    .slot-chip-main { min-width: 0; flex: 1; }
-    .slot-chip-time { display: block; font-size: 12.5px; font-weight: 700; color: var(--text); }
-    .slot-chip-client {
-      display: block;
-      font-size: 11.5px;
-      color: #D7CFC3;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     /* =========================================================================
@@ -1209,34 +1334,34 @@
     .settings-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
     @media (min-width: 860px) {
       .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     .panel-card {
-      background: var(--surface-1);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
+      box-shadow: var(--shadow-xs);
     }
-    .panel-card h3 { font-size: 24px; color: var(--gold-light); }
+    .panel-card h3 { font-size: 18px; font-weight: 700; color: var(--text); }
 
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
       max-width: 100%;
     }
     .field-label {
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -1244,43 +1369,35 @@
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      min-height: 44px;
-      padding: 10px 12px;
+      min-height: 42px;
+      padding: 9px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--text);
       font-size: 16px;
       display: block;
       outline: none;
-      color-scheme: dark;
     }
-    .field-input[type="date"],
-    .date-input-clean[type="date"] {
-      -webkit-appearance: none;
-      appearance: none;
-      min-width: 0;
-      max-width: 100%;
-      width: 100%;
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
     }
-    .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--gold); }
 
-    .setting-toggle-row {
+    .setting-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 12px;
-      border-radius: 12px;
-      background: var(--bg);
+      border-radius: 11px;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      min-width: 0;
     }
-    .setting-toggle-row > div { flex: 1 1 180px; min-width: 0; }
 
     /* =========================================================================
-       MODALS (ROCK-SOLID FIXED HEADER + SCROLLABLE BODY + FIXED FOOTER)
+       MODALS (FIXED HEADER & FOOTER, CLEAN LIGHT SHEET)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1288,9 +1405,9 @@
       width: 100%;
       height: 100dvh;
       z-index: 240;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(17, 24, 39, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1307,29 +1424,27 @@
     .modal-sheet {
       position: relative;
       width: 100%;
-      max-width: 620px;
-      max-height: min(92dvh, calc(100dvh - 12px - var(--safe-top)));
+      max-width: 600px;
+      max-height: min(92dvh, calc(100dvh - 10px - var(--safe-top)));
       display: flex;
       flex-direction: column;
-      background: var(--surface-1);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px 22px 0 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
       overflow: hidden;
+      box-shadow: var(--shadow-lg);
       overscroll-behavior: contain;
       touch-action: pan-y;
     }
     @media (min-width: 680px) {
-      .modal-sheet {
-        border-radius: var(--radius-lg);
-        max-height: 90dvh;
-      }
+      .modal-sheet { border-radius: var(--radius-lg); max-height: 90dvh; }
     }
 
     .modal-grabber {
-      width: 40px;
+      width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(212, 181, 141, 0.32);
+      background: var(--border-strong);
       margin: 8px auto 0;
       flex: 0 0 auto;
     }
@@ -1340,13 +1455,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
-      background: var(--surface-1);
+      background: var(--surface);
     }
-    @media (min-width: 680px) { .modal-head { padding: 18px 22px 14px; } }
-    .modal-head h3 { font-size: 25px; color: var(--gold-light); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (min-width: 680px) { .modal-head { padding: 16px 20px; } }
+    .modal-head h3 { font-size: 19px; font-weight: 700; color: var(--text); }
 
     .modal-form {
       display: flex;
@@ -1368,57 +1483,68 @@
       padding: 14px 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
     }
-    @media (min-width: 680px) { .modal-body { padding: 18px 22px; } }
+    @media (min-width: 680px) { .modal-body { padding: 16px 20px; } }
 
     .modal-foot {
       flex: 0 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       padding: 12px 16px calc(12px + var(--safe-bottom));
       border-top: 1px solid var(--border);
-      background: var(--surface-1);
+      background: var(--surface);
     }
-    @media (min-width: 680px) { .modal-foot { padding: 14px 22px; } }
+    @media (min-width: 680px) { .modal-foot { padding: 14px 20px; } }
+
+    .modal-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
 
     .modal-avail-box {
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       font-size: 12.5px;
+      font-weight: 500;
       line-height: 1.4;
-      border: 1px solid rgba(95, 168, 130, 0.35);
-      background: var(--st-confirmed-bg);
-      color: #9EDBB9;
+      border: 1px solid #A7F3D0;
+      background: var(--st-conf-bg);
+      color: var(--st-conf-text);
     }
     .modal-avail-box.conflict {
-      border-color: rgba(217, 115, 115, 0.5);
-      background: var(--st-cancelled-bg);
-      color: #F2B1B1;
+      border-color: #FECACA;
+      background: var(--st-canc-bg);
+      color: var(--st-canc-text);
     }
     .modal-avail-box.pending {
-      border-color: rgba(229, 184, 105, 0.5);
+      border-color: #FDE68A;
       background: var(--st-new-bg);
-      color: #F0D29A;
+      color: var(--st-new-text);
     }
     .modal-avail-box.cancelled {
       border-color: var(--border);
-      background: var(--surface-2);
+      background: var(--surface-soft);
       color: var(--muted);
     }
 
     .form-2col {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
+      gap: 10px;
       width: 100%;
     }
-    @media (min-width: 540px) {
+    @media (min-width: 520px) {
       .form-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* Mobile Bottom Navigation */
+    /* =========================================================================
+       MOBILE BOTTOM NAVIGATION
+       ========================================================================= */
     .mobile-nav {
       position: fixed;
       left: 0;
@@ -1428,38 +1554,37 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
-      padding: 8px 8px calc(8px + var(--safe-bottom));
-      background: rgba(13, 12, 11, 0.95);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border-strong);
+      padding: 7px 8px calc(7px + var(--safe-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
     }
     @media (min-width: 960px) { .mobile-nav { display: none; } }
 
     .mobile-nav-btn {
       min-height: 48px;
       border: none;
-      border-radius: 12px;
+      border-radius: 11px;
       background: transparent;
       color: var(--muted);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       position: relative;
     }
     .mobile-nav-btn.active {
-      color: var(--gold-light);
-      background: var(--gold-dim);
+      color: var(--primary);
+      background: var(--bg);
     }
     .mobile-nav-btn.add-btn {
-      background: var(--gold);
-      color: #0D0C0B;
-      font-weight: 700;
+      background: var(--primary);
+      color: #FFFFFF;
     }
   </style>
 </head>
@@ -1470,9 +1595,9 @@
        ========================================================================= -->
   <div class="lock-screen" id="lockScreen">
     <div class="lock-card">
-      <div class="serif" style="font-size:32px; letter-spacing:0.2em; color:var(--gold-light);">SAQ</div>
-      <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin-top:4px;">Manager CRM • PWA</div>
-      <p style="font-size:13px; color:var(--muted); margin-top:14px;">Введите PIN-код менеджера<br /><span style="font-size:11.5px; opacity:0.75;">(по умолчанию: 1234)</span></p>
+      <div class="serif" style="font-size:32px; font-weight:700; letter-spacing:0.18em; color:var(--primary);">SAQ</div>
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--brand); margin-top:2px;">Manager CRM</div>
+      <p style="font-size:13px; color:var(--muted); margin-top:10px;">Введите PIN-код менеджера <span style="opacity:0.75;">(1234)</span></p>
 
       <div class="pin-dots" id="pinDots">
         <span class="pin-dot"></span>
@@ -1492,22 +1617,27 @@
         <button type="button" class="pin-key" data-digit="7">7</button>
         <button type="button" class="pin-key" data-digit="8">8</button>
         <button type="button" class="pin-key" data-digit="9">9</button>
-        <button type="button" class="pin-key" id="pinClearBtn" aria-label="Очистить" style="font-size:13px; color:var(--muted);">Сброс</button>
+        <button type="button" class="pin-key" id="pinClearBtn" style="font-size:13px; color:var(--muted);">Сброс</button>
         <button type="button" class="pin-key" data-digit="0">0</button>
         <button type="button" class="pin-key" id="pinBackBtn" aria-label="Удалить">
           <svg class="icon" viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
         </button>
       </div>
+
+      <label class="pin-remember">
+        <input type="checkbox" id="rememberDeviceCheck" checked />
+        Запомнить вход на этом устройстве
+      </label>
     </div>
   </div>
 
-  <!-- Live Incoming Booking Alert Banner -->
+  <!-- Live Incoming Booking Alert -->
   <div class="live-alert" id="liveAlert" role="alert">
-    <div style="min-width:0;">
-      <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--st-new); font-weight:700;">Новая заявка на бронь</div>
-      <div id="liveAlertText" style="font-size:13.5px; color:var(--text); margin-top:2px;">—</div>
+    <div style="flex:1 1 180px; min-width:0;">
+      <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--st-new-text); font-weight:700;">Новая заявка на бронь</div>
+      <div id="liveAlertText" style="font-size:13.5px; color:var(--text); font-weight:600; margin-top:2px;">—</div>
     </div>
-    <button type="button" class="btn btn-gold btn-sm" id="liveAlertOpenBtn">Открыть</button>
+    <button type="button" class="btn btn-primary btn-sm" id="liveAlertOpenBtn">Открыть</button>
   </div>
 
   <!-- Toast -->
@@ -1520,36 +1650,38 @@
     <div class="topbar-inner">
       <div class="brand-block">
         <span class="brand-title">SAQ</span>
+        <span class="brand-sub">CRM</span>
         <span class="conn-pill" id="connPill">
           <span class="conn-dot"></span>
-          <span id="connLabel">Демо</span>
+          <span id="connLabel">Подключение...</span>
         </span>
       </div>
 
       <nav class="desktop-tabs" aria-label="Разделы CRM">
-        <button type="button" class="desktop-tab active" data-view="bookings">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          Заявки
+        <button type="button" class="desktop-tab active" data-view="schedule">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Шахматка
         </button>
-        <button type="button" class="desktop-tab" data-view="schedule">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Свободно / Сетка
+        <button type="button" class="desktop-tab" data-view="bookings">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Все заявки
+          <span class="tab-badge" id="desktopNewBadge">0</span>
         </button>
         <button type="button" class="desktop-tab" data-view="settings">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Подключение и PWA
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Настройки
         </button>
       </nav>
 
       <div class="topbar-actions">
-        <button type="button" class="icon-btn" id="notifyHeaderBtn" aria-label="Уведомления" title="Включить уведомления">
+        <button type="button" class="icon-btn" id="notifyHeaderBtn" aria-label="Уведомления" title="Новые заявки">
           <svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span class="badge-dot" id="newBadgeCount">0</span>
         </button>
-        <button type="button" class="icon-btn" id="syncBtn" aria-label="Обновить из Google Таблиц" title="Синхронизировать">
+        <button type="button" class="icon-btn" id="syncBtn" aria-label="Обновить" title="Обновить из Google Таблиц">
           <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
         </button>
-        <button type="button" class="btn btn-gold desktop-only" id="openNewBookingDesktop">
+        <button type="button" class="btn btn-primary desktop-only" id="openNewBookingDesktop">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Новая бронь
         </button>
@@ -1558,40 +1690,116 @@
   </header>
 
   <!-- =========================================================================
-       MAIN APP WORKSPACE
+       MAIN WORKSPACE
        ========================================================================= -->
   <main class="app-main">
 
-    <!-- KPI Overview -->
-    <section class="kpi-grid">
-      <div class="kpi-card highlight">
-        <div class="kpi-label"><span>Новые заявки</span><svg class="icon icon-sm" style="color:var(--st-new);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-        <div class="kpi-val tabular" id="kpiNew">0</div>
+    <!-- Actionable New Requests Strip (appears automatically when new bookings arrive) -->
+    <section class="pending-box" id="pendingBox">
+      <div class="pending-head">
+        <span class="pending-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="pendingTitleText">Новые заявки ждут подтверждения</span>
+        </span>
+        <button type="button" class="btn btn-outline btn-sm" id="goPendingListBtn">Все заявки</button>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label"><span>На сегодня</span><svg class="icon icon-sm" style="color:var(--gold);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        <div class="kpi-val tabular" id="kpiToday">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label"><span>Подтверждено</span><svg class="icon icon-sm" style="color:var(--st-confirmed);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <div class="kpi-val tabular" id="kpiRevenue">0 ₸</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label"><span>Предоплаты</span><svg class="icon icon-sm" style="color:var(--gold);" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
-        <div class="kpi-val tabular" id="kpiPrepay">0 ₸</div>
-      </div>
+      <div class="pending-list" id="pendingList"></div>
     </section>
 
-    <!-- VIEW 1: BOOKINGS LIST -->
-    <section class="view-panel active" id="view-bookings">
-      <div class="today-avail-card">
-        <div class="today-avail-head">
-          <span class="today-avail-title">Свободные бани сегодня</span>
-          <button type="button" class="btn btn-outline btn-sm" id="jumpToScheduleBtn">Открыть сетку →</button>
+    <!-- VIEW 1 (DEFAULT): VISUAL SHAKHMATKA (TODAY + ANY DATE) -->
+    <section class="view-panel active" id="view-schedule">
+      <!-- Date Controls + 21-day strip -->
+      <div class="board-controls">
+        <div class="board-top-row">
+          <div class="date-stepper">
+            <button type="button" class="icon-btn" id="schedPrevDay" aria-label="Предыдущий день">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="date-trigger-btn" id="toggleMonthCalBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="selectedDateLabel">Сегодня</span>
+            </button>
+            <button type="button" class="icon-btn" id="schedNextDay" aria-label="Следующий день">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="board-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="schedTodayBtn">Сегодня</button>
+            <div class="seg-control" role="tablist">
+              <button type="button" class="seg-btn active" id="modeGanttBtn">Сетка</button>
+              <button type="button" class="seg-btn" id="modeCardsBtn">Карточки</button>
+            </div>
+            <button type="button" class="btn btn-brand btn-sm" id="copyFreeBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Свободные
+            </button>
+          </div>
         </div>
-        <div class="today-avail-strip" id="todayAvailStrip"></div>
+
+        <div class="date-strip" id="schedDateStrip"></div>
       </div>
 
+      <!-- Collapsible Month Calendar -->
+      <div class="cal-card" id="schedCalCard">
+        <div class="cal-head">
+          <div class="cal-title" id="scalMonthTitle"></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="icon-btn" id="scalPrevBtn" aria-label="Предыдущий месяц">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="scalNextBtn" aria-label="Следующий месяц">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div class="cal-days tabular" id="scalDaysGrid"></div>
+      </div>
+
+      <!-- Visual Gantt Board (Default Mode) -->
+      <div class="gantt-card" id="ganttContainer">
+        <div class="gantt-topbar">
+          <span id="schedDaySummary" style="font-weight:600; color:var(--text);">—</span>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-swatch free"></span>Свободно (нажмите для брони)</span>
+            <span class="legend-item"><span class="legend-swatch new"></span>Новая</span>
+            <span class="legend-item"><span class="legend-swatch confirmed"></span>Подтверждена</span>
+          </div>
+        </div>
+        <div class="gantt-scroll" id="ganttScroll">
+          <div class="gantt-table" id="ganttTable"></div>
+        </div>
+      </div>
+
+      <!-- Alternative Day Cards Mode -->
+      <div class="day-cards-grid" id="dayCardsContainer" style="display:none;"></div>
+
+      <!-- Compact KPI Strip for Selected Date & Overall -->
+      <section class="kpi-grid">
+        <div class="kpi-card" id="kpiNewCard">
+          <div class="kpi-label">Новые заявки (все даты)</div>
+          <div class="kpi-val tabular" id="kpiNew">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpiDayLabel">Броней на дату</div>
+          <div class="kpi-val tabular" id="kpiDayCount">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Подтверждено (сумма)</div>
+          <div class="kpi-val tabular" id="kpiRevenue">0 ₸</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Предоплаты (всего)</div>
+          <div class="kpi-val tabular" id="kpiPrepay">0 ₸</div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: ALL BOOKINGS LIST -->
+    <section class="view-panel" id="view-bookings">
       <div class="toolbar">
         <div class="filter-pills" id="statusFilters"></div>
         <div class="search-box">
@@ -1603,78 +1811,13 @@
       <div class="bookings-grid" id="bookingsList"></div>
     </section>
 
-    <!-- VIEW 2: SCHEDULE (AVAILABILITY + CALENDAR + TIMELINE) -->
-    <section class="view-panel" id="view-schedule">
-      <div class="date-bar">
-        <div class="date-nav">
-          <button type="button" class="icon-btn" id="schedPrevDay" aria-label="Предыдущий день">
-            <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <input type="date" id="schedDateInput" class="date-input-clean tabular" />
-          <button type="button" class="icon-btn" id="schedNextDay" aria-label="Следующий день">
-            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-        <div class="date-bar-actions">
-          <button type="button" class="btn btn-outline btn-sm" id="schedTodayBtn">Сегодня</button>
-          <button type="button" class="btn btn-outline btn-sm" id="toggleMonthCalBtn">
-            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Календарь
-          </button>
-          <button type="button" class="btn btn-gold btn-sm" id="copyFreeBtn">
-            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Скопировать свободные
-          </button>
-        </div>
-      </div>
-
-      <!-- 14-day quick selector with occupancy status -->
-      <div class="sched-date-strip" id="schedDateStrip"></div>
-
-      <!-- Collapsible full month calendar with occupancy per day -->
-      <div class="sched-cal-card" id="schedCalCard">
-        <div class="scal-head">
-          <div class="scal-title" id="scalMonthTitle"></div>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="icon-btn" style="width:36px; height:36px;" id="scalPrevBtn" aria-label="Предыдущий месяц">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <button type="button" class="icon-btn" style="width:36px; height:36px;" id="scalNextBtn" aria-label="Следующий месяц">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="scal-weekdays">
-          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
-        </div>
-        <div class="scal-days tabular" id="scalDaysGrid"></div>
-      </div>
-
-      <!-- Summary & Legend -->
-      <div class="sched-summary-bar">
-        <div id="schedDaySummary" style="font-size:13px; color:var(--text); font-weight:500;">—</div>
-        <div class="sched-legend">
-          <span class="legend-item"><span class="legend-dot free"></span>Свободно</span>
-          <span class="legend-item"><span class="legend-dot new"></span>Ожидает</span>
-          <span class="legend-item"><span class="legend-dot busy"></span>Занято</span>
-        </div>
-      </div>
-
-      <!-- Filter by cabin or only-free -->
-      <div class="sched-cabin-filter" id="schedCabinFilter"></div>
-
-      <!-- Detailed cabins schedule cards -->
-      <div class="schedule-list" id="scheduleList"></div>
-    </section>
-
-    <!-- VIEW 3: SETTINGS & PWA NOTIFICATIONS -->
+    <!-- VIEW 3: SETTINGS & PWA -->
     <section class="view-panel" id="view-settings">
       <div class="settings-grid">
-        <!-- Google Sheets Connection -->
         <div class="panel-card">
           <h3>Подключение Google Таблиц</h3>
           <p style="font-size:13px; color:var(--muted);">
-            Вставьте URL развёрнутого веб-приложения Google Apps Script (`gas_backend.gs`). После сохранения CRM начнёт в реальном времени читать и обновлять заявки в вашей таблице.
+            CRM сохраняет изменения на экране мгновенно (0 мс) и отправляет их в Google Таблицу в фоне, чтобы вы не ждали ответа сервера.
           </p>
 
           <div class="field-group">
@@ -1698,20 +1841,15 @@
             </div>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <button type="button" class="btn btn-gold" id="saveSettingsBtn">Сохранить и подключить</button>
-            <button type="button" class="btn btn-outline" id="resetDemoBtn">Сбросить демо-данные</button>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-primary" id="saveSettingsBtn">Сохранить и обновить</button>
+            <button type="button" class="btn btn-outline" id="lockAppBtn">Заблокировать PIN</button>
           </div>
         </div>
 
-        <!-- PWA & Notifications -->
         <div class="panel-card">
           <h3>Уведомления и установка PWA</h3>
-          <p style="font-size:13px; color:var(--muted);">
-            Установите CRM на главный экран смартфона, включите системные уведомления и звук — при поступлении новой заявки с сайта вы сразу получите сигнал.
-          </p>
-
-          <div class="setting-toggle-row">
+          <div class="setting-row">
             <div>
               <div style="font-size:13.5px; font-weight:600;">Системные уведомления PWA</div>
               <div id="notifStatusText" style="font-size:12px; color:var(--muted);">Проверка статуса...</div>
@@ -1719,30 +1857,23 @@
             <button type="button" class="btn btn-outline btn-sm" id="requestNotifBtn">Включить</button>
           </div>
 
-          <div class="setting-toggle-row">
+          <div class="setting-row">
             <div>
               <div style="font-size:13.5px; font-weight:600;">Звуковой сигнал новой заявки</div>
-              <div style="font-size:12px; color:var(--muted);">Мягкий двойной сигнал при новом бронировании</div>
+              <div style="font-size:12px; color:var(--muted);">Мягкий сигнал при поступлении новой брони</div>
             </div>
             <button type="button" class="btn btn-outline btn-sm" id="toggleSoundBtn">Вкл</button>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
-            <button type="button" class="btn btn-gold" id="installPwaBtn" style="display:none;">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Установить на телефон (PWA)
-            </button>
-            <button type="button" class="btn btn-outline" id="simulateIncomingBtn">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              Тест уведомления (новая бронь)
-            </button>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-primary" id="installPwaBtn" style="display:none;">Установить на телефон (PWA)</button>
+            <button type="button" class="btn btn-outline" id="simulateIncomingBtn">Тест уведомления</button>
           </div>
 
-          <div style="padding:12px; border-radius:12px; background:var(--bg); border:1px solid var(--border); font-size:12px; color:var(--muted); line-height:1.55;">
-            <strong style="color:var(--gold-light); display:block; margin-bottom:4px;">Как установить на iPhone / Android:</strong>
-            • <strong>iPhone (Safari):</strong> откройте ссылку CRM → нажмите «Поделиться» → «На экран „Домой“». Затем откройте иконку с рабочего стола и нажмите «Включить» выше.<br />
-            • <strong>Android (Chrome):</strong> нажмите кнопку «Установить на телефон» или меню ⋮ → «Установить приложение».<br />
-            • <strong>Для пушей на заблокированный экран:</strong> вставьте Telegram Bot Token в <code>gas_backend.gs</code> — тогда Google Таблица сама пришлёт мгновенный пуш в Telegram даже при закрытом телефоне.
+          <div style="padding:11px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border); font-size:12px; color:var(--muted); line-height:1.5;">
+            <strong style="color:var(--text); display:block; margin-bottom:3px;">Установка на телефон:</strong>
+            • <strong>iPhone (Safari):</strong> Поделиться → «На экран „Домой“».<br />
+            • <strong>Android (Chrome):</strong> Меню ⋮ → «Установить приложение».
           </div>
         </div>
       </div>
@@ -1752,17 +1883,18 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-nav" aria-label="Навигация CRM">
-    <button type="button" class="mobile-nav-btn active" data-view="bookings">
+    <button type="button" class="mobile-nav-btn active" data-view="schedule">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Шахматка</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="bookings">
       <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
       <span>Заявки</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view="schedule">
-      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>Свободно</span>
+      <span class="badge-dot" id="mobileNewBadge">0</span>
     </button>
     <button type="button" class="mobile-nav-btn add-btn" id="openNewBookingMobile">
       <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      <span>Бронь</span>
+      <span>+ Бронь</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-view="settings">
       <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1771,7 +1903,7 @@
   </nav>
 
   <!-- =========================================================================
-       MODAL: CREATE / EDIT BOOKING (FIXED HEADER & FOOTER, SCROLLABLE BODY)
+       MODAL: CREATE / EDIT / QUICK ACTIONS FOR BOOKING
        ========================================================================= -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1787,6 +1919,14 @@
         <div class="modal-body">
           <input type="hidden" id="fId" />
 
+          <!-- Instant 1-tap actions when editing an existing booking -->
+          <div class="modal-quick-actions" id="modalQuickActions" style="display:none;">
+            <button type="button" class="btn btn-success btn-sm" id="quickConfirmBtn">Подтвердить</button>
+            <button type="button" class="btn btn-outline btn-sm" id="quickWaBtn">WhatsApp</button>
+            <a href="#" class="btn btn-outline btn-sm" id="quickCallBtn">Позвонить</a>
+            <button type="button" class="btn btn-danger btn-sm" id="quickCancelBtn">Отменить</button>
+          </div>
+
           <div class="form-2col">
             <div class="field-group">
               <label class="field-label" for="fCabin">Сруб</label>
@@ -1795,7 +1935,7 @@
             <div class="field-group">
               <label class="field-label" for="fStatus">Статус</label>
               <select id="fStatus" class="field-select">
-                <option value="new">Новая (ожидает ответа)</option>
+                <option value="new">Новая (ожидает)</option>
                 <option value="confirmed">Подтверждена</option>
                 <option value="completed">Завершена</option>
                 <option value="cancelled">Отменена</option>
@@ -1833,6 +1973,7 @@
             <div class="field-group">
               <label class="field-label" for="fDuration">Длительность / Пакет</label>
               <select id="fDuration" class="field-select">
+                <option value="2 часа">2 часа</option>
                 <option value="3 часа">3 часа</option>
                 <option value="4 часа" selected>4 часа</option>
                 <option value="5 часов">5 часов</option>
@@ -1847,7 +1988,6 @@
             </div>
           </div>
 
-          <!-- Live availability & overlap check inside modal -->
           <div class="modal-avail-box" id="modalAvailBox">Проверка доступности...</div>
 
           <div class="form-2col">
@@ -1874,7 +2014,7 @@
 
           <div class="form-2col">
             <div class="field-group">
-              <label class="field-label" for="fSource">Источник заявки</label>
+              <label class="field-label" for="fSource">Источник</label>
               <select id="fSource" class="field-select">
                 <option value="CRM / Телефон">CRM / Телефон</option>
                 <option value="WhatsApp">WhatsApp</option>
@@ -1884,7 +2024,7 @@
               </select>
             </div>
             <div class="field-group">
-              <label class="field-label" for="fServicesText">Доп. услуги (чан, пармастер)</label>
+              <label class="field-label" for="fServicesText">Доп. услуги</label>
               <input type="text" id="fServicesText" class="field-input" placeholder="Горячий чан, пармастер" />
             </div>
           </div>
@@ -1895,17 +2035,17 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="fManagerNote">Заметка менеджера / комментарий гостя</label>
-            <textarea id="fManagerNote" rows="2" class="field-textarea" placeholder="Например: прогреть чан к 17:30, Kaspi чек получен"></textarea>
+            <label class="field-label" for="fManagerNote">Заметка менеджера</label>
+            <textarea id="fManagerNote" rows="2" class="field-textarea" placeholder="Прогреть чан к 17:30, предоплата Kaspi..."></textarea>
           </div>
 
-          <div id="modalFormError" style="display:none; font-size:13px; color:var(--st-cancelled);">
-            Заполните имя клиента, телефон и дату визита.
+          <div id="modalFormError" style="display:none; font-size:13px; color:var(--st-canc-text); font-weight:600;">
+            Укажите имя клиента, телефон и дату визита.
           </div>
         </div>
 
         <div class="modal-foot">
-          <button type="submit" class="btn btn-gold" style="flex:1 1 160px;">Сохранить бронь</button>
+          <button type="submit" class="btn btn-primary" style="flex:1 1 160px;">Сохранить бронь</button>
           <button type="button" class="btn btn-danger" id="deleteBookingBtn" style="display:none;">Удалить</button>
         </div>
       </form>
@@ -1913,7 +2053,14 @@
   </div>
 
   <script>
-    // Default Settings (pre-connected to your Google Apps Script!)
+    // =========================================================================
+    // CONSTANTS & CONFIGURATION
+    // =========================================================================
+    const STORAGE_CFG = 'saq_crm_cfg_v2';
+    const STORAGE_CACHE = 'saq_crm_cache_v2';
+    const STORAGE_UNLOCKED = 'saq_crm_unlocked_v2';
+    const STORAGE_SITE_BRIDGE = 'saq_local_bookings_bridge';
+
     const DEFAULT_CFG = {
       apiUrl: 'https://script.google.com/macros/s/AKfycbztiNgZtaTVHFZJIdOrFQZW7xdU6rhDzD008l8MkQ9Z0WPHwBEbYjzt55z-Mhxt-ORh/exec',
       pin: '1234',
@@ -1921,69 +2068,214 @@
       soundEnabled: true
     };
 
+    const CABINS = [
+      { id: 'berel', name: 'Берел', aliases: ['berel', 'берел'], maxGuests: 12, hourlyPrice: 35000, packagePrice: 120000 },
+      { id: 'tangaly', name: 'Тангалы', aliases: ['tangaly', 'тангал', 'тамгал'], maxGuests: 15, hourlyPrice: 45000, packagePrice: 160000 },
+      { id: 'issyk', name: 'Иссык', aliases: ['issyk', 'иссык', 'есік'], maxGuests: 20, hourlyPrice: 55000, packagePrice: 200000 },
+      { id: 'uygarak', name: 'Уйгарак', aliases: ['uygarak', 'уйгарак', 'уйғарақ'], maxGuests: 25, hourlyPrice: 65000, packagePrice: 240000 },
+      { id: 'eleke', name: 'Елеке Сазы', aliases: ['eleke', 'елеке'], maxGuests: 40, hourlyPrice: 85000, packagePrice: 320000 }
+    ];
+
+    const STATUS_META = {
+      new: { label: 'Новая', cls: 'new' },
+      confirmed: { label: 'Подтверждена', cls: 'confirmed' },
+      completed: { label: 'Завершена', cls: 'completed' },
+      cancelled: { label: 'Отменена', cls: 'cancelled' }
+    };
+
     const QUICK_SLOTS = ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'];
     const WEEKDAYS_SHORT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
     const MONTHS_FULL = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+    const MONTHS_GEN = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    const MONTHS_GEN_LONG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
+    // =========================================================================
+    // STATE + OPTIMISTIC SYNC QUEUE
+    // =========================================================================
     let cfg = loadConfig();
     let bookings = [];
     let knownIds = new Set();
     let pollTimer = null;
     let deferredInstallPrompt = null;
-    let activeView = 'bookings';
+    let activeView = 'schedule'; // Default to visual Shakhmatka!
+    let boardMode = 'gantt';     // 'gantt' | 'cards'
     let activeStatusFilter = 'all';
     let searchQuery = '';
     let deleteArmId = null;
     let savedScrollY = 0;
 
-    const todayDateObj = new Date();
-    const todayISO = toLocalISO(todayDateObj);
+    // Optimistic UI protection: prevents stale GET responses from overwriting fresh edits
+    const pendingMutations = new Map(); // id -> { action, booking, ts }
+    const syncQueue = [];
+    let isQueueRunning = false;
+
+    const nowObj = new Date();
+    const todayISO = toLocalISO(nowObj);
     let scheduleDate = todayISO;
-    let schedCalYear = todayDateObj.getFullYear();
-    let schedCalMonth = todayDateObj.getMonth();
-    let schedCabinFilter = 'all'; // 'all' | 'free_only' | cabin.id
+    let schedCalYear = nowObj.getFullYear();
+    let schedCalMonth = nowObj.getMonth();
 
     // =========================================================================
-    // HELPERS (DATES, RANGES, OVERLAPS, CLIPBOARD)
+    // CORE NORMALIZATION & HELPER FUNCTIONS
     // =========================================================================
+    function toLocalISO(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function addDaysISO(iso, delta) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return toLocalISO(dt);
+    }
+
+    function formatDateRu(iso, longMonth = false) {
+      if (!iso) return '—';
+      const parts = iso.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return iso;
+      const [y, m, d] = parts;
+      const dt = new Date(y, m - 1, d);
+      const wd = WEEKDAYS_SHORT[dt.getDay()];
+      const mon = longMonth ? MONTHS_GEN_LONG[m - 1] : MONTHS_GEN[m - 1];
+      if (iso === todayISO) return `Сегодня, ${d} ${mon}`;
+      if (iso === addDaysISO(todayISO, 1)) return `Завтра, ${d} ${mon}`;
+      return `${d} ${mon}, ${wd}`;
+    }
+
+    function formatPrice(num) {
+      const n = Math.round(Number(num) || 0);
+      return `${n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₸`;
+    }
+
     function formatHour(h) {
       return `${String(h % 24).padStart(2, '0')}:00`;
     }
 
+    function cleanPhoneDigits(phone) {
+      let digits = String(phone || '').replace(/\D/g, '');
+      if (digits.length === 11 && digits.startsWith('8')) digits = '7' + digits.slice(1);
+      return digits;
+    }
+
+    /**
+     * Rock-solid date normalizer: handles YYYY-MM-DD, DD.MM.YYYY, and Google Sheets ISO Date strings with timezone!
+     */
     function normalizeDateStr(val) {
       if (!val) return '';
-      const s = String(val).trim();
-      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (iso) return iso[0];
-      const ru = s.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
-      if (ru) return `${ru[3]}-${ru[2]}-${ru[1]}`;
-      const parsed = new Date(s);
-      if (!isNaN(parsed.getTime())) return toLocalISO(parsed);
+      const s = String(val).trim().replace(/^'+/, '');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const ru = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (ru) return `${ru[3]}-${String(ru[2]).padStart(2, '0')}-${String(ru[1]).padStart(2, '0')}`;
+      // Full ISO timestamp from Google Sheets (e.g. 2026-12-23T19:00:00.000Z in UTC+5 -> 2026-12-24 local!)
+      if (s.includes('T') || s.includes('GMT')) {
+        const dt = new Date(s);
+        if (!isNaN(dt.getTime())) return toLocalISO(dt);
+      }
+      const isoPrefix = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoPrefix) return isoPrefix[0];
       return s;
     }
 
+    /**
+     * Rock-solid time normalizer: handles "18:00" and Google Sheets 1899-12-30T... Date strings!
+     */
     function normalizeTimeStr(val) {
       if (!val) return '';
-      const s = String(val).trim();
+      const s = String(val).trim().replace(/^'+/, '');
+      if (/^\d{1,2}:\d{2}$/.test(s)) {
+        const [h, m] = s.split(':');
+        return `${String(parseInt(h, 10)).padStart(2, '0')}:${m}`;
+      }
+      if (s.includes('T') || s.includes('GMT')) {
+        const dt = new Date(s);
+        if (!isNaN(dt.getTime())) {
+          return `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+        }
+      }
       const m = s.match(/(\d{1,2}):(\d{2})/);
-      return m ? `${String(m[1]).padStart(2, '0')}:${m[2]}` : s;
+      return m ? `${String(parseInt(m[1], 10)).padStart(2, '0')}:${m[2]}` : '';
+    }
+
+    function normalizeStatus(val) {
+      const s = String(val || 'new').trim().toLowerCase();
+      if (s === 'new' || s.includes('нов')) return 'new';
+      if (s === 'confirmed' || s.includes('подтв')) return 'confirmed';
+      if (s === 'completed' || s.includes('заверш')) return 'completed';
+      if (s === 'cancelled' || s.includes('отмен')) return 'cancelled';
+      return 'new';
+    }
+
+    function resolveCabin(cabinId, cabinName) {
+      const idLow = String(cabinId || '').trim().toLowerCase();
+      const nameLow = String(cabinName || '').trim().toLowerCase();
+      return CABINS.find((c) =>
+        (idLow && c.id === idLow) ||
+        c.aliases.some((a) => nameLow.includes(a) || idLow.includes(a))
+      ) || null;
+    }
+
+    function computeInterval(startTime, durationLabel) {
+      const durLow = String(durationLabel || '').toLowerCase();
+      if (durLow.includes('дневн')) return '12:00 — 18:00';
+      if (durLow.includes('вечер')) return '19:00 — 01:00';
+      const st = normalizeTimeStr(startTime) || '18:00';
+      const startH = parseInt(st.split(':')[0], 10);
+      const hours = parseInt(durLow, 10) || 4;
+      return `${st} — ${formatHour(startH + hours)}`;
+    }
+
+    function computeAutoPrice(cabinId, durationLabel) {
+      const c = resolveCabin(cabinId, '') || CABINS[0];
+      const durLow = String(durationLabel || '').toLowerCase();
+      if (durLow.includes('пакет') || durLow.includes('дневн') || durLow.includes('вечер')) {
+        return c.packagePrice;
+      }
+      const hours = parseInt(durLow, 10) || 4;
+      return c.hourlyPrice * hours;
     }
 
     function parseBookingRange(b) {
-      const m = String(b.timeInterval || '').match(/(\d{1,2}):\d{2}\s*[—–-]\s*(\d{1,2}):\d{2}/);
+      const interval = String(b.timeInterval || '');
+      const m = interval.match(/(\d{1,2}):\d{2}\s*[—–-]\s*(\d{1,2}):\d{2}/);
       if (m) {
         const start = parseInt(m[1], 10);
         let end = parseInt(m[2], 10);
         if (end <= start) end += 24;
         return { start, end };
       }
-      const durStr = String(b.durationLabel || '').toLowerCase();
-      if (durStr.includes('дневн')) return { start: 12, end: 18 };
-      if (durStr.includes('вечер')) return { start: 19, end: 25 };
+      const durLow = String(b.durationLabel || '').toLowerCase();
+      if (durLow.includes('дневн')) return { start: 12, end: 18 };
+      if (durLow.includes('вечер')) return { start: 19, end: 25 };
       const st = normalizeTimeStr(b.startTime) || '18:00';
       const start = parseInt(st.split(':')[0], 10);
-      const hours = parseInt(durStr, 10) || 4;
+      const hours = parseInt(durLow, 10) || 4;
       return { start, end: start + hours };
+    }
+
+    function normalizeBookingRecord(raw) {
+      const cabin = resolveCabin(raw.cabinId, raw.cabinName);
+      const startTime = normalizeTimeStr(raw.startTime) || '18:00';
+      const durationLabel = String(raw.durationLabel || '4 часа');
+      const timeInterval = String(raw.timeInterval || '').trim() || computeInterval(startTime, durationLabel);
+      return {
+        id: String(raw.id || `SAQ-${Math.floor(1100 + Math.random() * 8800)}`),
+        createdAt: String(raw.createdAt || new Date().toISOString()),
+        status: normalizeStatus(raw.status),
+        source: String(raw.source || 'Сайт'),
+        cabinId: cabin ? cabin.id : String(raw.cabinId || CABINS[0].id),
+        cabinName: cabin ? cabin.name : String(raw.cabinName || CABINS[0].name),
+        date: normalizeDateStr(raw.date) || todayISO,
+        startTime,
+        timeInterval,
+        durationLabel,
+        guests: Number(raw.guests) || 1,
+        clientName: String(raw.clientName || 'Гость'),
+        clientPhone: String(raw.clientPhone || ''),
+        totalPrice: Number(raw.totalPrice) || 0,
+        prepayment: Number(raw.prepayment) || 0,
+        servicesText: String(raw.servicesText || ''),
+        menuText: String(raw.menuText || ''),
+        managerNote: String(raw.managerNote || '')
+      };
     }
 
     function rangesOverlap(aStart, aEnd, bStart, bEnd) {
@@ -1991,15 +2283,12 @@
     }
 
     function getCabinDayBookings(cabin, dateISO, excludeId = '') {
-      const cId = String(cabin.id || '').toLowerCase();
-      const cName = String(cabin.name || '').toLowerCase();
       return bookings
         .filter((b) => {
           if (b.date !== dateISO || b.status === 'cancelled') return false;
           if (excludeId && String(b.id) === String(excludeId)) return false;
-          const bId = String(b.cabinId || '').trim().toLowerCase();
-          const bName = String(b.cabinName || '').trim().toLowerCase();
-          return (bId && bId === cId) || (bName && bName === cName);
+          const resolved = resolveCabin(b.cabinId, b.cabinName);
+          return resolved ? resolved.id === cabin.id : false;
         })
         .sort((a, b) => parseBookingRange(a).start - parseBookingRange(b).start);
     }
@@ -2012,10 +2301,7 @@
         const r = parseBookingRange(b);
         for (let h = Math.max(10, r.start); h < Math.min(26, r.end); h++) {
           if (map[h].state !== 'confirmed') {
-            map[h] = {
-              state: b.status === 'new' ? 'new' : 'confirmed',
-              booking: b
-            };
+            map[h] = { state: b.status === 'new' ? 'new' : 'confirmed', booking: b };
           }
         }
       });
@@ -2036,7 +2322,7 @@
       }
       if (start !== null) ranges.push(`${formatHour(start)}–02:00`);
       if (ranges.length === 0) return 'занято весь день';
-      if (ranges.length === 1 && ranges[0] === '10:00–02:00') return 'весь день (10:00–02:00)';
+      if (ranges.length === 1 && ranges[0] === '10:00–02:00') return 'свободно весь день (10:00–02:00)';
       return ranges.join(', ');
     }
 
@@ -2047,20 +2333,25 @@
       return cnt;
     }
 
-    function getDayOverviewStats(dateISO) {
-      let fullFreeCabins = 0;
-      let partialCabins = 0;
-      let fullBusyCabins = 0;
-      let activeBookings = 0;
+    function getDayStats(dateISO) {
+      let activeCount = 0;
+      let newCount = 0;
+      let freeCabins = 0;
       CABINS.forEach((c) => {
         const list = getCabinDayBookings(c, dateISO);
-        activeBookings += list.length;
-        const freeH = getCabinFreeHoursCount(c, dateISO);
-        if (freeH === 16) fullFreeCabins++;
-        else if (freeH === 0) fullBusyCabins++;
-        else partialCabins++;
+        activeCount += list.length;
+        newCount += list.filter((b) => b.status === 'new').length;
+        if (getCabinFreeHoursCount(c, dateISO) === 16) freeCabins++;
       });
-      return { fullFreeCabins, partialCabins, fullBusyCabins, activeBookings };
+      return { activeCount, newCount, freeCabins };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function copyTextSafe(text) {
@@ -2100,7 +2391,7 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || '{}');
         const merged = { ...DEFAULT_CFG, ...saved };
-        if (!merged.apiUrl && DEFAULT_CFG.apiUrl) merged.apiUrl = DEFAULT_CFG.apiUrl;
+        if (!merged.apiUrl) merged.apiUrl = DEFAULT_CFG.apiUrl;
         return merged;
       } catch {
         return { ...DEFAULT_CFG };
@@ -2111,560 +2402,667 @@
       try { localStorage.setItem(STORAGE_CFG, JSON.stringify(cfg)); } catch {}
     }
 
-    // =========================================================================
-    // DYNAMIC PWA MANIFEST & ICON (SINGLE-FILE INSTALLABLE PWA)
-    // =========================================================================
-    function initDynamicPWA() {
+    function loadCachedBookings() {
       try {
-        const cv = document.createElement('canvas');
-        cv.width = 512; cv.height = 512;
-        const ctx = cv.getContext('2d');
-        ctx.fillStyle = '#0D0C0B';
-        ctx.fillRect(0, 0, 512, 512);
-        ctx.strokeStyle = '#D4B58D';
-        ctx.lineWidth = 10;
-        ctx.strokeRect(32, 32, 448, 448);
-        ctx.fillStyle = '#D4B58D';
-        ctx.font = '400 124px Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('SAQ', 256, 224);
-        ctx.font = '600 36px sans-serif';
-        ctx.fillStyle = '#9A9185';
-        ctx.fillText('MANAGER CRM', 256, 332);
-
-        const iconUrl = cv.toDataURL('image/png');
-        const appleIcon = document.createElement('link');
-        appleIcon.rel = 'apple-touch-icon';
-        appleIcon.href = iconUrl;
-        document.head.appendChild(appleIcon);
-
-        const manifest = {
-          name: 'SAQ — Manager CRM',
-          short_name: 'SAQ CRM',
-          start_url: window.location.href,
-          display: 'standalone',
-          background_color: '#0D0C0B',
-          theme_color: '#0D0C0B',
-          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (e) {
-        console.warn('PWA manifest init skipped:', e);
-      }
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        const btn = document.getElementById('installPwaBtn');
-        if (btn) btn.style.display = 'inline-flex';
-      });
-    }
-
-    // =========================================================================
-    // AUDIO CHIME & PWA SYSTEM NOTIFICATIONS
-    // =========================================================================
-    function playNotificationChime() {
-      if (!cfg.soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        const notes = [587.33, 880.0]; // D5 -> A5 warm bell
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.14);
-          osc.stop(now + idx * 0.14 + 0.48);
-        });
-      } catch {}
-    }
-
-    function updateNotificationUI() {
-      const txt = document.getElementById('notifStatusText');
-      const btn = document.getElementById('requestNotifBtn');
-      if (!('Notification' in window)) {
-        txt.textContent = 'Браузер не поддерживает Web Notifications (на iPhone установите на экран «Домой»)';
-        btn.style.display = 'none';
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        txt.textContent = 'Уведомления разрешены и активны';
-        txt.style.color = '#84CFA7';
-        btn.textContent = 'Активно';
-        btn.disabled = true;
-      } else if (Notification.permission === 'denied') {
-        txt.textContent = 'Заблокировано в настройках браузера';
-        txt.style.color = 'var(--st-cancelled)';
-        btn.textContent = 'Заблокировано';
-      } else {
-        txt.textContent = 'Нажмите «Включить», чтобы получать пуш о новых заявках';
-        btn.textContent = 'Включить';
-        btn.disabled = false;
-      }
-    }
-
-    async function requestNotifPermission() {
-      if (!('Notification' in window)) {
-        showToast('Добавьте CRM на экран «Домой» для уведомлений');
-        return;
-      }
-      try {
-        const res = await Notification.requestPermission();
-        updateNotificationUI();
-        if (res === 'granted') {
-          playNotificationChime();
-          showToast('Уведомления успешно включены');
-        }
-      } catch {}
-    }
-
-    function triggerNewBookingAlert(booking) {
-      playNotificationChime();
-      if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
-
-      // In-App Gold Banner
-      const banner = document.getElementById('liveAlert');
-      document.getElementById('liveAlertText').textContent =
-        `${booking.cabinName} • ${formatDateRu(booking.date)} (${booking.timeInterval}) — ${booking.clientName}`;
-      document.getElementById('liveAlertOpenBtn').onclick = () => {
-        banner.classList.remove('show');
-        openBookingModal(booking);
-      };
-      banner.classList.add('show');
-      clearTimeout(triggerNewBookingAlert._t);
-      triggerNewBookingAlert._t = setTimeout(() => banner.classList.remove('show'), 9000);
-
-      // OS / PWA Notification
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          const n = new Notification(`Новая бронь SAQ: ${booking.cabinName}`, {
-            body: `${formatDateRu(booking.date)}, ${booking.timeInterval}\n${booking.clientName} (${booking.clientPhone}) • ${formatPrice(booking.totalPrice)}`,
-            tag: booking.id,
-            renotify: true
-          });
-          n.onclick = () => {
-            window.focus();
-            openBookingModal(booking);
-            n.close();
-          };
-        } catch {}
-      }
-    }
-
-    // =========================================================================
-    // DATA LAYER: GOOGLE SHEETS API + LOCAL DEMO MODE
-    // =========================================================================
-    function createSeedDemoBookings() {
-      return [
-        {
-          id: 'SAQ-1041',
-          createdAt: new Date(Date.now() - 1000 * 60 * 18).toISOString(),
-          status: 'new',
-          source: 'Сайт',
-          cabinId: 'eleke',
-          cabinName: 'Елеке Сазы',
-          date: todayISO,
-          startTime: '19:00',
-          timeInterval: '19:00 — 01:00',
-          durationLabel: 'Вечерний пакет (19:00–01:00)',
-          guests: 22,
-          clientName: 'Ерлан Касымов',
-          clientPhone: '+7 701 554 22 10',
-          totalPrice: 390000,
-          prepayment: 0,
-          servicesText: 'Горячий чан с цитрусами, Коллективное парение на травах',
-          menuText: 'Сырне 2 кг x1, Самовар на дровах x1',
-          managerNote: 'Просят прогреть чан к 19:00'
-        },
-        {
-          id: 'SAQ-1040',
-          createdAt: new Date(Date.now() - 1000 * 60 * 140).toISOString(),
-          status: 'confirmed',
-          source: 'WhatsApp',
-          cabinId: 'tangaly',
-          cabinName: 'Тангалы',
-          date: todayISO,
-          startTime: '14:00',
-          timeInterval: '14:00 — 18:00',
-          durationLabel: '4 часа',
-          guests: 10,
-          clientName: 'Алина Нурланова',
-          clientPhone: '+7 777 318 90 45',
-          totalPrice: 210000,
-          prepayment: 50000,
-          servicesText: 'Горячий чан с цитрусами',
-          menuText: 'Чай с облепихой x2, Баурсаки с каймаком x2',
-          managerNote: 'Предоплата Kaspi получена'
-        },
-        {
-          id: 'SAQ-1039',
-          createdAt: new Date(Date.now() - 1000 * 60 * 320).toISOString(),
-          status: 'confirmed',
-          source: '2ГИС',
-          cabinId: 'berel',
-          cabinName: 'Берел',
-          date: addDaysISO(todayISO, 1),
-          startTime: '18:00',
-          timeInterval: '18:00 — 22:00',
-          durationLabel: '4 часа',
-          guests: 8,
-          clientName: 'Тимур Сериков',
-          clientPhone: '+7 705 882 11 04',
-          totalPrice: 165000,
-          prepayment: 30000,
-          servicesText: 'Коллективное парение на травах',
-          menuText: 'Наваристая сорпа x4, Самовар на дровах x1',
-          managerNote: ''
-        }
-      ];
-    }
-
-    function loadDemoBookings() {
-      let list = [];
-      try {
-        const raw = localStorage.getItem(STORAGE_DEMO);
-        list = raw ? JSON.parse(raw) : createSeedDemoBookings();
-        if (!raw) localStorage.setItem(STORAGE_DEMO, JSON.stringify(list));
-
-        // Pull any bookings sent from index.html on the same browser (seamless local bridge)
-        const bridgeRaw = localStorage.getItem(STORAGE_SITE_BRIDGE);
-        if (bridgeRaw) {
-          const bridgeItems = JSON.parse(bridgeRaw);
-          if (Array.isArray(bridgeItems) && bridgeItems.length) {
-            bridgeItems.forEach((item) => {
-              if (!list.some((b) => b.id === item.id)) list.unshift(item);
-            });
-            localStorage.setItem(STORAGE_DEMO, JSON.stringify(list));
-            localStorage.removeItem(STORAGE_SITE_BRIDGE);
-          }
-        }
+        const raw = localStorage.getItem(STORAGE_CACHE);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list.map(normalizeBookingRecord) : [];
       } catch {
-        list = createSeedDemoBookings();
+        return [];
       }
-      return list;
     }
 
-    function saveDemoBookings(list) {
-      try { localStorage.setItem(STORAGE_DEMO, JSON.stringify(list)); } catch {}
+    function saveCachedBookings() {
+      try { localStorage.setItem(STORAGE_CACHE, JSON.stringify(bookings)); } catch {}
+    }
+
+    function setConnectionStatus(mode, text) {
+      const pill = document.getElementById('connPill');
+      const label = document.getElementById('connLabel');
+      pill.classList.remove('live', 'syncing', 'err');
+      if (mode) pill.classList.add(mode);
+      label.textContent = text;
+    }
+
+    // =========================================================================
+    // INSTANT OPTIMISTIC MUTATION ENGINE + BACKGROUND QUEUE
+    // =========================================================================
+    function applyOptimisticCreate(booking) {
+      const norm = normalizeBookingRecord(booking);
+      bookings.unshift(norm);
+      knownIds.add(norm.id);
+      pendingMutations.set(norm.id, { action: 'create_booking', booking: norm, ts: Date.now() });
+      saveCachedBookings();
+
+      // Switch schedule date to the created booking's date so manager immediately sees it!
+      scheduleDate = norm.date;
+      const [y, m] = scheduleDate.split('-').map(Number);
+      schedCalYear = y;
+      schedCalMonth = m - 1;
+
+      renderAll();
+      enqueueSync({ action: 'create_booking', booking: norm, id: norm.id });
+    }
+
+    function applyOptimisticUpdate(patch) {
+      const idx = bookings.findIndex((b) => b.id === patch.id);
+      if (idx === -1) return;
+      const merged = normalizeBookingRecord({ ...bookings[idx], ...patch });
+      bookings[idx] = merged;
+      pendingMutations.set(merged.id, { action: 'update_booking', booking: merged, ts: Date.now() });
+      saveCachedBookings();
+      renderAll();
+      enqueueSync({ action: 'update_booking', booking: merged, id: merged.id });
+    }
+
+    function applyOptimisticDelete(id) {
+      bookings = bookings.filter((b) => b.id !== id);
+      pendingMutations.set(id, { action: 'delete_booking', id, ts: Date.now() });
+      saveCachedBookings();
+      renderAll();
+      enqueueSync({ action: 'delete_booking', id });
+    }
+
+    function enqueueSync(task) {
+      syncQueue.push(task);
+      processSyncQueue();
+    }
+
+    async function processSyncQueue() {
+      if (isQueueRunning) return;
+      if (!cfg.apiUrl || !cfg.apiUrl.trim().startsWith('http')) {
+        syncQueue.length = 0;
+        pendingMutations.clear();
+        return;
+      }
+
+      isQueueRunning = true;
+      setConnectionStatus('syncing', 'Сохранение...');
+
+      while (syncQueue.length > 0) {
+        const task = syncQueue.shift();
+        try {
+          const payload = { action: task.action, pin: cfg.pin };
+          if (task.booking) payload.booking = task.booking;
+          if (task.id) payload.id = task.id;
+
+          const res = await fetch(cfg.apiUrl.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || 'Ошибка сохранения');
+          }
+          // Only clear pending if no newer mutation for the same ID was queued after this one
+          const hasMoreForSameId = syncQueue.some((t) => t.id === task.id);
+          if (!hasMoreForSameId) {
+            pendingMutations.delete(task.id);
+          }
+        } catch (err) {
+          console.error('Background sync error:', err);
+          pendingMutations.delete(task.id);
+          setConnectionStatus('err', 'Ошибка сети');
+          showToast(`Не сохранено в таблицу: ${err.message}`);
+        }
+      }
+
+      isQueueRunning = false;
+      setConnectionStatus('live', 'Google Sheets');
     }
 
     async function syncBookings({ silent = false } = {}) {
       const syncBtn = document.getElementById('syncBtn');
       syncBtn.classList.add('spinning');
 
-      const pill = document.getElementById('connPill');
-      const label = document.getElementById('connLabel');
-
       try {
-        let fetched = [];
-
-        if (cfg.apiUrl && cfg.apiUrl.trim().startsWith('http')) {
-          const url = `${cfg.apiUrl.trim()}?action=list&pin=${encodeURIComponent(cfg.pin)}&t=${Date.now()}`;
-          const res = await fetch(url);
-          const data = await res.json();
-          if (!data.ok) throw new Error(data.error || 'Ошибка доступа к таблице');
-          fetched = (Array.isArray(data.bookings) ? data.bookings : []).map((b) => ({
-            ...b,
-            date: normalizeDateStr(b.date),
-            startTime: normalizeTimeStr(b.startTime)
-          }));
-          pill.classList.remove('err');
-          pill.classList.add('live');
-          label.textContent = 'Google Sheets';
-        } else {
-          fetched = loadDemoBookings();
-          pill.classList.remove('live', 'err');
-          label.textContent = 'Демо';
-        }
-
-        // Detect brand new incoming bookings for alert
-        if (knownIds.size > 0) {
-          const freshNew = fetched.filter((b) => !knownIds.has(b.id) && b.status === 'new');
-          if (freshNew.length > 0) {
-            triggerNewBookingAlert(freshNew[0]);
+        // Pull any bookings from local site bridge if testing locally
+        try {
+          const bridgeRaw = localStorage.getItem(STORAGE_SITE_BRIDGE);
+          if (bridgeRaw) {
+            const items = JSON.parse(bridgeRaw);
+            if (Array.isArray(items) && items.length && !cfg.apiUrl) {
+              items.forEach((it) => {
+                const norm = normalizeBookingRecord(it);
+                if (!bookings.some((b) => b.id === norm.id)) bookings.unshift(norm);
+              });
+              localStorage.removeItem(STORAGE_SITE_BRIDGE);
+              saveCachedBookings();
+            }
           }
+        } catch {}
+
+        if (!cfg.apiUrl || !cfg.apiUrl.trim().startsWith('http')) {
+          setConnectionStatus('', 'Офлайн-режим');
+          renderAll();
+          return;
         }
 
-        bookings = fetched;
+        const url = `${cfg.apiUrl.trim()}?action=list&pin=${encodeURIComponent(cfg.pin)}&t=${Date.now()}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || 'Ошибка доступа к Google Таблице');
+
+        let serverList = (Array.isArray(data.bookings) ? data.bookings : []).map(normalizeBookingRecord);
+
+        // Merge with any in-flight optimistic mutations so UI NEVER flickers back to old data!
+        if (pendingMutations.size > 0) {
+          const map = new Map(serverList.map((b) => [b.id, b]));
+          pendingMutations.forEach((mut, id) => {
+            if (mut.action === 'delete_booking') map.delete(id);
+            else if (mut.booking) map.set(id, mut.booking);
+          });
+          serverList = Array.from(map.values());
+        }
+
+        // Detect brand new incoming bookings for audio/push notification
+        if (knownIds.size > 0) {
+          const freshNew = serverList.filter((b) => !knownIds.has(b.id) && b.status === 'new');
+          if (freshNew.length > 0) triggerNewBookingAlert(freshNew[0]);
+        }
+
+        bookings = serverList;
         knownIds = new Set(bookings.map((b) => b.id));
+        saveCachedBookings();
+
+        if (!isQueueRunning) setConnectionStatus('live', 'Google Sheets');
         renderAll();
-        if (!silent) showToast(cfg.apiUrl ? 'Синхронизировано с Google Таблицей' : 'Данные обновлены');
+        if (!silent) showToast('Обновлено из Google Таблиц');
       } catch (err) {
         console.error(err);
-        pill.classList.remove('live');
-        pill.classList.add('err');
-        label.textContent = 'Нет связи';
+        setConnectionStatus('err', 'Нет связи');
         if (!silent) showToast(`Ошибка: ${err.message}`);
       } finally {
         syncBtn.classList.remove('spinning');
       }
     }
-    function renderTodayAvailStrip() {
-      const strip = document.getElementById('todayAvailStrip');
-      if (!strip) return;
-      strip.innerHTML = CABINS.map((c) => {
-        const freeH = getCabinFreeHoursCount(c, todayISO);
-        const cls = freeH === 16 ? 'free' : (freeH === 0 ? 'full' : 'partial');
-        const label = freeH === 16 ? 'Весь день свободно' : (freeH === 0 ? 'Занят весь день' : `Свободно: ${freeH} ч`);
-        return `
-          <button type="button" class="mini-cabin-pill ${cls}" data-jump-cabin="${c.id}">
-            <span class="mini-cabin-name">${c.name}</span>
-            <span class="mini-cabin-stat tabular">${label}</span>
-          </button>
-        `;
-      }).join('');
 
-      strip.querySelectorAll('[data-jump-cabin]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          scheduleDate = todayISO;
-          schedCabinFilter = btn.dataset.jumpCabin;
-          switchView('schedule');
-          renderSchedule();
-        });
-      });
+    // =========================================================================
+    // WHATSAPP CONFIRMATION HELPER
+    // =========================================================================
+    function buildWhatsAppConfirmUrl(b) {
+      const digits = cleanPhoneDigits(b.clientPhone);
+      const statusText = b.status === 'confirmed'
+        ? 'Ваша бронь в сакском банном комплексе SAQ подтверждена!'
+        : 'По вашей заявке в сакском банном комплексе SAQ:';
+      const lines = [
+        `Здравствуйте, ${b.clientName}!`,
+        statusText,
+        `• Сруб: ${b.cabinName}`,
+        `• Дата: ${formatDateRu(b.date, true)}`,
+        `• Время: ${b.timeInterval}`,
+        `• Гостей: ${b.guests}`,
+        `• Итого: ${formatPrice(b.totalPrice)}`,
+        b.prepayment > 0 ? `• Предоплата получена: ${formatPrice(b.prepayment)}` : null,
+        'Парную и чан подготовим точно к вашему приезду. Ждём вас в SAQ!'
+      ].filter(Boolean).join('\n');
+      return `https://wa.me/${digits}?text=${encodeURIComponent(lines)}`;
     }
 
-    function renderScheduleDateStrip() {
+    // =========================================================================
+    // RENDER: PENDING REQUESTS STRIP + KPIs + BADGES
+    // =========================================================================
+    function renderTopIndicatorsAndPending() {
+      const newBookings = bookings.filter((b) => b.status === 'new');
+      const newCount = newBookings.length;
+
+      // Badges
+      ['newBadgeCount', 'desktopNewBadge', 'mobileNewBadge'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = newCount;
+        el.classList.toggle('visible', newCount > 0);
+      });
+
+      // Pending inbox strip right at the top
+      const pBox = document.getElementById('pendingBox');
+      const pList = document.getElementById('pendingList');
+      if (newCount > 0) {
+        pBox.classList.add('visible');
+        document.getElementById('pendingTitleText').textContent =
+          newCount === 1 ? '1 новая заявка ждёт подтверждения' : `Новые заявки ждут подтверждения (${newCount})`;
+
+        pList.innerHTML = newBookings.slice(0, 4).map((b) => `
+          <div class="pending-item">
+            <div class="pending-info">
+              <strong>${b.cabinName} · ${formatDateRu(b.date)} (${b.timeInterval})</strong>
+              <span>${b.clientName} · ${b.guests} чел. · ${formatPrice(b.totalPrice)}</span>
+            </div>
+            <div class="pending-btns">
+              <button type="button" class="btn btn-success btn-sm" data-fast-confirm="${b.id}">Подтвердить</button>
+              <button type="button" class="btn btn-outline btn-sm" data-fast-open="${b.id}">Открыть</button>
+            </div>
+          </div>
+        `).join('');
+
+        pList.querySelectorAll('[data-fast-confirm]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const b = bookings.find((x) => x.id === btn.dataset.fastConfirm);
+            if (!b) return;
+            applyOptimisticUpdate({ id: b.id, status: 'confirmed' });
+            showToast(`Подтверждено: ${b.cabinName}, ${formatDateRu(b.date)}`);
+          });
+        });
+
+        pList.querySelectorAll('[data-fast-open]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const b = bookings.find((x) => x.id === btn.dataset.fastOpen);
+            if (b) openBookingModal(b);
+          });
+        });
+      } else {
+        pBox.classList.remove('visible');
+      }
+
+      // KPIs
+      const dayActive = bookings.filter((b) => b.date === scheduleDate && b.status !== 'cancelled').length;
+      const confirmedRevenue = bookings
+        .filter((b) => b.status === 'confirmed' || b.status === 'completed')
+        .reduce((acc, b) => acc + (Number(b.totalPrice) || 0), 0);
+      const totalPrepay = bookings
+        .filter((b) => b.status !== 'cancelled')
+        .reduce((acc, b) => acc + (Number(b.prepayment) || 0), 0);
+
+      document.getElementById('kpiNew').textContent = newCount;
+      document.getElementById('kpiNewCard').classList.toggle('alert', newCount > 0);
+      document.getElementById('kpiDayLabel').textContent = `Броней (${formatDateRu(scheduleDate)})`;
+      document.getElementById('kpiDayCount').textContent = dayActive;
+      document.getElementById('kpiRevenue').textContent = formatPrice(confirmedRevenue);
+      document.getElementById('kpiPrepay').textContent = formatPrice(totalPrepay);
+    }
+
+    // =========================================================================
+    // RENDER: VISUAL SHAKHMATKA (GANTT GRID + DAY CARDS + 21-DAY STRIP)
+    // =========================================================================
+    function renderDateStrip() {
       const strip = document.getElementById('schedDateStrip');
-      if (!strip) return;
       const items = [];
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 21; i++) {
         const iso = addDaysISO(todayISO, i);
         const [y, m, d] = iso.split('-').map(Number);
         const dt = new Date(y, m - 1, d);
-        const stats = getDayOverviewStats(iso);
+        const st = getDayStats(iso);
         const wd = i === 0 ? 'Сег' : (i === 1 ? 'Зав' : WEEKDAYS_SHORT[dt.getDay()]);
-        const cls = stats.fullBusyCabins >= 4 ? 'busy' : (stats.activeBookings > 0 ? 'partial' : '');
-        const tag = stats.fullBusyCabins === 5 ? 'занято' : (stats.activeBookings > 0 ? `${stats.activeBookings} бр.` : 'своб.');
+        const metaCls = st.newCount > 0 ? 'has-new' : (st.activeCount > 0 ? 'has-bookings' : '');
+        const metaText = st.activeCount > 0 ? `${st.activeCount} бр.` : 'своб.';
         items.push(`
-          <button type="button" class="day-pill ${iso === scheduleDate ? 'active' : ''}" data-pick-day="${iso}">
+          <button type="button" class="day-pill ${iso === todayISO ? 'is-today' : ''} ${iso === scheduleDate ? 'active' : ''}" data-pick-day="${iso}">
+            ${st.newCount > 0 ? '<span class="day-new-dot" title="Есть новые заявки"></span>' : ''}
             <span class="day-pill-wd">${wd}</span>
             <span class="day-pill-num tabular">${d}</span>
-            <span class="day-pill-dot-row tabular ${cls}">${tag}</span>
+            <span class="day-pill-meta tabular ${metaCls}">${metaText}</span>
           </button>
         `);
       }
       strip.innerHTML = items.join('');
       strip.querySelectorAll('[data-pick-day]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          scheduleDate = btn.dataset.pickDay;
-          const [y, m] = scheduleDate.split('-').map(Number);
-          schedCalYear = y;
-          schedCalMonth = m - 1;
-          renderSchedule();
-        });
+        btn.addEventListener('click', () => selectScheduleDate(btn.dataset.pickDay));
       });
     }
 
-    function renderScheduleCalendar() {
+    function renderMonthCalendar() {
       const card = document.getElementById('schedCalCard');
-      if (!card || !card.classList.contains('open')) return;
+      if (!card.classList.contains('open')) return;
       document.getElementById('scalMonthTitle').textContent = `${MONTHS_FULL[schedCalMonth]} ${schedCalYear}`;
       const grid = document.getElementById('scalDaysGrid');
       grid.innerHTML = '';
 
       const firstDay = new Date(schedCalYear, schedCalMonth, 1);
-      let startOffset = firstDay.getDay() - 1;
-      if (startOffset < 0) startOffset = 6;
+      let offset = firstDay.getDay() - 1;
+      if (offset < 0) offset = 6;
       const daysInMonth = new Date(schedCalYear, schedCalMonth + 1, 0).getDate();
 
-      for (let i = 0; i < startOffset; i++) {
-        grid.appendChild(document.createElement('div'));
-      }
+      for (let i = 0; i < offset; i++) grid.appendChild(document.createElement('div'));
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dt = new Date(schedCalYear, schedCalMonth, day);
         const iso = toLocalISO(dt);
-        const stats = getDayOverviewStats(iso);
-        const tagCls = stats.fullBusyCabins >= 4 ? 'busy' : (stats.activeBookings > 0 ? 'partial' : '');
-        const tagText = stats.fullBusyCabins === 5 ? 'полно' : (stats.activeBookings > 0 ? `${stats.activeBookings} бр.` : 'своб');
+        const st = getDayStats(iso);
+        const tagCls = st.newCount > 0 ? 'has-new' : (st.activeCount > 0 ? 'busy' : '');
+        const tagText = st.activeCount > 0 ? `${st.activeCount} бр.` : '—';
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `scal-day${iso < todayISO ? ' is-past' : ''}${iso === todayISO ? ' is-today' : ''}${iso === scheduleDate ? ' is-selected' : ''}`;
-        btn.innerHTML = `<span class="scal-day-num">${day}</span><span class="scal-day-tag ${tagCls}">${tagText}</span>`;
+        btn.className = `cal-day${iso < todayISO ? ' is-past' : ''}${iso === todayISO ? ' is-today' : ''}${iso === scheduleDate ? ' is-selected' : ''}`;
+        btn.innerHTML = `<span class="cal-day-num">${day}</span><span class="cal-day-tag ${tagCls}">${tagText}</span>`;
         btn.addEventListener('click', () => {
-          scheduleDate = iso;
+          selectScheduleDate(iso);
           card.classList.remove('open');
-          renderSchedule();
         });
         grid.appendChild(btn);
       }
     }
 
-    function renderScheduleCabinFilter() {
-      const el = document.getElementById('schedCabinFilter');
-      if (!el) return;
-      const defs = [
-        { id: 'all', label: 'Все бани (5)' },
-        { id: 'free_only', label: 'Есть свободные окна' },
-        ...CABINS.map((c) => ({ id: c.id, label: c.name }))
-      ];
-      el.innerHTML = defs.map((d) => `
-        <button type="button" class="filter-pill ${schedCabinFilter === d.id ? 'active' : ''}" data-scab="${d.id}">${d.label}</button>
-      `).join('');
-      el.querySelectorAll('[data-scab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          schedCabinFilter = btn.dataset.scab;
-          renderSchedule();
+    function selectScheduleDate(iso) {
+      scheduleDate = iso;
+      const [y, m] = iso.split('-').map(Number);
+      schedCalYear = y;
+      schedCalMonth = m - 1;
+      renderTopIndicatorsAndPending();
+      renderScheduleBoard();
+    }
+
+    function renderGanttGrid() {
+      const table = document.getElementById('ganttTable');
+      const now = new Date();
+      const isToday = scheduleDate === todayISO;
+      const curHour = now.getHours();
+      const curMin = now.getMinutes();
+
+      // Header Row (10:00 -> 01:00)
+      let hoursHeadHtml = '';
+      for (let h = 10; h <= 25; h++) {
+        const isNowHour = isToday && (h % 24 === curHour);
+        hoursHeadHtml += `<div class="gantt-hour-label tabular ${isNowHour ? 'is-now' : ''}">${formatHour(h)}</div>`;
+      }
+
+      // Compute current time indicator position (in percent of 16 hours)
+      let nowLineHtml = '';
+      if (isToday) {
+        let curDec = curHour + curMin / 60;
+        if (curHour < 2) curDec += 24;
+        if (curDec >= 10 && curDec <= 26) {
+          const leftPct = ((curDec - 10) / 16) * 100;
+          nowLineHtml = `<div class="now-line" style="left:${leftPct.toFixed(2)}%;"></div>`;
+        }
+      }
+
+      // Cabin Rows
+      const rowsHtml = CABINS.map((c) => {
+        const dayList = getCabinDayBookings(c, scheduleDate);
+        const freeH = getCabinFreeHoursCount(c, scheduleDate);
+
+        let cellsHtml = '';
+        for (let h = 10; h <= 25; h++) {
+          cellsHtml += `<button type="button" class="gantt-cell" data-cell-cabin="${c.id}" data-cell-time="${formatHour(h)}" aria-label="${c.name} ${formatHour(h)}"></button>`;
+        }
+
+        const blocksHtml = dayList.map((b) => {
+          const r = parseBookingRange(b);
+          const clampedStart = Math.max(10, Math.min(25.5, r.start));
+          const clampedEnd = Math.max(clampedStart + 1, Math.min(26, r.end));
+          const leftPct = ((clampedStart - 10) / 16) * 100;
+          const widthPct = ((clampedEnd - clampedStart) / 16) * 100;
+          const prepayTag = b.prepayment > 0 ? ` · пред. ${Math.round(b.prepayment / 1000)}k` : '';
+          return `
+            <button type="button" class="gantt-block status-${b.status}" style="left:calc(${leftPct.toFixed(3)}% + 2px); width:calc(${widthPct.toFixed(3)}% - 4px);" data-open-booking="${b.id}">
+              <span class="gb-title">${b.clientName} (${b.guests} чел.)</span>
+              <span class="gb-meta tabular">${b.timeInterval}${prepayTag}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="gantt-row">
+            <div class="gantt-cabin-cell">
+              <div class="gantt-cabin-name">${c.name}</div>
+              <div class="gantt-cabin-sub tabular">до ${c.maxGuests} · своб. ${freeH}ч</div>
+            </div>
+            <div class="gantt-track">
+              ${cellsHtml}
+              ${nowLineHtml}
+              ${blocksHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      table.innerHTML = `
+        <div class="gantt-header-row">
+          <div class="gantt-corner">Сруб</div>
+          <div class="gantt-hours-head">${hoursHeadHtml}</div>
+        </div>
+        ${rowsHtml}
+      `;
+
+      // Click empty cell -> New booking at exact cabin + date + hour
+      table.querySelectorAll('[data-cell-cabin]').forEach((cell) => {
+        cell.addEventListener('click', () => {
+          openBookingModal(null, {
+            cabinId: cell.dataset.cellCabin,
+            date: scheduleDate,
+            startTime: cell.dataset.cellTime
+          });
+        });
+      });
+
+      // Click booking block -> Open booking details & quick actions
+      table.querySelectorAll('[data-open-booking]').forEach((block) => {
+        block.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const b = bookings.find((x) => x.id === block.dataset.openBooking);
+          if (b) openBookingModal(b);
         });
       });
     }
 
+    function renderDayCardsMode() {
+      const wrap = document.getElementById('dayCardsContainer');
+      wrap.innerHTML = CABINS.map((c) => {
+        const dayList = getCabinDayBookings(c, scheduleDate);
+        const occ = getHourlyOccupancyMap(c, scheduleDate);
+        const freeText = getFreeRangesText(c, scheduleDate);
+
+        const slotsHtml = QUICK_SLOTS.map((slot) => {
+          const h = parseInt(slot.split(':')[0], 10);
+          const cell = occ[h];
+          if (cell.booking) {
+            return `
+              <button type="button" class="slot-pill ${cell.state}" data-open-booking="${cell.booking.id}">
+                <strong class="tabular">${slot}</strong>
+                <span>${cell.booking.clientName}</span>
+              </button>
+            `;
+          }
+          return `
+            <button type="button" class="slot-pill free" data-add-cabin="${c.id}" data-add-time="${slot}">
+              <strong class="tabular">${slot}</strong>
+              <span>Своб.</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="cabin-day-card">
+            <div class="cabin-day-head">
+              <div>
+                <div class="cabin-day-title">${c.name}</div>
+                <div style="font-size:12px; color:var(--muted);">до ${c.maxGuests} гостей · ${formatPrice(c.hourlyPrice)}/ч</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-add-cabin="${c.id}">+ Бронь</button>
+            </div>
+            <div class="cabin-day-free tabular"><strong>Окна:</strong> ${freeText}</div>
+            <div class="slot-pills">${slotsHtml}</div>
+            ${dayList.length > 0 ? dayList.map((b) => `
+              <button type="button" class="day-booking-chip ${b.status}" data-open-booking="${b.id}">
+                <div style="min-width:0;">
+                  <div class="tabular" style="font-size:12.5px; font-weight:700; color:var(--text);">${b.timeInterval} · ${STATUS_META[b.status]?.label || ''}</div>
+                  <div style="font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${b.clientName} (${b.guests} чел.) · ${b.clientPhone}</div>
+                </div>
+                <svg class="icon icon-sm" style="color:var(--muted);" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            `).join('') : ''}
+          </article>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('[data-add-cabin]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBookingModal(null, {
+            cabinId: btn.dataset.addCabin,
+            date: scheduleDate,
+            startTime: btn.dataset.addTime || '18:00'
+          });
+        });
+      });
+      wrap.querySelectorAll('[data-open-booking]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const b = bookings.find((x) => x.id === btn.dataset.openBooking);
+          if (b) openBookingModal(b);
+        });
+      });
+    }
+
+    function renderScheduleBoard() {
+      document.getElementById('selectedDateLabel').textContent = formatDateRu(scheduleDate, true);
+      const st = getDayStats(scheduleDate);
+      document.getElementById('schedDaySummary').textContent =
+        `${formatDateRu(scheduleDate, true)} — ${st.activeCount} броней, свободно весь день: ${st.freeCabins} из 5`;
+
+      renderDateStrip();
+      renderMonthCalendar();
+
+      const ganttEl = document.getElementById('ganttContainer');
+      const cardsEl = document.getElementById('dayCardsContainer');
+      document.getElementById('modeGanttBtn').classList.toggle('active', boardMode === 'gantt');
+      document.getElementById('modeCardsBtn').classList.toggle('active', boardMode === 'cards');
+
+      if (boardMode === 'gantt') {
+        ganttEl.style.display = 'block';
+        cardsEl.style.display = 'none';
+        renderGanttGrid();
+      } else {
+        ganttEl.style.display = 'none';
+        cardsEl.style.display = 'grid';
+        renderDayCardsMode();
+      }
+    }
+
     function buildFreeScheduleText(dateISO) {
-      const lines = [`Свободное время в SAQ на ${formatDateRu(dateISO)}:`];
+      const lines = [`Свободное время в SAQ на ${formatDateRu(dateISO, true)}:`];
       CABINS.forEach((c) => {
         lines.push(`• ${c.name} (до ${c.maxGuests} чел.): ${getFreeRangesText(c, dateISO)}`);
       });
       return lines.join('\n');
     }
 
-    function renderSchedule() {
-      document.getElementById('schedDateInput').value = scheduleDate;
-      const stats = getDayOverviewStats(scheduleDate);
-      document.getElementById('schedDaySummary').textContent =
-        `${formatDateRu(scheduleDate)}: ${stats.fullFreeCabins} свободно • ${stats.partialCabins} частично • ${stats.fullBusyCabins} занято (${stats.activeBookings} бр.)`;
+    // =========================================================================
+    // RENDER: ALL BOOKINGS LIST VIEW
+    // =========================================================================
+    function renderFilters() {
+      const defs = [
+        { id: 'all', label: 'Все', count: bookings.length },
+        { id: 'new', label: 'Новые', count: bookings.filter((b) => b.status === 'new').length },
+        { id: 'confirmed', label: 'Подтверждены', count: bookings.filter((b) => b.status === 'confirmed').length },
+        { id: 'completed', label: 'Завершены', count: bookings.filter((b) => b.status === 'completed').length },
+        { id: 'cancelled', label: 'Отменены', count: bookings.filter((b) => b.status === 'cancelled').length }
+      ];
+      const el = document.getElementById('statusFilters');
+      el.innerHTML = defs.map((d) => `
+        <button type="button" class="filter-pill ${activeStatusFilter === d.id ? 'active' : ''}" data-filter="${d.id}">
+          <span>${d.label}</span>
+          <span class="pill-count tabular">${d.count}</span>
+        </button>
+      `).join('');
 
-      renderScheduleDateStrip();
-      renderScheduleCalendar();
-      renderScheduleCabinFilter();
+      el.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatusFilter = btn.dataset.filter;
+          renderFilters();
+          renderBookingsList();
+        });
+      });
+    }
 
-      const cabinsToShow = CABINS.filter((c) => {
-        if (schedCabinFilter === 'all') return true;
-        if (schedCabinFilter === 'free_only') return getCabinFreeHoursCount(c, scheduleDate) > 0;
-        return c.id === schedCabinFilter;
+    function renderBookingsList() {
+      const listEl = document.getElementById('bookingsList');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = bookings.filter((b) => {
+        if (activeStatusFilter !== 'all' && b.status !== activeStatusFilter) return false;
+        if (!q) return true;
+        return [b.id, b.clientName, b.clientPhone, b.cabinName, b.date, b.managerNote]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
       });
 
-      const listEl = document.getElementById('scheduleList');
-      if (cabinsToShow.length === 0) {
-        listEl.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">На эту дату нет свободных окон</div>`;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">Заявок по выбранному фильтру пока нет</div>`;
         return;
       }
 
-      listEl.innerHTML = cabinsToShow.map((c) => {
-        const cabinBookings = getCabinDayBookings(c, scheduleDate);
-        const occ = getHourlyOccupancyMap(c, scheduleDate);
-        const freeH = getCabinFreeHoursCount(c, scheduleDate);
-        const stCls = freeH === 16 ? 'free' : (freeH === 0 ? 'full' : 'partial');
-        const stLabel = freeH === 16 ? 'Весь день свободно' : (freeH === 0 ? 'Занято весь день' : `Свободно: ${freeH} ч`);
-        const freeText = getFreeRangesText(c, scheduleDate);
-
-        // Build 16-hour visual timeline (10:00 -> 02:00)
-        let timelineHtml = '';
-        for (let h = 10; h <= 25; h++) {
-          const cell = occ[h];
-          const segTitle = cell.booking
-            ? `${formatHour(h)}–${formatHour(h + 1)}: ${cell.booking.clientName} (${STATUS_META[cell.booking.status]?.label || ''})`
-            : `${formatHour(h)}–${formatHour(h + 1)}: свободно`;
-          timelineHtml += `<span class="t-seg ${cell.state}" title="${segTitle}"></span>`;
-        }
-
-        // Build clickable quick time slots matrix
-        const slotsHtml = QUICK_SLOTS.map((slotStr) => {
-          const sh = parseInt(slotStr.split(':')[0], 10);
-          const cell = occ[sh];
-          if (cell.booking) {
-            const subLabel = cell.booking.clientName || (cell.state === 'new' ? 'Ожидает' : 'Занято');
-            return `
-              <button type="button" class="matrix-slot ${cell.state}" data-open-sched="${cell.booking.id}">
-                <span class="matrix-slot-time tabular">${slotStr}</span>
-                <span class="matrix-slot-sub">${subLabel}</span>
-              </button>
-            `;
-          }
-          return `
-            <button type="button" class="matrix-slot free" data-add-slot-cabin="${c.id}" data-add-slot-time="${slotStr}">
-              <span class="matrix-slot-time tabular">${slotStr}</span>
-              <span class="matrix-slot-sub">Свободно</span>
-            </button>
-          `;
-        }).join('');
-
+      listEl.innerHTML = filtered.map((b) => {
+        const meta = STATUS_META[b.status] || STATUS_META.new;
         return `
-          <article class="avail-cabin-card">
-            <div class="avail-cabin-top">
-              <div style="min-width:0;">
-                <div class="serif" style="font-size:24px; color:var(--text); line-height:1.1;">${c.name}</div>
-                <div class="avail-cabin-meta tabular">до ${c.maxGuests} гостей • ${formatPrice(c.hourlyPrice)}/ч</div>
+          <article class="b-card status-${b.status}">
+            <div class="b-top">
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span class="b-id tabular">${b.id}</span>
+                <span class="b-source">${b.source}</span>
               </div>
-              <span class="avail-status-pill ${stCls} tabular">${stLabel}</span>
+              <span class="status-badge ${meta.cls}">${meta.label}</span>
             </div>
 
-            <div class="timeline-wrap">
-              <div class="timeline-bar">${timelineHtml}</div>
-              <div class="timeline-ticks tabular">
-                <span>10:00</span><span>14:00</span><span>18:00</span><span>22:00</span><span>02:00</span>
+            <div class="b-main">
+              <div>
+                <div class="b-cabin">${b.cabinName}</div>
+                <div class="b-when tabular">${formatDateRu(b.date, true)} · ${b.timeInterval}</div>
+              </div>
+              <div class="b-money">
+                <div class="b-total tabular">${formatPrice(b.totalPrice)}</div>
+                <div class="b-prepay tabular ${b.prepayment > 0 ? 'paid' : ''}">
+                  ${b.prepayment > 0 ? `Предоплата: ${formatPrice(b.prepayment)}` : 'Без предоплаты'}
+                </div>
               </div>
             </div>
 
-            <div class="avail-free-text tabular"><strong>Окна:</strong> ${freeText}</div>
+            <div class="b-client">
+              <span><strong>${b.clientName}</strong> · ${b.guests} чел.</span>
+              <a href="tel:${cleanPhoneDigits(b.clientPhone)}" class="tabular" style="color:var(--brand); font-weight:600;">${b.clientPhone}</a>
+            </div>
 
-            <div class="slot-matrix">${slotsHtml}</div>
-
-            ${cabinBookings.length > 0 ? `
-              <div class="cabin-slots-wrap">
-                ${cabinBookings.map((b) => `
-                  <button type="button" class="slot-chip ${b.status}" data-open-sched="${b.id}">
-                    <div class="slot-chip-main">
-                      <span class="slot-chip-time tabular">${b.timeInterval} • ${STATUS_META[b.status]?.label || ''}</span>
-                      <span class="slot-chip-client">${b.clientName} • ${b.guests} чел. • ${b.clientPhone}</span>
-                    </div>
-                    <svg class="icon icon-sm" style="color:var(--gold); flex-shrink:0;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                  </button>
-                `).join('')}
+            ${(b.servicesText || b.menuText || b.managerNote) ? `
+              <div class="b-extras">
+                ${b.servicesText ? `<div><strong>Услуги:</strong> ${b.servicesText}</div>` : ''}
+                ${b.menuText ? `<div><strong>Меню:</strong> ${b.menuText}</div>` : ''}
+                ${b.managerNote ? `<div><strong>Заметка:</strong> ${b.managerNote}</div>` : ''}
               </div>
             ` : ''}
 
-            <button type="button" class="btn btn-outline btn-sm" data-add-cabin="${c.id}" style="width:100%;">
-              + Поставить бронь в «${c.name}»
-            </button>
+            <div class="b-actions">
+              ${b.status === 'new' ? `<button type="button" class="btn btn-success btn-sm" data-act-confirm="${b.id}">Подтвердить</button>` : ''}
+              ${b.status === 'confirmed' ? `<button type="button" class="btn btn-outline btn-sm" data-act-complete="${b.id}">Завершить</button>` : ''}
+              <a href="${buildWhatsAppConfirmUrl(b)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WhatsApp</a>
+              <button type="button" class="btn btn-outline btn-sm" data-act-edit="${b.id}">Изменить</button>
+              ${(b.status === 'new' || b.status === 'confirmed') ? `<button type="button" class="btn btn-danger btn-sm" data-act-cancel="${b.id}">Отменить</button>` : ''}
+            </div>
           </article>
         `;
       }).join('');
 
-      listEl.querySelectorAll('[data-add-cabin]').forEach((btn) => {
+      listEl.querySelectorAll('[data-act-confirm]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          openBookingModal(null, { cabinId: btn.dataset.addCabin, date: scheduleDate });
+          applyOptimisticUpdate({ id: btn.dataset.actConfirm, status: 'confirmed' });
+          showToast('Бронь подтверждена и отмечена в шахматке');
         });
       });
-
-      listEl.querySelectorAll('[data-add-slot-cabin]').forEach((btn) => {
+      listEl.querySelectorAll('[data-act-complete]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          openBookingModal(null, {
-            cabinId: btn.dataset.addSlotCabin,
-            date: scheduleDate,
-            startTime: btn.dataset.addSlotTime
-          });
+          applyOptimisticUpdate({ id: btn.dataset.actComplete, status: 'completed' });
+          showToast('Визит завершён');
         });
       });
-
-      listEl.querySelectorAll('[data-open-sched]').forEach((btn) => {
+      listEl.querySelectorAll('[data-act-cancel]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const b = bookings.find((x) => x.id === btn.dataset.openSched);
+          applyOptimisticUpdate({ id: btn.dataset.actCancel, status: 'cancelled' });
+          showToast('Бронь отменена, время освобождено');
+        });
+      });
+      listEl.querySelectorAll('[data-act-edit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const b = bookings.find((x) => x.id === btn.dataset.actEdit);
           if (b) openBookingModal(b);
         });
       });
     }
 
     function renderAll() {
-      renderKPI();
-      renderTodayAvailStrip();
+      renderTopIndicatorsAndPending();
+      renderScheduleBoard();
       renderFilters();
       renderBookingsList();
-      renderSchedule();
     }
 
     // =========================================================================
@@ -2680,8 +3078,7 @@
 
     function ensureSelectOption(selectEl, val) {
       if (!val) return;
-      const exists = Array.from(selectEl.options).some((o) => o.value === val);
-      if (!exists) {
+      if (!Array.from(selectEl.options).some((o) => o.value === val)) {
         const opt = document.createElement('option');
         opt.value = val;
         opt.textContent = val;
@@ -2692,46 +3089,43 @@
 
     function updateModalAvailabilityCheck() {
       const box = document.getElementById('modalAvailBox');
-      if (!box) return;
       const id = document.getElementById('fId').value;
       const cabinId = document.getElementById('fCabin').value;
       const status = document.getElementById('fStatus').value;
       const date = document.getElementById('fDate').value;
       const startTime = document.getElementById('fStartTime').value;
       const durationLabel = document.getElementById('fDuration').value;
-      const cabin = CABINS.find((c) => c.id === cabinId) || CABINS[0];
+      const cabin = resolveCabin(cabinId, '') || CABINS[0];
 
       box.className = 'modal-avail-box';
       if (status === 'cancelled') {
         box.classList.add('cancelled');
-        box.textContent = 'Статус «Отменена»: это время автоматически освободится на сайте и в сетке.';
+        box.textContent = 'Отменённая бронь — время будет свободно на сайте и в шахматке.';
         return;
       }
 
       const interval = computeInterval(startTime, durationLabel);
-      const candRange = parseBookingRange({ startTime, durationLabel, timeInterval: interval });
+      const cand = parseBookingRange({ startTime, durationLabel, timeInterval: interval });
       const dayList = getCabinDayBookings(cabin, date, id);
       const conflicts = dayList.filter((b) => {
         const r = parseBookingRange(b);
-        return rangesOverlap(candRange.start, candRange.end, r.start, r.end);
+        return rangesOverlap(cand.start, cand.end, r.start, r.end);
       });
 
       if (conflicts.length > 0) {
-        const hasConfirmed = conflicts.some((c) => c.status !== 'new');
-        box.classList.add(hasConfirmed ? 'conflict' : 'pending');
-        const listStr = conflicts.map((c) => `${c.timeInterval} (${c.clientName}, ${STATUS_META[c.status]?.label || ''})`).join('; ');
-        box.textContent = `Внимание — пересечение! В «${cabin.name}» уже есть: ${listStr}`;
+        const hasConf = conflicts.some((c) => c.status !== 'new');
+        box.classList.add(hasConf ? 'conflict' : 'pending');
+        const txt = conflicts.map((c) => `${c.timeInterval} (${c.clientName})`).join(', ');
+        box.textContent = `Пересечение! В «${cabin.name}» уже есть: ${txt}`;
       } else {
-        const otherStr = dayList.length > 0
-          ? ` Другие брони в этот день: ${dayList.map((b) => b.timeInterval).join(', ')}.`
-          : ' Остальное время свободно.';
-        box.textContent = `Свободно: «${cabin.name}», ${interval}.${otherStr}`;
+        box.textContent = `Свободно: «${cabin.name}», ${formatDateRu(date)}, ${interval}`;
       }
     }
 
     function openBookingModal(booking = null, preset = {}) {
       deleteArmId = null;
       const delBtn = document.getElementById('deleteBookingBtn');
+      const quickBar = document.getElementById('modalQuickActions');
       delBtn.textContent = 'Удалить';
       document.getElementById('modalFormError').style.display = 'none';
 
@@ -2752,7 +3146,12 @@
         document.getElementById('fServicesText').value = booking.servicesText || '';
         document.getElementById('fMenuText').value = booking.menuText || '';
         document.getElementById('fManagerNote').value = booking.managerNote || '';
+
         delBtn.style.display = 'inline-flex';
+        quickBar.style.display = 'flex';
+        document.getElementById('quickConfirmBtn').style.display = booking.status === 'new' ? 'inline-flex' : 'none';
+        document.getElementById('quickCancelBtn').style.display = booking.status !== 'cancelled' ? 'inline-flex' : 'none';
+        document.getElementById('quickCallBtn').href = `tel:${cleanPhoneDigits(booking.clientPhone)}`;
       } else {
         const cId = preset.cabinId || CABINS[0].id;
         const st = preset.startTime || '18:00';
@@ -2761,7 +3160,7 @@
         document.getElementById('fId').value = '';
         document.getElementById('fCabin').value = cId;
         document.getElementById('fStatus').value = 'confirmed';
-        document.getElementById('fDate').value = preset.date || todayISO;
+        document.getElementById('fDate').value = preset.date || scheduleDate || todayISO;
         ensureSelectOption(document.getElementById('fStartTime'), st);
         document.getElementById('fDuration').value = dur;
         document.getElementById('fGuests').value = 8;
@@ -2773,12 +3172,13 @@
         document.getElementById('fServicesText').value = '';
         document.getElementById('fMenuText').value = '';
         document.getElementById('fManagerNote').value = '';
+
         delBtn.style.display = 'none';
+        quickBar.style.display = 'none';
       }
 
       const bodyEl = bookingModal.querySelector('.modal-body');
       if (bodyEl) bodyEl.scrollTop = 0;
-
       bookingModal.classList.add('open');
       lockBodyScroll();
       updateModalAvailabilityCheck();
@@ -2789,22 +3189,159 @@
       unlockBodyScroll();
     }
 
-    // Auto recalculate price when creating a new booking
     function maybeAutoRecalc() {
       updateModalAvailabilityCheck();
       if (document.getElementById('fId').value) return;
-      const cId = document.getElementById('fCabin').value;
-      const dur = document.getElementById('fDuration').value;
-      document.getElementById('fTotalPrice').value = computeAutoPrice(cId, dur);
+      document.getElementById('fTotalPrice').value = computeAutoPrice(
+        document.getElementById('fCabin').value,
+        document.getElementById('fDuration').value
+      );
     }
 
     // =========================================================================
-    // VIEW SWITCHING & POLLING
+    // PWA, NOTIFICATIONS & AUDIO
+    // =========================================================================
+    function initDynamicPWA() {
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = 512; cv.height = 512;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.strokeStyle = '#9A7443';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(28, 28, 456, 456);
+        ctx.fillStyle = '#18181B';
+        ctx.font = '700 128px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SAQ', 256, 224);
+        ctx.font = '700 36px sans-serif';
+        ctx.fillStyle = '#9A7443';
+        ctx.fillText('MANAGER CRM', 256, 330);
+
+        const iconUrl = cv.toDataURL('image/png');
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = iconUrl;
+        document.head.appendChild(appleIcon);
+
+        const manifest = {
+          name: 'SAQ — Manager CRM',
+          short_name: 'SAQ CRM',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#FFFFFF',
+          theme_color: '#FFFFFF',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch {}
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById('installPwaBtn');
+        if (btn) btn.style.display = 'inline-flex';
+      });
+    }
+
+    function playNotificationChime() {
+      if (!cfg.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [587.33, 880.0].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.42);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.45);
+        });
+      } catch {}
+    }
+
+    function updateNotificationUI() {
+      const txt = document.getElementById('notifStatusText');
+      const btn = document.getElementById('requestNotifBtn');
+      if (!('Notification' in window)) {
+        txt.textContent = 'На iPhone добавьте сайт на экран «Домой»';
+        btn.style.display = 'none';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        txt.textContent = 'Уведомления включены';
+        txt.style.color = 'var(--st-conf-text)';
+        btn.textContent = 'Активно';
+        btn.disabled = true;
+      } else if (Notification.permission === 'denied') {
+        txt.textContent = 'Заблокировано в настройках браузера';
+        txt.style.color = 'var(--st-canc-text)';
+        btn.textContent = 'Заблокировано';
+      } else {
+        txt.textContent = 'Включите, чтобы получать пуш о новых бронях';
+        btn.textContent = 'Включить';
+        btn.disabled = false;
+      }
+    }
+
+    async function requestNotifPermission() {
+      if (!('Notification' in window)) return;
+      try {
+        const res = await Notification.requestPermission();
+        updateNotificationUI();
+        if (res === 'granted') {
+          playNotificationChime();
+          showToast('Уведомления включены');
+        }
+      } catch {}
+    }
+
+    function triggerNewBookingAlert(booking) {
+      playNotificationChime();
+      if (navigator.vibrate) navigator.vibrate([160, 80, 160]);
+      const banner = document.getElementById('liveAlert');
+      document.getElementById('liveAlertText').textContent =
+        `${booking.cabinName} · ${formatDateRu(booking.date)} (${booking.timeInterval}) — ${booking.clientName}`;
+      document.getElementById('liveAlertOpenBtn').onclick = () => {
+        banner.classList.remove('show');
+        openBookingModal(booking);
+      };
+      banner.classList.add('show');
+      clearTimeout(triggerNewBookingAlert._t);
+      triggerNewBookingAlert._t = setTimeout(() => banner.classList.remove('show'), 9000);
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          const n = new Notification(`Новая бронь SAQ: ${booking.cabinName}`, {
+            body: `${formatDateRu(booking.date)}, ${booking.timeInterval}\n${booking.clientName} • ${formatPrice(booking.totalPrice)}`,
+            tag: booking.id,
+            renotify: true
+          });
+          n.onclick = () => { window.focus(); openBookingModal(booking); n.close(); };
+        } catch {}
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION, POLLING & PIN LOCK
     // =========================================================================
     function switchView(viewName) {
       activeView = viewName;
       document.querySelectorAll('.view-panel').forEach((p) => p.classList.toggle('active', p.id === `view-${viewName}`));
-      document.querySelectorAll('[data-view]').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
+      document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === viewName));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2812,23 +3349,38 @@
       clearInterval(pollTimer);
       const ms = Math.max(5, Number(cfg.pollSec) || 15) * 1000;
       pollTimer = setInterval(() => {
-        if (!document.hidden) syncBookings({ silent: true });
+        if (!document.hidden && !isQueueRunning) syncBookings({ silent: true });
       }, ms);
     }
 
-    // =========================================================================
-    // PIN LOCK LOGIC
-    // =========================================================================
     let pinBuffer = '';
 
     function renderPinDots() {
-      const dots = document.querySelectorAll('#pinDots .pin-dot');
-      dots.forEach((dot, i) => dot.classList.toggle('filled', i < pinBuffer.length));
+      document.querySelectorAll('#pinDots .pin-dot').forEach((dot, i) => {
+        dot.classList.toggle('filled', i < pinBuffer.length);
+      });
     }
 
-    function unlockCRM() {
-      sessionStorage.setItem('saq_crm_unlocked', '1');
+    function unlockCRM(persist = false) {
+      sessionStorage.setItem(STORAGE_UNLOCKED, '1');
+      if (persist) {
+        try { localStorage.setItem(STORAGE_UNLOCKED, '1'); } catch {}
+      }
       document.getElementById('lockScreen').classList.add('hidden');
+
+      // INSTANT RENDER FROM CACHE (0ms cold start!)
+      bookings = loadCachedBookings();
+      knownIds = new Set(bookings.map((b) => b.id));
+      renderAll();
+
+      // Scroll Gantt horizontally to current/relevant daytime hour (~12:00) on mobile
+      const gScroll = document.getElementById('ganttScroll');
+      if (gScroll && window.innerWidth < 760) {
+        const curH = Math.max(10, Math.min(20, new Date().getHours() - 1));
+        gScroll.scrollLeft = Math.max(0, (curH - 10) * 58);
+      }
+
+      // Background refresh from Google Sheets
       syncBookings({ silent: true });
       restartPolling();
     }
@@ -2840,10 +3392,11 @@
       renderPinDots();
       if (pinBuffer.length === 4) {
         if (pinBuffer === String(cfg.pin || '1234')) {
-          unlockCRM();
+          const remember = document.getElementById('rememberDeviceCheck').checked;
+          unlockCRM(remember);
         } else {
           document.getElementById('pinError').textContent = 'Неверный PIN-код';
-          setTimeout(() => { pinBuffer = ''; renderPinDots(); }, 350);
+          setTimeout(() => { pinBuffer = ''; renderPinDots(); }, 300);
         }
       }
     }
@@ -2856,16 +3409,18 @@
       populateCabinSelect();
       updateNotificationUI();
 
-      // Settings form fill
+      // Fill settings inputs
       document.getElementById('cfgApiUrl').value = cfg.apiUrl || '';
       document.getElementById('cfgPin').value = cfg.pin || '1234';
       document.getElementById('cfgPollSec').value = String(cfg.pollSec || 15);
       document.getElementById('toggleSoundBtn').textContent = cfg.soundEnabled ? 'Вкл' : 'Выкл';
 
-      // PIN keypad bindings
-      if (sessionStorage.getItem('saq_crm_unlocked') === '1') {
-        unlockCRM();
+      // Auto-unlock if remembered on device or unlocked in session
+      if (sessionStorage.getItem(STORAGE_UNLOCKED) === '1' || localStorage.getItem(STORAGE_UNLOCKED) === '1') {
+        unlockCRM(false);
       }
+
+      // PIN keypad
       document.querySelectorAll('#pinPad [data-digit]').forEach((btn) => {
         btn.addEventListener('click', () => handlePinDigit(btn.dataset.digit));
       });
@@ -2877,10 +3432,17 @@
         btn.addEventListener('click', () => switchView(btn.dataset.view));
       });
 
-      // Topbar actions
+      document.getElementById('goPendingListBtn').addEventListener('click', () => {
+        activeStatusFilter = 'new';
+        switchView('bookings');
+        renderFilters();
+        renderBookingsList();
+      });
+
+      // Topbar buttons
       document.getElementById('syncBtn').addEventListener('click', () => syncBookings({ silent: false }));
       document.getElementById('notifyHeaderBtn').addEventListener('click', () => {
-        if ('Notification' in window && Notification.permission !== 'granted') {
+        if ('Notification' in window && Notification.permission === 'default') {
           requestNotifPermission();
         } else {
           activeStatusFilter = 'new';
@@ -2890,68 +3452,34 @@
         }
       });
 
-      // New Booking triggers
-      document.getElementById('openNewBookingDesktop').addEventListener('click', () => openBookingModal(null));
-      document.getElementById('openNewBookingMobile').addEventListener('click', () => openBookingModal(null));
-      document.getElementById('closeModalBtn').addEventListener('click', closeBookingModal);
-      bookingModal.addEventListener('click', (e) => { if (e.target === bookingModal) closeBookingModal(); });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && bookingModal.classList.contains('open')) closeBookingModal();
-      });
-      document.getElementById('fCabin').addEventListener('change', maybeAutoRecalc);
-      document.getElementById('fDuration').addEventListener('change', maybeAutoRecalc);
-      document.getElementById('fDate').addEventListener('change', updateModalAvailabilityCheck);
-      document.getElementById('fStartTime').addEventListener('change', updateModalAvailabilityCheck);
-      document.getElementById('fStatus').addEventListener('change', updateModalAvailabilityCheck);
-
-      // Jump from Bookings tab "Free Today" card
-      document.getElementById('jumpToScheduleBtn').addEventListener('click', () => {
-        scheduleDate = todayISO;
-        schedCabinFilter = 'all';
-        switchView('schedule');
-        renderSchedule();
-      });
-      // Schedule date & calendar controls
-      document.getElementById('schedDateInput').addEventListener('change', (e) => {
-        if (e.target.value) {
-          scheduleDate = e.target.value;
-          const [y, m] = scheduleDate.split('-').map(Number);
-          schedCalYear = y;
-          schedCalMonth = m - 1;
-          renderSchedule();
-        }
-      });
-      document.getElementById('schedPrevDay').addEventListener('click', () => {
-        scheduleDate = addDaysISO(scheduleDate, -1);
-        renderSchedule();
-      });
-      document.getElementById('schedNextDay').addEventListener('click', () => {
-        scheduleDate = addDaysISO(scheduleDate, 1);
-        renderSchedule();
-      });
-      document.getElementById('schedTodayBtn').addEventListener('click', () => {
-        scheduleDate = todayISO;
-        schedCalYear = todayDateObj.getFullYear();
-        schedCalMonth = todayDateObj.getMonth();
-        renderSchedule();
-      });
+      // Schedule date & view mode controls
+      document.getElementById('schedPrevDay').addEventListener('click', () => selectScheduleDate(addDaysISO(scheduleDate, -1)));
+      document.getElementById('schedNextDay').addEventListener('click', () => selectScheduleDate(addDaysISO(scheduleDate, 1)));
+      document.getElementById('schedTodayBtn').addEventListener('click', () => selectScheduleDate(todayISO));
       document.getElementById('toggleMonthCalBtn').addEventListener('click', () => {
         document.getElementById('schedCalCard').classList.toggle('open');
-        renderScheduleCalendar();
+        renderMonthCalendar();
       });
       document.getElementById('scalPrevBtn').addEventListener('click', () => {
         schedCalMonth--;
         if (schedCalMonth < 0) { schedCalMonth = 11; schedCalYear--; }
-        renderScheduleCalendar();
+        renderMonthCalendar();
       });
       document.getElementById('scalNextBtn').addEventListener('click', () => {
         schedCalMonth++;
         if (schedCalMonth > 11) { schedCalMonth = 0; schedCalYear++; }
-        renderScheduleCalendar();
+        renderMonthCalendar();
+      });
+      document.getElementById('modeGanttBtn').addEventListener('click', () => {
+        boardMode = 'gantt';
+        renderScheduleBoard();
+      });
+      document.getElementById('modeCardsBtn').addEventListener('click', () => {
+        boardMode = 'cards';
+        renderScheduleBoard();
       });
       document.getElementById('copyFreeBtn').addEventListener('click', () => {
-        const text = buildFreeScheduleText(scheduleDate);
-        copyTextSafe(text).then(() => showToast('Свободные окна скопированы для WhatsApp'));
+        copyTextSafe(buildFreeScheduleText(scheduleDate)).then(() => showToast('Свободные окна скопированы'));
       });
 
       // Search
@@ -2960,18 +3488,105 @@
         renderBookingsList();
       });
 
-      // Schedule date controls
-      document.getElementById('schedDateInput').addEventListener('change', (e) => {
-        if (e.target.value) { scheduleDate = e.target.value; renderSchedule(); }
+      // Modal open/close & live checks
+      document.getElementById('openNewBookingDesktop').addEventListener('click', () => openBookingModal(null));
+      document.getElementById('openNewBookingMobile').addEventListener('click', () => openBookingModal(null));
+      document.getElementById('closeModalBtn').addEventListener('click', closeBookingModal);
+      bookingModal.addEventListener('click', (e) => { if (e.target === bookingModal) closeBookingModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bookingModal.classList.contains('open')) closeBookingModal();
       });
-      document.getElementById('schedPrevDay').addEventListener('click', () => {
-        scheduleDate = addDaysISO(scheduleDate, -1); renderSchedule();
+
+      document.getElementById('fCabin').addEventListener('change', maybeAutoRecalc);
+      document.getElementById('fDuration').addEventListener('change', maybeAutoRecalc);
+      document.getElementById('fDate').addEventListener('change', updateModalAvailabilityCheck);
+      document.getElementById('fStartTime').addEventListener('change', updateModalAvailabilityCheck);
+      document.getElementById('fStatus').addEventListener('change', updateModalAvailabilityCheck);
+
+      // Quick actions inside Edit modal (0ms optimistic!)
+      document.getElementById('quickConfirmBtn').addEventListener('click', () => {
+        const id = document.getElementById('fId').value;
+        if (!id) return;
+        applyOptimisticUpdate({ id, status: 'confirmed' });
+        closeBookingModal();
+        showToast('Бронь подтверждена');
       });
-      document.getElementById('schedNextDay').addEventListener('click', () => {
-        scheduleDate = addDaysISO(scheduleDate, 1); renderSchedule();
+      document.getElementById('quickCancelBtn').addEventListener('click', () => {
+        const id = document.getElementById('fId').value;
+        if (!id) return;
+        applyOptimisticUpdate({ id, status: 'cancelled' });
+        closeBookingModal();
+        showToast('Бронь отменена');
       });
-      document.getElementById('schedTodayBtn').addEventListener('click', () => {
-        scheduleDate = todayISO; renderSchedule();
+      document.getElementById('quickWaBtn').addEventListener('click', () => {
+        const id = document.getElementById('fId').value;
+        const b = bookings.find((x) => x.id === id);
+        if (b) window.open(buildWhatsAppConfirmUrl(b), '_blank', 'noopener,noreferrer');
+      });
+
+      // Form Submit -> INSTANT Optimistic Create / Update!
+      document.getElementById('crmBookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const clientName = document.getElementById('fClientName').value.trim();
+        const clientPhone = document.getElementById('fClientPhone').value.trim();
+        const date = document.getElementById('fDate').value;
+        const errEl = document.getElementById('modalFormError');
+
+        if (!clientName || !clientPhone || !date) {
+          errEl.style.display = 'block';
+          return;
+        }
+        errEl.style.display = 'none';
+
+        const existingId = document.getElementById('fId').value;
+        const cabinId = document.getElementById('fCabin').value;
+        const cabin = resolveCabin(cabinId, '') || CABINS[0];
+        const startTime = document.getElementById('fStartTime').value;
+        const durationLabel = document.getElementById('fDuration').value;
+
+        const payload = {
+          id: existingId || `SAQ-${Math.floor(1100 + Math.random() * 8800)}`,
+          status: document.getElementById('fStatus').value,
+          source: document.getElementById('fSource').value,
+          cabinId: cabin.id,
+          cabinName: cabin.name,
+          date,
+          startTime,
+          timeInterval: computeInterval(startTime, durationLabel),
+          durationLabel,
+          guests: Number(document.getElementById('fGuests').value) || 1,
+          clientName,
+          clientPhone,
+          totalPrice: Number(document.getElementById('fTotalPrice').value) || 0,
+          prepayment: Number(document.getElementById('fPrepayment').value) || 0,
+          servicesText: document.getElementById('fServicesText').value.trim(),
+          menuText: document.getElementById('fMenuText').value.trim(),
+          managerNote: document.getElementById('fManagerNote').value.trim()
+        };
+
+        closeBookingModal();
+        if (existingId) {
+          applyOptimisticUpdate(payload);
+          showToast('Изменения сохранены');
+        } else {
+          applyOptimisticCreate(payload);
+          showToast(`Бронь добавлена: ${cabin.name}, ${formatDateRu(date)}`);
+        }
+      });
+
+      // Two-tap safe delete (0ms optimistic!)
+      document.getElementById('deleteBookingBtn').addEventListener('click', () => {
+        const id = document.getElementById('fId').value;
+        if (!id) return;
+        const delBtn = document.getElementById('deleteBookingBtn');
+        if (deleteArmId !== id) {
+          deleteArmId = id;
+          delBtn.textContent = 'Точно удалить?';
+          return;
+        }
+        closeBookingModal();
+        applyOptimisticDelete(id);
+        showToast('Бронь удалена');
       });
 
       // Settings actions
@@ -2984,13 +3599,12 @@
         syncBookings({ silent: false });
       });
 
-      document.getElementById('resetDemoBtn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_DEMO);
-        cfg.apiUrl = '';
-        document.getElementById('cfgApiUrl').value = '';
-        saveConfig();
-        knownIds.clear();
-        syncBookings({ silent: false });
+      document.getElementById('lockAppBtn').addEventListener('click', () => {
+        sessionStorage.removeItem(STORAGE_UNLOCKED);
+        localStorage.removeItem(STORAGE_UNLOCKED);
+        pinBuffer = '';
+        renderPinDots();
+        document.getElementById('lockScreen').classList.remove('hidden');
       });
 
       document.getElementById('requestNotifBtn').addEventListener('click', requestNotifPermission);
@@ -3009,11 +3623,9 @@
         document.getElementById('installPwaBtn').style.display = 'none';
       });
 
-      // Live test notification button
       document.getElementById('simulateIncomingBtn').addEventListener('click', () => {
-        const testBooking = {
+        const testB = normalizeBookingRecord({
           id: `SAQ-${Math.floor(2000 + Math.random() * 7000)}`,
-          createdAt: new Date().toISOString(),
           status: 'new',
           source: 'Сайт',
           cabinId: 'issyk',
@@ -3022,31 +3634,18 @@
           startTime: '20:00',
           timeInterval: '20:00 — 00:00',
           durationLabel: '4 часа',
-          guests: 14,
+          guests: 12,
           clientName: 'Данияр (тест)',
           clientPhone: '+7 707 123 45 67',
-          totalPrice: 250000,
-          prepayment: 0,
-          servicesText: 'Горячий чан с цитрусами',
-          menuText: 'Сырне 2 кг x1',
-          managerNote: 'Тестовая заявка для проверки уведомления'
-        };
-        if (!cfg.apiUrl) {
-          const list = loadDemoBookings();
-          list.unshift(testBooking);
-          saveDemoBookings(list);
-          bookings = list;
-          knownIds.add(testBooking.id);
-          renderAll();
-        }
-        triggerNewBookingAlert(testBooking);
+          totalPrice: 220000,
+          prepayment: 0
+        });
+        triggerNewBookingAlert(testB);
       });
 
-      // Sync immediately when manager re-opens PWA on phone
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && sessionStorage.getItem('saq_crm_unlocked') === '1') {
-          syncBookings({ silent: true });
-        }
+        if (!document.hidden && !document.getElementById('lockScreen').classList.contains('hidden')) return;
+        if (!document.hidden && !isQueueRunning) syncBookings({ silent: true });
       });
     });
   </script>
