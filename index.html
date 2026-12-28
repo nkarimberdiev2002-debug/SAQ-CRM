@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="SAQ CRM" />
-  <title>SAQ — CRM</title>
+  <title>SAQ — CRM & POS</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23C6A474' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='19' letter-spacing='2' fill='%23FFFFFF'%3ESAQ%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,7 +72,7 @@
       border: 1px solid transparent; white-space: nowrap;
     }
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
     .btn-primary { background: var(--ink); color: #FFFFFF; }
     .btn-primary:hover:not(:disabled) { background: #1F2937; }
     .btn-brand { background: var(--brand); color: #FFFFFF; }
@@ -88,7 +88,7 @@
     .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 7px; }
     .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
 
-    /* Lock Screen (Clean White) */
+    /* Lock Screen */
     .lock-screen {
       position: fixed; inset: 0; z-index: 900;
       background: var(--bg); color: var(--ink);
@@ -127,24 +127,24 @@
     .lock-remember input { accent-color: var(--ink); width: 15px; height: 15px; }
     .lock-error { min-height: 19px; font-size: 12px; color: var(--danger); margin-bottom: 10px; }
 
-    /* Topbar (White) */
+    /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 100;
       background: var(--surface); color: var(--ink);
       border-bottom: 1px solid var(--border);
       padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .brand-group { display: flex; align-items: center; gap: 16px; }
+    .brand-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .brand-logo { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.18em; display: flex; align-items: center; gap: 8px; color: var(--ink); }
     .brand-tag {
       font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.08em; font-weight: 600;
       padding: 2px 7px; border-radius: 5px; background: var(--brand-bg);
       border: 1px solid #E5D6BF; color: var(--brand); text-transform: uppercase;
     }
-    .nav-tabs { display: flex; align-items: center; gap: 4px; background: var(--bg); padding: 3px; border-radius: 9px; border: 1px solid var(--border); }
+    .nav-tabs { display: flex; align-items: center; gap: 3px; background: var(--bg); padding: 3px; border-radius: 9px; border: 1px solid var(--border); }
     .nav-tab {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 7px;
-      font-size: 13px; font-weight: 500; color: var(--ink-soft); transition: all .14s;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 7px;
+      font-size: 12.5px; font-weight: 500; color: var(--ink-soft); transition: all .14s;
     }
     .nav-tab:hover { color: var(--ink); }
     .nav-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
@@ -181,7 +181,7 @@
     @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .lead-banner-info { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; color: var(--brand); }
 
-    .main { max-width: 1440px; margin: 0 auto; padding: 16px 18px 80px; }
+    .main { max-width: 1440px; margin: 0 auto; padding: 16px 18px 86px; }
 
     /* KPI */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -191,6 +191,8 @@
     .kpi-sub { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
     .kpi-card.accent { border-color: var(--green-border); background: #FAFFFC; }
     .kpi-card.accent .kpi-val { color: var(--green); }
+    .kpi-card.warn-card { border-color: var(--danger-border); background: #FFFAFA; }
+    .kpi-card.warn-card .kpi-val { color: var(--danger); }
 
     /* Attention Box */
     .attention-box {
@@ -308,7 +310,7 @@
     .search-input:focus, .select-input:focus, .text-input:focus, .textarea-input:focus {
       border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.06);
     }
-    .search-input { min-width: 220px; flex: 1; }
+    .search-input { min-width: 210px; flex: 1; }
     .chip-group { display: flex; gap: 5px; flex-wrap: wrap; }
     .filter-chip { padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft); }
     .filter-chip.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
@@ -319,6 +321,7 @@
     .data-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     .data-table tbody tr { cursor: pointer; transition: background .1s; }
     .data-table tbody tr:hover { background: var(--surface-alt); }
+    .data-table.no-row-click tbody tr { cursor: default; }
 
     .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 20px; font-size: 11.5px; font-weight: 500; white-space: nowrap; }
     .badge-new { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
@@ -330,39 +333,66 @@
     .badge-regular { background: var(--brand-bg); color: var(--brand); border: 1px solid #E2CFAF; }
     .badge-src { background: var(--bg); color: var(--ink-soft); font-size: 11px; }
 
+    /* Switch (Stop-list toggle) */
+    .switch-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 20px;
+      font-size: 11.5px; font-weight: 600; border: 1px solid; transition: all .14s;
+    }
+    .switch-btn.on { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .switch-btn.off { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .switch-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
     .analytics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .bar-label { width: 145px; font-size: 12.5px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-label { width: 150px; font-size: 12.5px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bar-track { flex: 1; height: 9px; background: var(--bg); border-radius: 6px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--brand); border-radius: 6px; transition: width .3s ease; }
     .bar-fill.green { background: #16A34A; }
+    .bar-fill.dark { background: var(--ink); }
     .bar-val { width: 105px; text-align: right; font-size: 12.5px; font-weight: 600; }
 
     .heat-table { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 12px; }
     .heat-table th { font-size: 11px; color: var(--ink-muted); font-weight: 600; padding: 4px; }
     .heat-cell { text-align: center; padding: 8px 4px; border-radius: 6px; font-weight: 600; background: var(--bg); color: var(--ink-soft); }
 
-    /* Clean & Intuitive Booking Modal */
+    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 500; background: rgba(17, 24, 39, 0.42);
       backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
     }
     .modal {
-      width: 100%; max-width: 600px; max-height: 94vh; background: #FFFFFF;
+      width: 100%; max-width: 660px; max-height: 94vh; background: #FFFFFF;
       border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-lg);
       display: flex; flex-direction: column; overflow: hidden;
     }
-    .modal-sm { max-width: 480px; }
+    .modal-sm { max-width: 500px; }
     .modal-head {
-      padding: 15px 20px; background: #FFFFFF; border-bottom: 1px solid var(--border);
+      padding: 13px 18px; background: #FFFFFF; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .modal-title { font-size: 17px; font-weight: 600; margin: 0; color: var(--ink); }
-    .modal-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
-    .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .modal-sub { font-size: 12px; color: var(--ink-muted); margin-top: 1px; }
+    .modal-body { padding: 15px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 13px; }
     .modal-foot {
-      padding: 12px 20px; background: var(--surface-alt); border-top: 1px solid var(--border);
+      padding: 12px 18px; background: var(--surface-alt); border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* Booking / POS Mode Switcher inside Modal */
+    .modal-mode-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 4px; background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .modal-mode-btn {
+      padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      color: var(--ink-soft); display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all .14s;
+    }
+    .modal-mode-btn:hover { color: var(--ink); }
+    .modal-mode-btn.active { background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .mode-pill {
+      font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 12px;
+      background: var(--brand-bg); color: var(--brand); border: 1px solid #E5D6BF;
     }
 
     .modal-alert {
@@ -370,7 +400,7 @@
       color: var(--danger); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.4;
     }
 
-    /* Segmented Controls in Booking Form */
+    /* Segmented Controls */
     .seg-group { display: grid; gap: 6px; }
     .seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .seg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -383,7 +413,6 @@
     .seg-btn:hover { border-color: var(--border-strong); color: var(--ink); background: #FFFFFF; }
     .seg-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); font-weight: 600; }
     .seg-btn small { display: block; font-size: 10.5px; font-weight: 400; opacity: 0.78; margin-top: 2px; }
-
     .seg-btn.st-new.active { background: var(--amber); border-color: var(--amber); }
     .seg-btn.st-confirmed.active { background: var(--green); border-color: var(--green); }
     .seg-btn.st-completed.active { background: #4B5563; border-color: #4B5563; }
@@ -398,6 +427,123 @@
       font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted);
     }
 
+    /* POS Link Row on Booking Tab */
+    .pos-jump-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 10px;
+      background: var(--brand-bg); border: 1px solid #E5D6BF;
+      color: var(--ink); font-size: 13px; font-weight: 500; transition: all .12s; text-align: left;
+    }
+    .pos-jump-row:hover { border-color: var(--brand); background: #F7EFE2; }
+    .pos-jump-cta { color: var(--brand); font-weight: 600; white-space: nowrap; }
+
+    /* POS Tile Interface (iikoFront-inspired clean white) */
+    .pos-cat-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+    .pos-cat-btn {
+      padding: 7px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 500;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink-soft);
+      transition: all .12s;
+    }
+    .pos-cat-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .pos-cat-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .pos-tiles-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
+      max-height: 220px; overflow-y: auto; padding: 2px;
+    }
+    .pos-tile {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 10px 9px; text-align: left;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      min-height: 68px; transition: all .1s ease; position: relative;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+    }
+    .pos-tile:hover { border-color: var(--ink); background: var(--surface-alt); }
+    .pos-tile:active { transform: scale(0.97); background: var(--brand-bg); border-color: var(--brand); }
+    .pos-tile-name { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .pos-tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .pos-tile-price { font-size: 12px; font-weight: 600; color: var(--brand); }
+    .pos-tile-stock { font-size: 10.5px; color: var(--ink-muted); }
+    .pos-tile-stock.low { color: var(--danger); font-weight: 600; }
+
+    .pos-custom-bar {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; display: grid; grid-template-columns: 1.4fr 0.9fr 0.9fr auto; gap: 7px; align-items: end;
+    }
+
+    /* Added POS Items List */
+    .pos-items-box {
+      border: 1px solid var(--border); border-radius: 10px; background: #FFFFFF; overflow: hidden;
+    }
+    .pos-items-head {
+      padding: 8px 12px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; font-weight: 600; color: var(--ink-soft);
+    }
+    .pos-item-row {
+      padding: 9px 12px; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .pos-item-row:last-child { border-bottom: none; }
+    .pos-item-row.voided { background: #FAFAFA; color: var(--ink-muted); }
+    .pos-item-row.voided .pi-name, .pos-item-row.voided .pi-total { text-decoration: line-through; color: var(--ink-muted); }
+    .pi-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pi-info { min-width: 0; flex: 1; }
+    .pi-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+    .pi-meta { font-size: 11px; color: var(--ink-muted); }
+    .pi-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .stepper {
+      display: inline-flex; align-items: center; border: 1px solid var(--border-strong);
+      border-radius: 7px; overflow: hidden; background: #FFFFFF;
+    }
+    .step-btn {
+      width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 600; color: var(--ink);
+    }
+    .step-btn:hover:not(:disabled) { background: var(--bg); }
+    .step-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .step-val { min-width: 24px; text-align: center; font-size: 12.5px; font-weight: 600; }
+    .pi-total { min-width: 78px; text-align: right; font-size: 13px; font-weight: 600; }
+    .void-x-btn {
+      width: 26px; height: 26px; border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--ink-muted); border: 1px solid transparent; font-size: 16px;
+    }
+    .void-x-btn:hover:not(:disabled) { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .void-x-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .lock-hint-tag { font-size: 10.5px; color: var(--ink-muted); background: var(--bg); padding: 2px 6px; border-radius: 5px; }
+
+    .inline-void-bar {
+      display: flex; gap: 6px; align-items: center; padding-top: 4px;
+    }
+    .inline-void-bar input { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+
+    /* Owner Discount Bar */
+    .discount-bar {
+      background: var(--brand-bg); border: 1px solid #E5D6BF; border-radius: 10px;
+      padding: 10px; display: grid; grid-template-columns: auto 100px 1fr auto; gap: 7px; align-items: center;
+    }
+    .mode-switch-sm { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 7px; overflow: hidden; background: #FFFFFF; }
+    .mode-switch-sm button { padding: 6px 9px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+    .mode-switch-sm button.active { background: var(--ink); color: #FFFFFF; }
+
+    /* POS Summary Footer */
+    .pos-summary-card {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 13px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .pos-formula-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--ink-soft);
+    }
+    .pos-totals-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-top: 7px; border-top: 1px solid var(--border); font-size: 13.5px;
+    }
+    .pos-actions-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .form-grid-slot { display: grid; grid-template-columns: 1.35fr 1fr 0.95fr 0.75fr; gap: 8px; }
@@ -407,14 +553,6 @@
     .field .text-input, .field .select-input, .field .textarea-input { width: 100%; }
 
     .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .toggle-chip {
-      padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: 500;
-      background: #FFFFFF; border: 1px solid var(--border-strong); color: var(--ink-soft);
-      transition: all .12s;
-    }
-    .toggle-chip:hover { border-color: var(--ink); color: var(--ink); }
-    .toggle-chip.active { background: var(--brand-bg); border-color: var(--brand); color: var(--brand); font-weight: 600; }
-
     .pay-chip {
       padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 500;
       background: #FFFFFF; border: 1px solid var(--border-strong); color: var(--ink);
@@ -439,6 +577,10 @@
       color: var(--ink-muted); margin: 14px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border);
     }
 
+    /* Shift Categories Grid */
+    .cat-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: 12.5px; }
+    .cat-mini-row { display: flex; justify-content: space-between; gap: 6px; }
+
     .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
     .toast {
       background: var(--ink); color: #FFFFFF; padding: 11px 15px; border-radius: 10px;
@@ -458,26 +600,57 @@
         position: fixed; bottom: 0; left: 0; right: 0; z-index: 120;
         background: #FFFFFF; border-top: 1px solid var(--border);
         display: flex; justify-content: space-around;
-        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       }
-      .mb-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--ink-muted); font-size: 10.5px; font-weight: 500; padding: 4px 8px; }
+      .mb-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--ink-muted); font-size: 10px; font-weight: 500; padding: 4px 5px; }
       .mb-tab.active { color: var(--ink); font-weight: 600; }
-      .main { padding: 12px 12px 90px; }
+      .main { padding: 12px 12px 92px; }
       .form-grid, .form-grid-3, .form-grid-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pos-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pos-custom-bar, .discount-bar { grid-template-columns: 1fr 1fr; }
       .wa-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .seg-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .field.span-2 { grid-column: span 2; }
       .toast-wrap { bottom: 72px; right: 12px; left: 12px; max-width: none; }
     }
+
+    /* ================= THERMAL 80MM RECEIPT PRINT ================= */
+    #printReceipt { display: none; }
+    @media print {
+      @page { size: 80mm auto; margin: 2mm; }
+      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; }
+      #lockScreen, #appShell, .modal-backdrop, .toast-wrap { display: none !important; }
+      #printReceipt {
+        display: block !important;
+        width: 76mm;
+        margin: 0 auto;
+        padding: 2mm 1mm;
+        font-family: 'Onest', -apple-system, sans-serif;
+        font-size: 11px;
+        line-height: 1.35;
+        color: #000000;
+      }
+      .pr-center { text-align: center; }
+      .pr-brand { font-family: 'Tenor Sans', Georgia, serif; font-size: 18px; letter-spacing: 0.2em; font-weight: 700; margin-bottom: 2px; }
+      .pr-sub { font-size: 10px; margin-bottom: 6px; }
+      .pr-sep { border-top: 1px dashed #000000; margin: 6px 0; }
+      .pr-row { display: flex; justify-content: space-between; gap: 6px; margin: 2px 0; }
+      .pr-val { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+      .pr-bold { font-weight: 700; font-size: 12px; }
+      .pr-small { font-size: 10px; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- THERMAL 80MM PRINT CONTAINER -->
+  <div id="printReceipt"></div>
 
   <!-- PIN LOCK SCREEN -->
   <div id="lockScreen" class="lock-screen">
     <div class="lock-card">
       <div class="lock-brand">SAQ</div>
-      <div class="lock-sub">Банные дома • CRM</div>
+      <div class="lock-sub">Банные дома • CRM & POS</div>
 
       <input id="lockActorInput" class="lock-name-input" type="text" placeholder="Ваше имя" maxlength="40" />
 
@@ -517,7 +690,7 @@
   <div id="appShell" class="hidden">
     <header class="topbar">
       <div class="brand-group">
-        <div class="brand-logo">SAQ <span class="brand-tag">CRM</span></div>
+        <div class="brand-logo">SAQ <span class="brand-tag">POS</span></div>
         <nav class="nav-tabs">
           <button class="nav-tab active" data-tab="gantt">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -530,6 +703,10 @@
           <button class="nav-tab" data-tab="guests">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             Гости
+          </button>
+          <button class="nav-tab owner-only hidden" data-tab="catalog">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Каталог
           </button>
           <button class="nav-tab owner-only hidden" data-tab="analytics">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -580,7 +757,7 @@
           <div class="kpi-card">
             <div class="kpi-label"><span>Выручка смены</span></div>
             <div class="kpi-val num" id="kpiTotal">0 ₸</div>
-            <div class="kpi-sub" id="kpiTotalSub">Ср. чек: 0 ₸</div>
+            <div class="kpi-sub num" id="kpiTotalSub">Ср. чек: 0 ₸</div>
           </div>
           <div class="kpi-card accent">
             <div class="kpi-label"><span>Получено оплат</span></div>
@@ -666,7 +843,7 @@
             </button>
           </div>
           <div class="filters-row">
-            <input id="listSearch" class="search-input" type="search" placeholder="Поиск: имя, телефон, ID, банный дом..." />
+            <input id="listSearch" class="search-input" type="search" placeholder="Поиск" />
             <div class="chip-group" id="statusFilterChips">
               <button class="filter-chip active" data-st="all">Все</button>
               <button class="filter-chip" data-st="new">Новые</button>
@@ -683,7 +860,7 @@
                   <th>Банный дом и формат</th>
                   <th>Гость</th>
                   <th>Статус</th>
-                  <th>Источник</th>
+                  <th>POS / Скидка</th>
                   <th>Оплата / Итого</th>
                 </tr>
               </thead>
@@ -705,7 +882,7 @@
             </div>
           </div>
           <div class="filters-row">
-            <input id="guestSearch" class="search-input" type="search" placeholder="Поиск по имени или телефону..." />
+            <input id="guestSearch" class="search-input" type="search" placeholder="Поиск" />
             <div class="chip-group" id="guestFilterChips">
               <button class="filter-chip active" data-tier="all">Все</button>
               <button class="filter-chip" data-tier="VIP">VIP</button>
@@ -731,7 +908,49 @@
         </div>
       </section>
 
-      <!-- TAB 4: OWNER ANALYTICS & AUDIT -->
+      <!-- TAB 4: CATALOG & STOP-LIST (OWNER ONLY) -->
+      <section id="tab-catalog" class="hidden">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Каталог и стоп-лист</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnRefreshCatalog" class="btn btn-outline btn-sm">Обновить</button>
+              <button id="btnAddCatalogItem" class="btn btn-primary btn-sm">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Добавить позицию
+              </button>
+            </div>
+          </div>
+          <div class="filters-row">
+            <input id="catalogSearch" class="search-input" type="search" placeholder="Поиск по названию или SKU" />
+            <div class="chip-group" id="catalogCatChips">
+              <button class="filter-chip active" data-cat="all">Все</button>
+              <button class="filter-chip" data-cat="bath">Банные допы</button>
+              <button class="filter-chip" data-cat="minibar">Минибар</button>
+              <button class="filter-chip" data-cat="kitchen">Кухня</button>
+              <button class="filter-chip" data-cat="spa">Парение</button>
+            </div>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table no-row-click">
+              <thead>
+                <tr>
+                  <th>Позиция / SKU</th>
+                  <th>Категория</th>
+                  <th>Цена (₸)</th>
+                  <th>Себест. (₸)</th>
+                  <th>Остаток</th>
+                  <th>Статус</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="catalogTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: OWNER ANALYTICS & AUDIT -->
       <section id="tab-analytics" class="hidden">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -741,7 +960,7 @@
               <button class="filter-chip" data-days="90">90 дней</button>
               <button class="filter-chip" data-days="365">Год</button>
             </div>
-            <span id="analyticsSourceBadge" class="badge badge-src">Сервер API v2</span>
+            <span id="analyticsSourceBadge" class="badge badge-src">Сервер API v2.3</span>
           </div>
           <div class="toolbar-right">
             <button id="btnRefreshAnalytics" class="btn btn-outline btn-sm">Обновить</button>
@@ -764,29 +983,29 @@
             <div class="kpi-val num" id="anAvgCheck">0 ₸</div>
             <div class="kpi-sub" id="anBookingsCount">0 активных броней</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label"><span>Остаток / Отмены</span></div>
-            <div class="kpi-val num" id="anPending">0 ₸</div>
-            <div class="kpi-sub" id="anCancelInfo">Отмен: 0 (0%)</div>
+          <div class="kpi-card warn-card">
+            <div class="kpi-label"><span>Контроль: отмены и скидки</span></div>
+            <div class="kpi-val num" id="anControlSum">0 ₸</div>
+            <div class="kpi-sub num" id="anControlSplit">Отмены: 0 ₸ • Скидки: 0 ₸</div>
           </div>
         </div>
 
         <div class="analytics-grid">
           <div class="panel">
-            <div class="panel-title"><span>Загрузка и выручка по банным домам</span></div>
+            <div class="panel-title"><span>Выручка по категориям (POS + База)</span></div>
+            <div id="categoryRevenueBars"></div>
+            <div class="section-divider">Загрузка по банным домам</div>
             <div id="houseOccupancyBars"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>Оплаты, каналы (UTM) и загрузка</span></div>
+            <div id="paymentBars"></div>
+            <div class="section-divider">Каналы привлечения</div>
+            <div id="channelBars"></div>
             <div class="section-divider">Загрузка по дням недели (%)</div>
             <div class="data-table-wrap">
               <table class="heat-table" id="occupancyHeatTable"></table>
             </div>
-          </div>
-          <div class="panel">
-            <div class="panel-title"><span>Каналы (UTM) и оплаты</span></div>
-            <div id="channelBars"></div>
-            <div class="section-divider">Методы оплаты</div>
-            <div id="paymentBars"></div>
-            <div class="section-divider">Часы загрузки по дням недели</div>
-            <div id="dowHoursBars"></div>
           </div>
         </div>
 
@@ -816,7 +1035,7 @@
         </div>
       </section>
 
-      <!-- TAB 5: SETTINGS -->
+      <!-- TAB 6: SETTINGS -->
       <section id="tab-settings" class="hidden">
         <div class="analytics-grid">
           <div class="panel">
@@ -847,7 +1066,7 @@
           </div>
 
           <div class="panel">
-            <div class="panel-title"><span>Реквизиты для шаблонов WhatsApp</span></div>
+            <div class="panel-title"><span>Реквизиты для чеков и WhatsApp</span></div>
             <div class="form-grid">
               <div class="field">
                 <label>WhatsApp комплекса</label>
@@ -872,7 +1091,7 @@
             <div class="panel-title"><span>График и уведомления</span></div>
             <p style="margin:0 0 12px;font-size:13px;color:var(--ink-soft);">
               График работы: <strong>11:00–24:00</strong>.<br />
-              Открытые дома: Бесшатыр (до 15), Берел (до 15), Тамгалы (до 18).
+              Активные дома: Бесшатыр (до 15), Берел (до 15), Тамгалы (до 18).
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="btnEnableNotif" class="btn btn-outline btn-sm">Включить уведомления</button>
@@ -909,6 +1128,10 @@
         <svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
         Гости
       </button>
+      <button class="mb-tab owner-only hidden" data-tab="catalog">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+        Каталог
+      </button>
       <button class="mb-tab owner-only hidden" data-tab="analytics">
         <svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         Аналитика
@@ -920,7 +1143,7 @@
     </nav>
   </div>
 
-  <!-- CLEAN & INTUITIVE BOOKING MODAL -->
+  <!-- BOOKING + POS MODAL -->
   <div id="bookingModalWrap" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-head">
@@ -933,26 +1156,33 @@
         </button>
       </div>
 
+      <!-- [ Бронь | Чек (POS) ] -->
+      <div class="modal-mode-bar">
+        <button type="button" class="modal-mode-btn active" id="modeBtnBooking" data-mode="booking">Бронь</button>
+        <button type="button" class="modal-mode-btn" id="modeBtnPos" data-mode="pos">
+          Чек (POS) <span id="modePosBadge" class="mode-pill num">0 ₸</span>
+        </button>
+      </div>
+
       <div class="modal-body">
         <div id="bfComingSoonWarn" class="modal-alert hidden"></div>
 
-        <form id="bookingForm" autocomplete="off" style="display:flex;flex-direction:column;gap:14px;">
+        <!-- SUB-VIEW 1: BOOKING -->
+        <form id="bookingView" autocomplete="off" style="display:flex;flex-direction:column;gap:13px;">
           <input type="hidden" id="bfId" />
           <input type="hidden" id="bfVersion" />
           <input type="hidden" id="bfHouse" value="besshatyr" />
           <input type="hidden" id="bfFormat" value="rent" />
           <input type="hidden" id="bfStatus" value="confirmed" />
 
-          <!-- 1. Банный дом + Статус -->
-          <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;flex-direction:column;gap:7px;">
             <div class="block-head">
               <span>Банный дом</span>
-              <span id="bfTariffBadge" class="badge badge-regular">Пн–Чт</span>
+              <span id="bfTariffBadge" class="badge badge-src">Тариф Пн–Чт</span>
             </div>
             <div class="seg-group seg-3" id="bfHousePills"></div>
           </div>
 
-          <!-- 2. Дата, время, часы, гости -->
           <div class="form-grid-slot">
             <div class="field">
               <label>Дата</label>
@@ -975,11 +1205,10 @@
             </div>
           </div>
 
-          <!-- 3. Формат -->
           <div style="display:flex;flex-direction:column;gap:6px;">
             <div class="block-head">
               <span>Формат</span>
-              <button type="button" id="btnRecalcPrice" class="btn btn-ghost btn-xs" style="color:var(--brand);padding:2px 6px;">Пересчитать по прайсу</button>
+              <button type="button" id="btnRecalcPrice" class="btn btn-ghost btn-xs" style="color:var(--brand);padding:2px 6px;">Пересчитать</button>
             </div>
             <div class="seg-group seg-3" id="bfFormatPills">
               <button type="button" class="seg-btn active" data-fmt="rent">Аренда<small>от 3 ч</small></button>
@@ -988,7 +1217,6 @@
             </div>
           </div>
 
-          <!-- 4. Гость -->
           <div class="form-grid">
             <div class="field">
               <label>Имя гостя</label>
@@ -999,11 +1227,17 @@
                 <span>Телефон</span>
                 <span id="bfGuestHistoryTag" style="font-size:11px;color:var(--brand);font-weight:500;"></span>
               </label>
-              <input id="bfPhone" type="tel" class="text-input num" placeholder="+7" required />
+              <input id="bfPhone" type="tel" class="text-input num" required />
             </div>
           </div>
 
-          <!-- 5. Оплата -->
+          <!-- Замена ручных полей допов/меню на одну строку-переход в POS -->
+          <button type="button" id="btnJumpToPos" class="pos-jump-row">
+            <span id="posJumpText" class="num">Допы и кухня: 0 поз. на 0 ₸</span>
+            <span class="pos-jump-cta">Открыть чек →</span>
+          </button>
+
+          <!-- Оплаты -->
           <div class="block-card">
             <div class="block-head">
               <span>Оплата</span>
@@ -1011,8 +1245,8 @@
             </div>
             <div class="form-grid-3">
               <div class="field">
-                <label>Итого (₸)</label>
-                <input id="bfTotal" type="number" min="0" step="1000" class="text-input num" style="font-weight:600;" />
+                <label>База (₸)</label>
+                <input id="bfBaseTotal" type="number" min="0" step="1000" class="text-input num" style="font-weight:600;" />
               </div>
               <div class="field">
                 <label>Kaspi (₸)</label>
@@ -1023,6 +1257,7 @@
                 <input id="bfCash" type="number" min="0" step="1000" class="text-input num" />
               </div>
             </div>
+            <div id="bfTotalBreakdown" class="num" style="font-size:12px;color:var(--ink-soft);"></div>
             <div class="rest-line">
               <div class="quick-pills">
                 <button type="button" class="pay-chip" data-pay="kaspi30">30% Kaspi</button>
@@ -1033,28 +1268,13 @@
             </div>
           </div>
 
-          <!-- 6. Доп. услуги и меню (без примеров и без всплывающих окон) -->
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <div class="quick-pills" id="upsellPills"></div>
-            <div class="form-grid">
-              <div class="field">
-                <label>Доп. услуги</label>
-                <input id="bfServices" type="text" class="text-input" />
-              </div>
-              <div class="field">
-                <label>Меню / Минибар</label>
-                <input id="bfMenu" type="text" class="text-input" />
-              </div>
-            </div>
-            <div class="field">
-              <label>Комментарий</label>
-              <input id="bfComment" type="text" class="text-input" />
-            </div>
+          <div class="field">
+            <label>Комментарий</label>
+            <input id="bfComment" type="text" class="text-input" />
           </div>
 
-          <!-- 7. Статус -->
           <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="block-head"><span>Статус брони</span></div>
+            <div class="block-head"><span>Статус</span></div>
             <div class="seg-group seg-4" id="bfStatusPills">
               <button type="button" class="seg-btn st-new" data-st="new">Новая</button>
               <button type="button" class="seg-btn st-confirmed active" data-st="confirmed">Подтверждена</button>
@@ -1068,9 +1288,8 @@
             Игнорировать пересечение времени
           </label>
 
-          <!-- 8. WhatsApp шаблоны -->
           <div id="waTemplatesBlock" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
-            <div class="block-head"><span>Отправить в WhatsApp</span></div>
+            <div class="block-head"><span>WhatsApp</span></div>
             <div class="wa-row">
               <button type="button" class="wa-btn" data-wa="prepay">Предоплата</button>
               <button type="button" class="wa-btn" data-wa="paid">Подтверждено</button>
@@ -1079,16 +1298,172 @@
             </div>
           </div>
         </form>
+
+        <!-- SUB-VIEW 2: POS (iikoFront-style) -->
+        <div id="posView" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="pos-cat-tabs" id="posCatTabs">
+            <button type="button" class="pos-cat-btn active" data-cat="bath">Банные допы</button>
+            <button type="button" class="pos-cat-btn" data-cat="minibar">Минибар</button>
+            <button type="button" class="pos-cat-btn" data-cat="kitchen">Кухня</button>
+            <button type="button" class="pos-cat-btn" data-cat="spa">Парение</button>
+            <button type="button" class="pos-cat-btn" data-cat="custom">+ Своё</button>
+          </div>
+
+          <!-- Grid of tiles -->
+          <div id="posTilesGrid" class="pos-tiles-grid"></div>
+
+          <!-- Inline custom item form (when "+ Своё" active) -->
+          <div id="posCustomBar" class="pos-custom-bar hidden">
+            <div class="field">
+              <label>Название</label>
+              <input id="posCustomName" type="text" class="text-input" />
+            </div>
+            <div class="field">
+              <label>Цена (₸)</label>
+              <input id="posCustomPrice" type="number" min="0" step="500" class="text-input num" />
+            </div>
+            <div class="field">
+              <label>Категория</label>
+              <select id="posCustomCat" class="select-input">
+                <option value="bath">Банные допы</option>
+                <option value="minibar">Минибар</option>
+                <option value="kitchen">Кухня</option>
+                <option value="spa">Парение</option>
+              </select>
+            </div>
+            <button type="button" id="btnAddCustomPos" class="btn btn-primary btn-sm" style="height:37px;">Добавить</button>
+          </div>
+
+          <!-- Added items list -->
+          <div class="pos-items-box">
+            <div class="pos-items-head">
+              <span id="posItemsTitle">Позиции в чеке</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <label id="posShowVoidedWrap" class="owner-only hidden" style="display:inline-flex;align-items:center;gap:5px;font-weight:500;cursor:pointer;font-size:11.5px;">
+                  <input type="checkbox" id="posShowVoided" style="accent-color:var(--ink);" />
+                  Отменённые
+                </label>
+                <button type="button" id="btnToggleDiscount" class="btn btn-outline btn-xs owner-only hidden">Скидка</button>
+              </div>
+            </div>
+            <div id="posItemsList"></div>
+          </div>
+
+          <!-- Owner Discount Inline Bar -->
+          <div id="posDiscountBar" class="discount-bar hidden">
+            <div class="mode-switch-sm" id="discModeSwitch">
+              <button type="button" class="active" data-dmode="amount">₸</button>
+              <button type="button" data-dmode="percent">%</button>
+            </div>
+            <input id="posDiscValue" type="number" min="0" class="text-input num" placeholder="0" style="padding:6px 8px;" />
+            <input id="posDiscReason" type="text" class="text-input" placeholder="Причина скидки" style="padding:6px 9px;" />
+            <button type="button" id="btnApplyDiscount" class="btn btn-primary btn-sm">Применить</button>
+          </div>
+
+          <!-- Summary Footer -->
+          <div class="pos-summary-card">
+            <div class="pos-formula-line num" id="posFormulaLine"></div>
+            <div class="pos-totals-line num">
+              <span id="posPaidSummary">Оплачено: 0 ₸</span>
+              <strong id="posRestSummary" style="color:var(--amber);">Остаток: 0 ₸</strong>
+            </div>
+            <div class="pos-actions-row">
+              <button type="button" id="btnPrecheckWa" class="btn btn-green btn-sm" style="flex:1;">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Пречек в WhatsApp
+              </button>
+              <button type="button" id="btnPrint80" class="btn btn-outline btn-sm" style="flex:1;">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Печать 80 мм
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="modal-foot">
+      <div class="modal-foot" id="bookingModalFoot">
         <div>
           <button type="button" id="btnDeleteBooking" class="btn btn-danger btn-sm owner-only hidden">Удалить</button>
         </div>
         <div style="display:flex;gap:8px;">
-          <button type="button" id="bmCancel" class="btn btn-outline btn-sm">Отмена</button>
+          <button type="button" id="bmCancel" class="btn btn-outline btn-sm">Закрыть</button>
           <button type="button" id="bmSave" class="btn btn-primary btn-sm">Сохранить</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATALOG ITEM EDIT MODAL (OWNER ONLY) -->
+  <div id="catalogModalWrap" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 class="modal-title" id="cmTitle">Позиция каталога</h3>
+        <button id="cmClose" class="icon-btn">
+          <svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label>Название</label>
+            <input id="cmName" type="text" class="text-input" />
+          </div>
+          <div class="field">
+            <label>SKU</label>
+            <input id="cmSku" type="text" class="text-input" />
+          </div>
+          <div class="field">
+            <label>Категория</label>
+            <select id="cmCategory" class="select-input">
+              <option value="bath">Банные допы</option>
+              <option value="minibar">Минибар</option>
+              <option value="kitchen">Кухня</option>
+              <option value="spa">Парение</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Цена (₸)</label>
+            <input id="cmPrice" type="number" min="0" step="100" class="text-input num" />
+          </div>
+          <div class="field">
+            <label>Себестоимость (₸)</label>
+            <input id="cmCost" type="number" min="0" step="100" class="text-input num" />
+          </div>
+          <div class="field">
+            <label>Единица</label>
+            <input id="cmUnit" type="text" class="text-input" value="шт" />
+          </div>
+          <div class="field">
+            <label>Станция</label>
+            <select id="cmStation" class="select-input">
+              <option value="service">service</option>
+              <option value="bar">bar</option>
+              <option value="kitchen">kitchen</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Остаток на складе</label>
+            <input id="cmStock" type="number" min="0" class="text-input num" value="0" />
+          </div>
+          <div class="field">
+            <label>Сортировка</label>
+            <input id="cmSort" type="number" class="text-input num" value="100" />
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="cmTrackStock" style="accent-color:var(--ink);" />
+            Учитывать остаток
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="cmActive" checked style="accent-color:var(--green);" />
+            В наличии
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="cmCancel" class="btn btn-outline btn-sm">Отмена</button>
+        <button type="button" id="cmSave" class="btn btn-primary btn-sm">Сохранить</button>
       </div>
     </div>
   </div>
@@ -1107,6 +1482,7 @@
       </div>
       <div class="modal-body">
         <div id="shiftSummaryBox" class="block-card"></div>
+        <div id="shiftCategoriesBox" class="block-card"></div>
         <div class="field">
           <label>Комментарий</label>
           <textarea id="shiftNotes" rows="2" class="textarea-input"></textarea>
@@ -1149,8 +1525,8 @@
     (() => {
       'use strict';
 
-      /* ================= CONFIG & WORKING HOURS (11:00–24:00) ================= */
-      const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyhOuM2y2EKpTiHqZOBy1lsWhtCeTWH3nbuxVV3PuV8W9hOWOe0my6gyaIuWqVt8t_M5A/exec';
+      /* ================= CONFIG & CONSTANTS ================= */
+      const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwF34S54MAHVDiUeBXw3o19_sOdQBsVg4U85VRl0dTzoYdwBurTnaksy8sq-ccX1QRDUA/exec';
       const ALMATY_TZ = 'Asia/Almaty';
       const ADDRESS_TEXT = 'с. Береке, ул. Жандосова, 1а (Талгарский район)';
       const GIS_URL = 'https://2gis.kz/almaty/firm/70000001116530269';
@@ -1159,6 +1535,7 @@
       const WORK_END_HOUR = 24;
       const WORK_TOTAL_HOURS = WORK_END_HOUR - WORK_START_HOUR; // 13 часов (11:00–24:00)
       const PROGRAM_FULL_DURATION_HOURS = 4;
+      const ADMIN_VOID_WINDOW_MS = 5 * 60 * 1000; // 5 минут
 
       const ACTIVE_HOUSES = [
         { id: 'besshatyr', name: 'Бесшатыр', cap: 15, status: 'active' },
@@ -1173,6 +1550,13 @@
       ];
 
       const ALL_HOUSES = [...ACTIVE_HOUSES, ...COMING_SOON_HOUSES];
+
+      const CATEGORY_LABELS = {
+        bath: 'Банные допы',
+        minibar: 'Минибар',
+        kitchen: 'Кухня',
+        spa: 'Парение'
+      };
 
       const DEFAULT_PRICING_CONFIG = {
         rentMinHours: 3,
@@ -1201,22 +1585,41 @@
         }
       };
 
-      // Быстрые переключатели допов (тихо добавляют/убирают позицию без всплывающих окон)
-      const QUICK_UPSELLS = [
-        { name: 'Халаты', target: 'services' },
-        { name: 'Полотенца', target: 'services' },
-        { name: 'Веники', target: 'services' },
-        { name: 'Парение', target: 'services' },
-        { name: 'Минибар', target: 'menu' }
+      // Стартовый локальный фолбэк каталога (до первой загрузки POST get_catalog)
+      const DEFAULT_CATALOG = [
+        { sku: 'BATH-ROBE', name: 'Халат (аренда)', category: 'bath', price: 3000, costPrice: 500, unit: 'усл', station: 'service', trackStock: false, stockQty: 0, active: true, sortOrder: 10 },
+        { sku: 'BATH-TOWEL', name: 'Полотенце (аренда)', category: 'bath', price: 1500, costPrice: 300, unit: 'усл', station: 'service', trackStock: false, stockQty: 0, active: true, sortOrder: 20 },
+        { sku: 'BATH-VENIK-OAK', name: 'Веник дубовый', category: 'bath', price: 6000, costPrice: 2500, unit: 'шт', station: 'service', trackStock: true, stockQty: 30, active: true, sortOrder: 30 },
+        { sku: 'BATH-VENIK-BIRCH', name: 'Веник берёзовый', category: 'bath', price: 5000, costPrice: 2000, unit: 'шт', station: 'service', trackStock: true, stockQty: 30, active: true, sortOrder: 40 },
+        { sku: 'BATH-VENIK-EUC', name: 'Веник эвкалиптовый', category: 'bath', price: 6500, costPrice: 2800, unit: 'шт', station: 'service', trackStock: true, stockQty: 20, active: true, sortOrder: 50 },
+        { sku: 'MB-WATER-STILL', name: 'Вода б/г 0.5 л', category: 'minibar', price: 1000, costPrice: 300, unit: 'шт', station: 'bar', trackStock: true, stockQty: 48, active: true, sortOrder: 110 },
+        { sku: 'MB-WATER-SPARK', name: 'Вода с газом 0.5 л', category: 'minibar', price: 1000, costPrice: 300, unit: 'шт', station: 'bar', trackStock: true, stockQty: 48, active: true, sortOrder: 120 },
+        { sku: 'MB-SODA', name: 'Cola/Sprite 0.5 л', category: 'minibar', price: 1200, costPrice: 450, unit: 'шт', station: 'bar', trackStock: true, stockQty: 48, active: true, sortOrder: 130 },
+        { sku: 'MB-JUICE', name: 'Сок 1 л', category: 'minibar', price: 2500, costPrice: 900, unit: 'шт', station: 'bar', trackStock: true, stockQty: 24, active: true, sortOrder: 140 },
+        { sku: 'MB-MORS', name: 'Морс/компот (графин)', category: 'minibar', price: 4500, costPrice: 1200, unit: 'порц', station: 'bar', trackStock: false, stockQty: 0, active: true, sortOrder: 150 },
+        { sku: 'MB-HERBAL-TEA', name: 'Чайник травяного чая', category: 'minibar', price: 4000, costPrice: 800, unit: 'порц', station: 'bar', trackStock: false, stockQty: 0, active: true, sortOrder: 160 },
+        { sku: 'MB-HONEY', name: 'Мёд (пиала)', category: 'minibar', price: 3000, costPrice: 1000, unit: 'порц', station: 'bar', trackStock: false, stockQty: 0, active: true, sortOrder: 170 },
+        { sku: 'MB-LEMON', name: 'Лимон', category: 'minibar', price: 1500, costPrice: 400, unit: 'порц', station: 'bar', trackStock: false, stockQty: 0, active: true, sortOrder: 180 },
+        { sku: 'KITCH-SORPA', name: 'Сорпа (порция)', category: 'kitchen', price: 4500, costPrice: 1800, unit: 'порц', station: 'kitchen', trackStock: false, stockQty: 0, active: true, sortOrder: 210 },
+        { sku: 'KITCH-SIRNE', name: 'Сірне (на компанию)', category: 'kitchen', price: 35000, costPrice: 16000, unit: 'порц', station: 'kitchen', trackStock: false, stockQty: 0, active: true, sortOrder: 220 },
+        { sku: 'KITCH-BAURSAK', name: 'Баурсаки (корзина)', category: 'kitchen', price: 4000, costPrice: 1000, unit: 'порц', station: 'kitchen', trackStock: false, stockQty: 0, active: true, sortOrder: 230 },
+        { sku: 'KITCH-SALAD', name: 'Салат свежий', category: 'kitchen', price: 4500, costPrice: 1500, unit: 'порц', station: 'kitchen', trackStock: false, stockQty: 0, active: true, sortOrder: 240 },
+        { sku: 'KITCH-FRUITS', name: 'Фруктовая нарезка', category: 'kitchen', price: 12000, costPrice: 5000, unit: 'порц', station: 'kitchen', trackStock: false, stockQty: 0, active: true, sortOrder: 250 },
+        { sku: 'KITCH-SAMOVAR', name: 'Самовар на дровах', category: 'kitchen', price: 15000, costPrice: 3000, unit: 'усл', station: 'kitchen', trackStock: false, stockQty: 0, active: true, sortOrder: 260 },
+        { sku: 'SPA-INDIV', name: 'Индивидуальное парение', category: 'spa', price: 25000, costPrice: 10000, unit: 'усл', station: 'service', trackStock: false, stockQty: 0, active: true, sortOrder: 310 },
+        { sku: 'SPA-GROUP', name: 'Групповое аромапарение', category: 'spa', price: 20000, costPrice: 8000, unit: 'усл', station: 'service', trackStock: false, stockQty: 0, active: true, sortOrder: 320 },
+        { sku: 'SPA-HONEY-MASSAGE', name: 'Медовый массаж', category: 'spa', price: 20000, costPrice: 8000, unit: 'усл', station: 'service', trackStock: false, stockQty: 0, active: true, sortOrder: 330 },
+        { sku: 'SPA-SCRUB', name: 'Скрабирование', category: 'spa', price: 18000, costPrice: 7000, unit: 'усл', station: 'service', trackStock: false, stockQty: 0, active: true, sortOrder: 340 }
       ];
 
       const STATUS_LABELS = { new: 'Новая', confirmed: 'Подтверждена', completed: 'Завершена', cancelled: 'Отменена' };
       const STORE_KEYS = {
         settings: 'saq_crm_settings_v23',
-        session: 'saq_crm_session_v22', // сохраняем текущую сессию при обновлении
-        bookings: 'saq_crm_bookings_v23',
-        queue: 'saq_crm_queue_v23',
-        pricing: 'saq_crm_pricing_v23'
+        session: 'saq_crm_session_v22',
+        bookings: 'saq_crm_bookings_v24',
+        queue: 'saq_crm_queue_v24',
+        pricing: 'saq_crm_pricing_v24',
+        catalog: 'saq_crm_catalog_v24'
       };
 
       /* ================= STATE ================= */
@@ -1233,6 +1636,7 @@
         bookings: loadJson(STORE_KEYS.bookings, []),
         queue: loadJson(STORE_KEYS.queue, []),
         pricing: loadJson(STORE_KEYS.pricing, DEFAULT_PRICING_CONFIG),
+        catalog: loadJson(STORE_KEYS.catalog, DEFAULT_CATALOG),
         serverGuests: null,
         serverAnalytics: null,
         serverAudit: [],
@@ -1242,8 +1646,14 @@
         activeTab: 'gantt',
         listStatusFilter: 'all',
         guestTierFilter: 'all',
+        catalogCatFilter: 'all',
         analyticsDays: 30,
+        modalMode: 'booking', // 'booking' | 'pos'
+        posCategory: 'bath',  // 'bath' | 'minibar' | 'kitchen' | 'spa' | 'custom'
+        posVoidingItemId: null,
+        posDiscMode: 'amount', // 'amount' | 'percent'
         editingBooking: null,
+        editingCatalogSku: null,
         editingOriginalTotal: 0,
         editingOriginalPaid: 0,
         deleteArmTimer: null,
@@ -1256,8 +1666,8 @@
       /* ================= PWA MANIFEST ================= */
       function registerManifest() {
         const manifest = {
-          name: 'SAQ CRM',
-          short_name: 'SAQ CRM',
+          name: 'SAQ CRM & POS',
+          short_name: 'SAQ POS',
           start_url: './',
           display: 'standalone',
           background_color: '#FFFFFF',
@@ -1335,7 +1745,6 @@
         if (d.length === 11 && d.startsWith('7')) return `+7 (${d.slice(1,4)}) ${d.slice(4,7)} ${d.slice(7,9)} ${d.slice(9,11)}`;
         return raw || '—';
       }
-
       function normalizeHouseId(val) {
         const s = String(val || '').toLowerCase().trim();
         if (s.includes('bessh') || s.includes('бесшат')) return 'besshatyr';
@@ -1350,62 +1759,71 @@
         const h = ALL_HOUSES.find(x => x.id === id);
         return h ? h.name : String(id || 'Бесшатыр');
       }
-      function isHouseActive(id) {
-        return ACTIVE_HOUSES.some(h => h.id === id);
-      }
+      function isHouseActive(id) { return ACTIVE_HOUSES.some(h => h.id === id); }
       function toListStr(v) { return Array.isArray(v) ? v.filter(Boolean).join(', ') : String(v || '').trim(); }
-      function toListArr(v) { return Array.isArray(v) ? v.filter(Boolean) : String(v || '').split(',').map(s => s.trim()).filter(Boolean); }
 
-      /* ================= UNIFIED PRICING ENGINE ================= */
-      function getHourlyRate(cfg, dayType, guests) {
-        const tiers = (cfg.rentHourly && cfg.rentHourly[dayType]) || DEFAULT_PRICING_CONFIG.rentHourly[dayType];
-        for (const t of tiers) {
-          if (guests <= t.maxGuests) return t.price;
-        }
-        return tiers[tiers.length - 1].price;
+      /* ================= NORMALIZERS ================= */
+      function normalizeCatalogItem(r) {
+        const cat = String(r.category || r.Category || 'bath').toLowerCase();
+        return {
+          sku: String(r.sku || r.SKU || '').trim(),
+          name: String(r.name || r.Name || '').trim(),
+          category: ['bath','minibar','kitchen','spa'].includes(cat) ? cat : 'bath',
+          price: Math.max(0, Number(r.price ?? r.Price) || 0),
+          costPrice: Math.max(0, Number(r.costPrice ?? r.Cost_Price) || 0),
+          unit: String(r.unit || r.Unit || 'шт').trim(),
+          station: String(r.station || r.Station || 'service').trim(),
+          trackStock: Boolean(r.trackStock === true || r.trackStock === 'TRUE' || r.Track_Stock === true || r.Track_Stock === 'TRUE'),
+          stockQty: Number(r.stockQty ?? r.Stock_Qty) || 0,
+          active: r.active !== undefined ? (r.active === true || r.active === 'TRUE') : (r.Active !== undefined ? (r.Active === true || r.Active === 'TRUE') : true),
+          sortOrder: Number(r.sortOrder ?? r.Sort_Order) || 100
+        };
       }
 
-      function calculateSaqPrice({ date, format, guests, durationHours }) {
-        const cfg = state.pricing || DEFAULT_PRICING_CONFIG;
-        const dayType = getTariffDayType(date || getAlmatyTodayIso());
-        const g = Math.max(1, Number(guests) || 6);
-        const dur = Math.max(1, Number(durationHours) || 3);
-
-        let total = 0;
-        let label = '';
-
-        if (format === 'program_lite') {
-          const table = (cfg.programLite && cfg.programLite[dayType]) || DEFAULT_PRICING_CONFIG.programLite[dayType];
-          const base = (g <= 5) ? table[5] : table[6];
-          const baseH = cfg.programLiteHours || 3;
-          const extraH = Math.max(0, dur - baseH) * getHourlyRate(cfg, dayType, g);
-          total = base + extraH;
-          label = `Программа до 6 (${dur} ч)`;
-        } else if (format === 'program_full') {
-          const table = (cfg.programFull && cfg.programFull[dayType]) || DEFAULT_PRICING_CONFIG.programFull[dayType];
-          let base = 0;
-          if (g <= 6) base = table[6];
-          else if (g <= 8) base = (g === 7) ? Math.round((table[6] + table[8]) / 2) : table[8];
-          else if (g <= 10) base = (g === 9) ? Math.round((table[8] + table[10]) / 2) : table[10];
-          else base = table[10] + (g - 10) * (cfg.extraGuestAfter10 || 25000);
-
-          const baseH = cfg.programFullDefaultHours || PROGRAM_FULL_DURATION_HOURS;
-          const extraH = Math.max(0, dur - baseH) * getHourlyRate(cfg, dayType, g);
-          total = base + extraH;
-          label = `Полная программа (${dur} ч)`;
-        } else {
-          const rate = getHourlyRate(cfg, dayType, g);
-          const billable = Math.max(cfg.rentMinHours || 3, dur);
-          total = rate * billable;
-          label = `Аренда (${dur} ч)`;
-        }
-
-        return { total: Math.round(total), dayType, label };
+      function normalizePosItem(r) {
+        const qty = Math.max(1, Number(r.qty ?? r.Qty) || 1);
+        const unitPrice = Math.max(0, Number(r.unitPrice ?? r.Unit_Price ?? r.price) || 0);
+        const lineTotal = Number.isFinite(Number(r.lineTotal ?? r.Line_Total))
+          ? Number(r.lineTotal ?? r.Line_Total)
+          : qty * unitPrice;
+        const cat = String(r.category || r.Category || 'bath').toLowerCase();
+        return {
+          itemId: String(r.itemId || r.id || r.Item_ID || ''),
+          bookingId: String(r.bookingId || r.Booking_ID || ''),
+          sku: String(r.sku || r.SKU || 'CUSTOM'),
+          name: String(r.name || r.Name || '').trim(),
+          category: ['bath','minibar','kitchen','spa'].includes(cat) ? cat : 'bath',
+          station: String(r.station || r.Station || 'service'),
+          qty,
+          unitPrice,
+          lineTotal,
+          status: String(r.status || r.Status || 'active').toLowerCase(),
+          addedAt: String(r.addedAt || r.Added_At || ''),
+          addedBy: String(r.addedBy || r.Added_By || ''),
+          voidedAt: String(r.voidedAt || r.Voided_At || ''),
+          voidedBy: String(r.voidedBy || r.Voided_By || ''),
+          voidReason: String(r.voidReason || r.Void_Reason || ''),
+          note: String(r.note || r.Note || '')
+        };
       }
 
       function normalizeBooking(raw) {
         const houseId = normalizeHouseId(raw.cabinId || raw.cabinName);
-        const total = Math.max(0, Number(raw.totalPrice) || 0);
+        const posItems = Array.isArray(raw.posItems) ? raw.posItems.map(normalizePosItem) : [];
+        const activeItemsSum = posItems.filter(i => i.status === 'active').reduce((s, i) => s + i.lineTotal, 0);
+        const posTotal = Number.isFinite(Number(raw.posTotal ?? raw.POS_Total))
+          ? Math.max(0, Number(raw.posTotal ?? raw.POS_Total))
+          : activeItemsSum;
+        const discount = Math.max(0, Number(raw.discount ?? raw.Discount) || 0);
+        const discountReason = String(raw.discountReason ?? raw.Discount_Reason ?? '').trim();
+
+        const rawTotal = Math.max(0, Number(raw.totalPrice ?? raw.total) || 0);
+        const hasBase = raw.baseTotal !== undefined && raw.baseTotal !== '' && raw.baseTotal !== null;
+        const baseTotal = hasBase
+          ? Math.max(0, Number(raw.baseTotal))
+          : (raw.Base_Total !== undefined && raw.Base_Total !== '' ? Math.max(0, Number(raw.Base_Total)) : Math.max(0, rawTotal - posTotal + discount));
+        const totalPrice = Math.max(0, baseTotal + posTotal - discount);
+
         const paidKaspi = Math.max(0, Number(raw.paidKaspi) || 0);
         const paidCash = Math.max(0, Number(raw.paidCash) || 0);
         const prepayment = (paidKaspi + paidCash) || Math.max(0, Number(raw.prepayment) || 0);
@@ -1436,13 +1854,58 @@
           clientPhone: normalizePhone(raw.clientPhone) || String(raw.clientPhone || '').trim(),
           services: toListStr(raw.services),
           menu: toListStr(raw.menu),
-          totalPrice: total,
+          baseTotal,
+          posTotal,
+          discount,
+          discountReason,
+          posItems,
+          totalPrice,
           paidKaspi,
           paidCash,
           prepayment,
           comment: String(raw.comment || '').trim(),
           utm: raw.utm || { source: '', medium: '', campaign: '', referrer: '' }
         };
+      }
+
+      /* ================= PRICING ENGINE ================= */
+      function getHourlyRate(cfg, dayType, guests) {
+        const tiers = (cfg.rentHourly && cfg.rentHourly[dayType]) || DEFAULT_PRICING_CONFIG.rentHourly[dayType];
+        for (const t of tiers) { if (guests <= t.maxGuests) return t.price; }
+        return tiers[tiers.length - 1].price;
+      }
+
+      function calculateSaqPrice({ date, format, guests, durationHours }) {
+        const cfg = state.pricing || DEFAULT_PRICING_CONFIG;
+        const dayType = getTariffDayType(date || getAlmatyTodayIso());
+        const g = Math.max(1, Number(guests) || 6);
+        const dur = Math.max(1, Number(durationHours) || 3);
+
+        let total = 0;
+        let label = '';
+
+        if (format === 'program_lite') {
+          const table = (cfg.programLite && cfg.programLite[dayType]) || DEFAULT_PRICING_CONFIG.programLite[dayType];
+          const base = (g <= 5) ? table[5] : table[6];
+          const extraH = Math.max(0, dur - (cfg.programLiteHours || 3)) * getHourlyRate(cfg, dayType, g);
+          total = base + extraH;
+          label = `Программа до 6 (${dur} ч)`;
+        } else if (format === 'program_full') {
+          const table = (cfg.programFull && cfg.programFull[dayType]) || DEFAULT_PRICING_CONFIG.programFull[dayType];
+          let base = 0;
+          if (g <= 6) base = table[6];
+          else if (g <= 8) base = (g === 7) ? Math.round((table[6] + table[8]) / 2) : table[8];
+          else if (g <= 10) base = (g === 9) ? Math.round((table[8] + table[10]) / 2) : table[10];
+          else base = table[10] + (g - 10) * (cfg.extraGuestAfter10 || 25000);
+          const extraH = Math.max(0, dur - (cfg.programFullDefaultHours || PROGRAM_FULL_DURATION_HOURS)) * getHourlyRate(cfg, dayType, g);
+          total = base + extraH;
+          label = `Полная программа (${dur} ч)`;
+        } else {
+          const rate = getHourlyRate(cfg, dayType, g);
+          total = rate * Math.max(cfg.rentMinHours || 3, dur);
+          label = `Аренда (${dur} ч)`;
+        }
+        return { total: Math.round(total), dayType, label };
       }
 
       /* ================= AUDIO & TOAST ================= */
@@ -1479,7 +1942,7 @@
         setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 200); }, 3400);
       }
 
-      /* ================= API v2 TRANSPORT ================= */
+      /* ================= API v2.3 TRANSPORT ================= */
       function getApiUrl() { return (state.settings.apiUrl || DEFAULT_API_URL).trim(); }
 
       async function apiPost(action, data = {}, includeAuth = true) {
@@ -1523,6 +1986,21 @@
         } catch (e) {}
       }
 
+      async function fetchCatalog(showMsg = false) {
+        if (!navigator.onLine || !state.session?.token) return;
+        try {
+          const res = await apiPost('get_catalog', {});
+          const rawItems = res?.data?.items || res?.data?.catalog || res?.items || res?.catalog;
+          if (res && res.ok && Array.isArray(rawItems)) {
+            state.catalog = rawItems.map(normalizeCatalogItem).sort((a, b) => a.sortOrder - b.sortOrder);
+            saveJson(STORE_KEYS.catalog, state.catalog);
+            if (state.activeTab === 'catalog') renderCatalogTable();
+            if (state.modalMode === 'pos') renderPosTiles();
+            if (showMsg) showToast('Каталог обновлён', 'ok');
+          }
+        } catch (e) {}
+      }
+
       /* ================= AUTH & RBAC ================= */
       function isOwner() { return state.session?.role === 'owner'; }
       function canDelete() { return Boolean(state.session?.permissions?.canDelete); }
@@ -1562,6 +2040,7 @@
             document.getElementById('appShell').classList.remove('hidden');
             applyRoleUI();
             fetchServerTariffs(false);
+            fetchCatalog(false);
             startPolling();
             syncBookings(true, true);
             return;
@@ -1598,7 +2077,7 @@
         const chip = document.getElementById('roleChip');
         chip.classList.toggle('owner', owner);
         document.getElementById('roleLabel').textContent = `${owner ? 'Владелец' : 'Админ'}: ${state.session.actorName}`;
-        if (!owner && state.activeTab === 'analytics') switchTab('gantt');
+        if (!owner && (state.activeTab === 'analytics' || state.activeTab === 'catalog')) switchTab('gantt');
       }
 
       function renderPinDots() {
@@ -1719,6 +2198,15 @@
               state.bookings = Array.from(map.values());
             }
 
+            // Refresh open booking reference if modal is open on POS tab
+            if (state.editingBooking && !document.getElementById('bookingModalWrap').classList.contains('hidden')) {
+              const updated = state.bookings.find(b => b.id === state.editingBooking.id);
+              if (updated && state.modalMode === 'pos') {
+                state.editingBooking = updated;
+                renderPosView();
+              }
+            }
+
             saveJson(STORE_KEYS.bookings, state.bookings);
             renderAll();
             updateSyncIndicator('ok', 'Синхронизировано');
@@ -1792,6 +2280,7 @@
         renderGanttAndKpi();
         if (state.activeTab === 'list') renderBookingsTable();
         if (state.activeTab === 'guests') renderGuestsTable();
+        if (state.activeTab === 'catalog' && isOwner()) renderCatalogTable();
         if (state.activeTab === 'analytics' && isOwner()) renderAnalyticsView();
       }
 
@@ -1845,6 +2334,7 @@
         const activeCancelled = dayAll.filter(b => b.status === 'cancelled' && !b.isComingSoon).length;
         const newCount = active.filter(b => b.status === 'new').length;
         const totalSum = active.reduce((s, b) => s + b.totalPrice, 0);
+        const posSum = active.reduce((s, b) => s + b.posTotal, 0);
         const kaspiSum = active.reduce((s, b) => s + b.paidKaspi, 0);
         const cashSum = active.reduce((s, b) => s + b.paidCash, 0);
         const paidSum = active.reduce((s, b) => s + b.prepayment, 0);
@@ -1853,7 +2343,7 @@
         document.getElementById('kpiActive').textContent = active.length;
         document.getElementById('kpiActiveSub').textContent = `${newCount} новых • ${activeCancelled} отмен`;
         document.getElementById('kpiTotal').textContent = fmtMoney(totalSum);
-        document.getElementById('kpiTotalSub').textContent = `Ср. чек: ${active.length ? fmtMoney(totalSum / active.length) : '0 ₸'}`;
+        document.getElementById('kpiTotalSub').textContent = posSum > 0 ? `Чек (POS): ${fmtMoney(posSum)}` : `Ср. чек: ${active.length ? fmtMoney(totalSum / active.length) : '0 ₸'}`;
         document.getElementById('kpiPaid').textContent = fmtMoney(paidSum);
         document.getElementById('kpiPaidSplit').textContent = `Kaspi: ${fmtMoney(kaspiSum)} • Нал: ${fmtMoney(cashSum)}`;
         document.getElementById('kpiBalance').textContent = fmtMoney(restSum);
@@ -1892,7 +2382,6 @@
           });
         }
 
-        // 11:00 -> 24:00 (13 часовых колонок: 11:00..23:00)
         const hours = Array.from({ length: WORK_TOTAL_HOURS }, (_, i) => WORK_START_HOUR + i);
         let html = `
           <div class="gantt-header">
@@ -1954,8 +2443,9 @@
         if (b.totalPrice > 0 && b.prepayment >= b.totalPrice) payCls = 'pay-full';
         else if (b.prepayment > 0) payCls = 'pay-partial';
 
-        const hasSteam = b.format !== 'rent' || /пар|веник|массаж/i.test(b.services);
-        const hasKitchen = b.format !== 'rent' || Boolean(b.menu);
+        const activePos = b.posItems.filter(i => i.status === 'active');
+        const hasSteam = b.format !== 'rent' || activePos.some(i => i.category === 'spa') || /пар|массаж/i.test(b.services);
+        const hasKitchen = b.format !== 'rent' || activePos.some(i => i.category === 'kitchen' || i.category === 'minibar') || Boolean(b.menu);
         const tight = hasTightTurnaround(b, dayActive);
 
         const icons = [
@@ -1971,7 +2461,7 @@
               <span class="bb-name">${escapeHtml(b.clientName || 'Гость')}</span>
               <span class="bb-time num">${b.startTime}–${fmtEndHour(b.startHour, b.durationHours)}</span>
             </div>
-            <div class="bb-mid">${escapeHtml(b.durationLabel)} • ${b.guests} г.</div>
+            <div class="bb-mid">${escapeHtml(b.durationLabel)} • ${b.guests} г.${b.posTotal > 0 ? ` • POS +${fmtMoney(b.posTotal)}` : ''}</div>
             <div class="bb-bot">
               <span class="bb-price num">${fmtMoney(b.prepayment)} / ${fmtMoney(b.totalPrice)}</span>
               <div class="bb-icons">${icons}</div>
@@ -1980,13 +2470,13 @@
         `;
       }
 
-      /* ================= RENDER: LIST ================= */
+      /* ================= LIST & GUESTS ================= */
       function renderBookingsTable() {
         const q = (document.getElementById('listSearch').value || '').toLowerCase().trim();
         const st = state.listStatusFilter;
         const rows = state.bookings
           .filter(b => st === 'all' || b.status === st)
-          .filter(b => !q || `${b.id} ${b.clientName} ${b.clientPhone} ${b.cabinName} ${b.date} ${b.utm?.source || ''}`.toLowerCase().includes(q))
+          .filter(b => !q || `${b.id} ${b.clientName} ${b.clientPhone} ${b.cabinName} ${b.date}`.toLowerCase().includes(q))
           .sort((a, b) => (b.date + b.startTime).localeCompare(a.date + a.startTime));
 
         const tbody = document.getElementById('bookingsTableBody');
@@ -1995,15 +2485,18 @@
           return;
         }
         tbody.innerHTML = rows.slice(0, 150).map(b => {
-          const srcTxt = b.utm?.source ? `${b.source} / ${b.utm.source}` : b.source;
           const soonBadge = b.isComingSoon ? ' <span class="badge badge-soon">Строится</span>' : '';
+          const posCnt = b.posItems.filter(i => i.status === 'active').reduce((s, i) => s + i.qty, 0);
           return `
             <tr data-id="${escapeHtml(b.id)}">
               <td class="num"><strong>${fmtDateRu(b.date)}</strong><br><span style="color:var(--ink-muted);font-size:12px;">${b.startTime}–${fmtEndHour(b.startHour, b.durationHours)}</span></td>
               <td><strong>${escapeHtml(b.cabinName)}</strong>${soonBadge}<br><span style="color:var(--ink-soft);font-size:12px;">${escapeHtml(b.durationLabel)} • ${b.guests} г.</span></td>
               <td><strong>${escapeHtml(b.clientName || '—')}</strong><br><span class="num" style="color:var(--ink-muted);font-size:12px;">${escapeHtml(formatPhonePretty(b.clientPhone))}</span></td>
               <td><span class="badge badge-${b.status}">${STATUS_LABELS[b.status] || b.status}</span></td>
-              <td><span class="badge badge-src">${escapeHtml(srcTxt)}</span></td>
+              <td class="num" style="font-size:12px;">
+                ${b.posTotal > 0 ? `POS: <strong>${fmtMoney(b.posTotal)}</strong> (${posCnt})` : '<span style="color:var(--ink-muted);">—</span>'}
+                ${b.discount > 0 ? `<br><span style="color:var(--danger);">Скидка −${fmtMoney(b.discount)}</span>` : ''}
+              </td>
               <td class="num"><strong>${fmtMoney(b.totalPrice)}</strong><br><span style="font-size:11.5px;color:${b.prepayment >= b.totalPrice ? 'var(--green)' : 'var(--amber)'};">Опл: ${fmtMoney(b.prepayment)}</span></td>
             </tr>
           `;
@@ -2013,7 +2506,6 @@
         });
       }
 
-      /* ================= GUESTS 360 ================= */
       function buildLocalGuests() {
         const map = new Map();
         state.bookings.forEach(b => {
@@ -2117,6 +2609,184 @@
         document.getElementById('guestModalWrap').classList.remove('hidden');
       }
 
+      /* ================= CATALOG & STOP-LIST (OWNER) ================= */
+      function renderCatalogTable() {
+        const q = (document.getElementById('catalogSearch').value || '').toLowerCase().trim();
+        const cat = state.catalogCatFilter;
+        const rows = state.catalog
+          .filter(i => cat === 'all' || i.category === cat)
+          .filter(i => !q || `${i.name} ${i.sku}`.toLowerCase().includes(q))
+          .sort((a, b) => a.sortOrder - b.sortOrder);
+
+        const tbody = document.getElementById('catalogTableBody');
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--ink-muted);padding:24px;">Позиций не найдено</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map(item => `
+          <tr>
+            <td><strong>${escapeHtml(item.name)}</strong><br><span class="num" style="font-size:11px;color:var(--ink-muted);">${escapeHtml(item.sku)} • ${escapeHtml(item.unit)}</span></td>
+            <td><span class="badge badge-src">${CATEGORY_LABELS[item.category] || item.category}</span></td>
+            <td class="num"><strong>${fmtMoney(item.price)}</strong></td>
+            <td class="num" style="color:var(--ink-soft);">${fmtMoney(item.costPrice)}</td>
+            <td class="num">${item.trackStock ? `<span style="color:${item.stockQty <= 5 ? 'var(--danger)' : 'var(--ink)'};font-weight:600;">${item.stockQty} ${escapeHtml(item.unit)}</span>` : '<span style="color:var(--ink-muted);">—</span>'}</td>
+            <td>
+              <button type="button" class="switch-btn ${item.active ? 'on' : 'off'}" data-toggle-sku="${escapeHtml(item.sku)}">
+                <span class="switch-dot"></span>${item.active ? 'В наличии' : 'Стоп-лист'}
+              </button>
+            </td>
+            <td style="text-align:right;">
+              <button type="button" class="btn btn-outline btn-xs" data-edit-sku="${escapeHtml(item.sku)}">Изм.</button>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('[data-toggle-sku]').forEach(btn => {
+          btn.onclick = () => toggleCatalogActive(btn.dataset.toggleSku);
+        });
+        tbody.querySelectorAll('[data-edit-sku]').forEach(btn => {
+          btn.onclick = () => {
+            const found = state.catalog.find(x => x.sku === btn.dataset.editSku);
+            if (found) openCatalogModal(found);
+          };
+        });
+      }
+
+      async function toggleCatalogActive(sku) {
+        const idx = state.catalog.findIndex(x => x.sku === sku);
+        if (idx === -1) return;
+        const nextItem = { ...state.catalog[idx], active: !state.catalog[idx].active };
+        state.catalog[idx] = nextItem;
+        saveJson(STORE_KEYS.catalog, state.catalog);
+        renderCatalogTable();
+
+        try {
+          const res = await apiPost('save_catalog_item', nextItem);
+          if (res && res.ok) {
+            showToast(nextItem.active ? `${nextItem.name}: в наличии` : `${nextItem.name}: в стоп-листе`, 'ok');
+          } else {
+            state.catalog[idx].active = !nextItem.active;
+            renderCatalogTable();
+            showToast(res?.message || 'Ошибка сохранения', 'error');
+          }
+        } catch (e) {
+          state.catalog[idx].active = !nextItem.active;
+          renderCatalogTable();
+          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
+        }
+      }
+
+      function openCatalogModal(item = null) {
+        state.editingCatalogSku = item ? item.sku : null;
+        document.getElementById('cmTitle').textContent = item ? `Редактировать: ${item.name}` : 'Новая позиция каталога';
+        document.getElementById('cmName').value = item ? item.name : '';
+        document.getElementById('cmSku').value = item ? item.sku : '';
+        document.getElementById('cmSku').disabled = Boolean(item);
+        document.getElementById('cmCategory').value = item ? item.category : 'bath';
+        document.getElementById('cmPrice').value = item ? item.price : '';
+        document.getElementById('cmCost').value = item ? item.costPrice : 0;
+        document.getElementById('cmUnit').value = item ? item.unit : 'шт';
+        document.getElementById('cmStation').value = item ? item.station : 'service';
+        document.getElementById('cmStock').value = item ? item.stockQty : 0;
+        document.getElementById('cmSort').value = item ? item.sortOrder : 100;
+        document.getElementById('cmTrackStock').checked = item ? item.trackStock : false;
+        document.getElementById('cmActive').checked = item ? item.active : true;
+        document.getElementById('catalogModalWrap').classList.remove('hidden');
+      }
+
+      async function saveCatalogModal() {
+        const name = document.getElementById('cmName').value.trim();
+        let sku = document.getElementById('cmSku').value.trim().toUpperCase();
+        const category = document.getElementById('cmCategory').value;
+        const price = Math.max(0, Number(document.getElementById('cmPrice').value) || 0);
+        const costPrice = Math.max(0, Number(document.getElementById('cmCost').value) || 0);
+        const unit = document.getElementById('cmUnit').value.trim() || 'шт';
+        const station = document.getElementById('cmStation').value;
+        const stockQty = Math.max(0, Number(document.getElementById('cmStock').value) || 0);
+        const sortOrder = Number(document.getElementById('cmSort').value) || 100;
+        const trackStock = document.getElementById('cmTrackStock').checked;
+        const active = document.getElementById('cmActive').checked;
+
+        if (!name) return showToast('Введите название позиции', 'error');
+        if (!sku) sku = `${category.toUpperCase()}-${Date.now().toString().slice(-5)}`;
+
+        const payload = { sku, name, category, price, costPrice, unit, station, trackStock, stockQty, active, sortOrder };
+        const btn = document.getElementById('cmSave');
+        btn.disabled = true;
+        try {
+          const res = await apiPost('save_catalog_item', payload);
+          if (res && res.ok) {
+            const saved = res.data?.item ? normalizeCatalogItem(res.data.item) : payload;
+            const idx = state.catalog.findIndex(x => x.sku === saved.sku);
+            if (idx !== -1) state.catalog[idx] = saved;
+            else state.catalog.push(saved);
+            state.catalog.sort((a, b) => a.sortOrder - b.sortOrder);
+            saveJson(STORE_KEYS.catalog, state.catalog);
+            document.getElementById('catalogModalWrap').classList.add('hidden');
+            renderCatalogTable();
+            showToast('Позиция сохранена', 'ok');
+          } else {
+            showToast(res?.message || 'Ошибка сохранения позиции', 'error');
+          }
+        } catch (e) {
+          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      /* ================= CATEGORY BREAKDOWN HELPER ================= */
+      function computeLocalCategoryBreakdown(bookingsList, dateFilter = null) {
+        const cats = { rent: 0, programs: 0, kitchen: 0, minibar: 0, bath: 0, spa: 0 };
+        let voidedTotal = 0;
+        let discountTotal = 0;
+
+        bookingsList.forEach(b => {
+          if (dateFilter && b.date !== dateFilter) return;
+          if (b.status !== 'cancelled') {
+            if (b.format === 'rent') cats.rent += b.baseTotal;
+            else cats.programs += b.baseTotal;
+            discountTotal += b.discount;
+            b.posItems.forEach(i => {
+              if (i.status === 'active') {
+                if (cats[i.category] !== undefined) cats[i.category] += i.lineTotal;
+                else cats.bath += i.lineTotal;
+              }
+            });
+          }
+          b.posItems.forEach(i => {
+            if (i.status === 'voided') {
+              if (!dateFilter || String(i.voidedAt || b.date).slice(0, 10) === dateFilter) {
+                voidedTotal += i.lineTotal;
+              }
+            }
+          });
+        });
+        return { cats, voidedTotal, discountTotal };
+      }
+
+      function extractCategoriesFromServer(obj, fallback) {
+        const src = obj?.revenueByCategory || obj?.categories || obj?.byCategory || obj;
+        if (!src) return fallback;
+        const rent = Number(src.rent ?? src.revenueRent ?? src.Revenue_Rent);
+        const programs = Number(src.programs ?? src.program ?? src.revenuePrograms ?? src.Revenue_Programs);
+        const kitchen = Number(src.kitchen ?? src.revenueKitchen ?? src.Revenue_Kitchen);
+        const minibar = Number(src.minibar ?? src.revenueMinibar ?? src.Revenue_Minibar);
+        const bath = Number(src.bath ?? src.revenueBath ?? src.Revenue_Bath);
+        const spa = Number(src.spa ?? src.revenueSpa ?? src.Revenue_Spa);
+        if ([rent, programs, kitchen, minibar, bath, spa].some(v => Number.isFinite(v))) {
+          return {
+            rent: Number.isFinite(rent) ? rent : 0,
+            programs: Number.isFinite(programs) ? programs : 0,
+            kitchen: Number.isFinite(kitchen) ? kitchen : 0,
+            minibar: Number.isFinite(minibar) ? minibar : 0,
+            bath: Number.isFinite(bath) ? bath : 0,
+            spa: Number.isFinite(spa) ? spa : 0
+          };
+        }
+        return fallback;
+      }
+
       /* ================= ANALYTICS & AUDIT LOG ================= */
       async function fetchServerAnalyticsAndAudit() {
         if (!isOwner() || !navigator.onLine || !state.session?.token) return renderAnalyticsView();
@@ -2147,6 +2817,7 @@
         const from = addDaysIso(to, -(state.analyticsDays - 1));
         const localPeriod = state.bookings.filter(b => b.date >= from && b.date <= to);
         const localActive = localPeriod.filter(b => b.status !== 'cancelled');
+        const localBreak = computeLocalCategoryBreakdown(localPeriod);
 
         const an = state.serverAnalytics;
         const totals = an?.totals || {
@@ -2161,21 +2832,46 @@
           weekendRevenue: localActive.filter(b => b.tariffDayType === 'weekend').reduce((s, b) => s + b.totalPrice, 0)
         };
 
+        const voidedTotal = Number.isFinite(Number(totals.voidedTotal ?? an?.voidedTotal))
+          ? Number(totals.voidedTotal ?? an?.voidedTotal)
+          : localBreak.voidedTotal;
+        const discountTotal = Number.isFinite(Number(totals.discountTotal ?? an?.discountTotal))
+          ? Number(totals.discountTotal ?? an?.discountTotal)
+          : localBreak.discountTotal;
+        const cats = extractCategoriesFromServer(an, localBreak.cats);
+
         const collected = totals.paidKaspi + totals.paidCash;
         const kaspiPct = collected ? Math.round((totals.paidKaspi / collected) * 100) : 0;
         const cashPct = collected ? 100 - kaspiPct : 0;
-        const totalAll = totals.bookings + totals.cancelled;
-        const cancelPct = totalAll ? Math.round((totals.cancelled / totalAll) * 100) : 0;
 
         document.getElementById('anRevenue').textContent = fmtMoney(totals.revenue);
         document.getElementById('anDayTypeSplit').textContent = `Будни: ${fmtMoney(totals.weekdayRevenue)} • Пт–Вс: ${fmtMoney(totals.weekendRevenue)}`;
         document.getElementById('anCollected').textContent = fmtMoney(collected);
         document.getElementById('anSplitText').textContent = `Kaspi ${kaspiPct}% • Нал ${cashPct}%`;
         document.getElementById('anAvgCheck').textContent = fmtMoney(totals.averageCheck);
-        document.getElementById('anBookingsCount').textContent = `${totals.bookings} активных броней`;
-        document.getElementById('anPending').textContent = fmtMoney(totals.pendingBalance);
-        document.getElementById('anCancelInfo').textContent = `Отмен: ${totals.cancelled} (${cancelPct}%)`;
+        document.getElementById('anBookingsCount').textContent = `${totals.bookings} активных • ${totals.cancelled} отмен`;
+        document.getElementById('anControlSum').textContent = fmtMoney(voidedTotal + discountTotal);
+        document.getElementById('anControlSplit').textContent = `Отмены: ${fmtMoney(voidedTotal)} • Скидки: ${fmtMoney(discountTotal)}`;
 
+        // 6 revenue categories
+        const catRows = [
+          { label: 'Аренда', val: cats.rent, cls: 'dark' },
+          { label: 'Программы', val: cats.programs, cls: 'dark' },
+          { label: 'Кухня', val: cats.kitchen, cls: '' },
+          { label: 'Минибар', val: cats.minibar, cls: '' },
+          { label: 'Банные допы', val: cats.bath, cls: '' },
+          { label: 'Парение и SPA', val: cats.spa, cls: 'green' }
+        ];
+        const maxCat = Math.max(1, ...catRows.map(r => r.val));
+        document.getElementById('categoryRevenueBars').innerHTML = catRows.map(r => `
+          <div class="bar-row">
+            <div class="bar-label">${r.label}</div>
+            <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${Math.round((r.val / maxCat) * 100)}%"></div></div>
+            <div class="bar-val num">${fmtMoney(r.val)}</div>
+          </div>
+        `).join('');
+
+        // Houses
         const serverMap = new Map();
         (an?.cabins || []).forEach(c => {
           const nid = normalizeHouseId(c.cabinId || c.cabinName);
@@ -2186,26 +2882,16 @@
           prev.occupancyPercent = Math.min(100, Math.round((prev.bookedHours / (state.analyticsDays * WORK_TOTAL_HOURS)) * 1000) / 10);
           serverMap.set(nid, prev);
         });
-
         const housesArr = ACTIVE_HOUSES.map(h => {
           if (serverMap.has(h.id)) return serverMap.get(h.id);
           const items = localActive.filter(b => b.cabinId === h.id);
           const hrs = items.reduce((s, b) => s + b.durationHours, 0);
           return {
-            cabinId: h.id,
-            cabinName: h.name,
+            cabinId: h.id, cabinName: h.name,
             revenue: items.reduce((s, b) => s + b.totalPrice, 0),
-            bookedHours: hrs,
-            bookings: items.length,
             occupancyPercent: Math.min(100, Math.round((hrs / (state.analyticsDays * WORK_TOTAL_HOURS)) * 1000) / 10)
           };
         });
-
-        COMING_SOON_HOUSES.forEach(h => {
-          const s = serverMap.get(h.id);
-          if (s && s.bookings > 0) housesArr.push({ ...s, cabinName: `${h.name} (архив)` });
-        });
-
         document.getElementById('houseOccupancyBars').innerHTML = housesArr.map(h => `
           <div class="bar-row">
             <div class="bar-label">${escapeHtml(h.cabinName)} (${h.occupancyPercent}%)</div>
@@ -2213,6 +2899,29 @@
             <div class="bar-val num">${fmtMoney(h.revenue)}</div>
           </div>
         `).join('');
+
+        document.getElementById('paymentBars').innerHTML = `
+          <div class="bar-row">
+            <div class="bar-label">Kaspi (${kaspiPct}%)</div>
+            <div class="bar-track"><div class="bar-fill green" style="width:${kaspiPct}%"></div></div>
+            <div class="bar-val num">${fmtMoney(totals.paidKaspi)}</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Наличные (${cashPct}%)</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${cashPct}%"></div></div>
+            <div class="bar-val num">${fmtMoney(totals.paidCash)}</div>
+          </div>
+        `;
+
+        const sources = (an?.sources || []).slice().sort((a, b) => b.revenue - a.revenue);
+        const maxSrc = sources[0]?.revenue || 1;
+        document.getElementById('channelBars').innerHTML = sources.length ? sources.map(s => `
+          <div class="bar-row">
+            <div class="bar-label">${escapeHtml(s.source)} (${s.bookings})</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((s.revenue / maxSrc) * 100)}%"></div></div>
+            <div class="bar-val num">${fmtMoney(s.revenue)}</div>
+          </div>
+        `).join('') : '<div style="color:var(--ink-muted);font-size:12.5px;">Нет данных</div>';
 
         const dowOrder = [1, 2, 3, 4, 5, 6, 0];
         const dowNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
@@ -2231,39 +2940,6 @@
         });
         heatHtml += `</tbody>`;
         document.getElementById('occupancyHeatTable').innerHTML = heatHtml;
-
-        const sources = (an?.sources || []).slice().sort((a, b) => b.revenue - a.revenue);
-        const maxSrc = sources[0]?.revenue || 1;
-        document.getElementById('channelBars').innerHTML = sources.length ? sources.map(s => `
-          <div class="bar-row">
-            <div class="bar-label">${escapeHtml(s.source)} (${s.bookings})</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((s.revenue / maxSrc) * 100)}%"></div></div>
-            <div class="bar-val num">${fmtMoney(s.revenue)}</div>
-          </div>
-        `).join('') : '<div style="color:var(--ink-muted);font-size:12.5px;">Нет данных</div>';
-
-        document.getElementById('paymentBars').innerHTML = `
-          <div class="bar-row">
-            <div class="bar-label">Kaspi (${kaspiPct}%)</div>
-            <div class="bar-track"><div class="bar-fill green" style="width:${kaspiPct}%"></div></div>
-            <div class="bar-val num">${fmtMoney(totals.paidKaspi)}</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">Наличные (${cashPct}%)</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${cashPct}%"></div></div>
-            <div class="bar-val num">${fmtMoney(totals.paidCash)}</div>
-          </div>
-        `;
-
-        const hDow = an?.hoursByDayOfWeek || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 0: 0 };
-        const maxH = Math.max(1, ...Object.values(hDow));
-        document.getElementById('dowHoursBars').innerHTML = dowOrder.map((dow, i) => `
-          <div class="bar-row" style="margin-bottom:6px;">
-            <div class="bar-label" style="width:40px;">${dowNames[i]}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.round(((hDow[dow] || 0) / maxH) * 100)}%"></div></div>
-            <div class="bar-val num" style="width:60px;">${hDow[dow] || 0} ч</div>
-          </div>
-        `).join('');
 
         renderAuditTable();
       }
@@ -2285,41 +2961,40 @@
         `).join('');
       }
 
-      /* ================= CLEAN BOOKING MODAL ================= */
+      /* ================= BOOKING + POS MODAL ================= */
       function initBookingModalStatic() {
-        // 3 кнопки банных домов
         const hp = document.getElementById('bfHousePills');
         hp.innerHTML = ACTIVE_HOUSES.map(h =>
           `<button type="button" class="seg-btn" data-house="${h.id}">${h.name}<small>до ${h.cap} гостей</small></button>`
         ).join('');
-        hp.querySelectorAll('.seg-btn').forEach(btn => {
-          btn.onclick = () => setModalHouse(btn.dataset.house);
-        });
+        hp.querySelectorAll('.seg-btn').forEach(btn => { btn.onclick = () => setModalHouse(btn.dataset.house); });
 
-        // Время старта 11:00 – 23:00 (график работы 11:00–24:00)
         document.getElementById('bfStartHour').innerHTML = Array.from({ length: WORK_TOTAL_HOURS }, (_, i) => WORK_START_HOUR + i)
           .map(h => `<option value="${h}">${fmtHour(h)}</option>`).join('');
 
-        // Формат
         document.querySelectorAll('#bfFormatPills .seg-btn').forEach(btn => {
           btn.onclick = () => {
             setModalFormat(btn.dataset.fmt);
             if (!state.editingBooking) recalcBookingPrice(true);
           };
         });
-
-        // Статус
         document.querySelectorAll('#bfStatusPills .seg-btn').forEach(btn => {
           btn.onclick = () => setModalStatus(btn.dataset.st);
         });
 
-        // Быстрые допы (тихое переключение без prompt/alert)
-        const up = document.getElementById('upsellPills');
-        up.innerHTML = QUICK_UPSELLS.map((u, idx) =>
-          `<button type="button" class="toggle-chip" data-up="${idx}">+ ${u.name}</button>`
-        ).join('');
-        up.querySelectorAll('.toggle-chip').forEach(btn => {
-          btn.onclick = () => toggleUpsellChip(QUICK_UPSELLS[Number(btn.dataset.up)]);
+        document.querySelectorAll('#posCatTabs .pos-cat-btn').forEach(btn => {
+          btn.onclick = () => {
+            state.posCategory = btn.dataset.cat;
+            document.querySelectorAll('#posCatTabs .pos-cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+            renderPosTiles();
+          };
+        });
+
+        document.querySelectorAll('#discModeSwitch button').forEach(btn => {
+          btn.onclick = () => {
+            state.posDiscMode = btn.dataset.dmode;
+            document.querySelectorAll('#discModeSwitch button').forEach(b => b.classList.toggle('active', b === btn));
+          };
         });
       }
 
@@ -2328,38 +3003,13 @@
         document.getElementById('bfHouse').value = safe;
         document.querySelectorAll('#bfHousePills .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.house === safe));
       }
-
       function setModalFormat(fmt) {
         document.getElementById('bfFormat').value = fmt;
         document.querySelectorAll('#bfFormatPills .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.fmt === fmt));
       }
-
       function setModalStatus(st) {
         document.getElementById('bfStatus').value = st;
         document.querySelectorAll('#bfStatusPills .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.st === st));
-      }
-
-      function toggleUpsellChip(u) {
-        const inputId = u.target === 'menu' ? 'bfMenu' : 'bfServices';
-        const input = document.getElementById(inputId);
-        const items = toListArr(input.value);
-        const existsIdx = items.findIndex(x => x.toLowerCase() === u.name.toLowerCase());
-        if (existsIdx !== -1) items.splice(existsIdx, 1);
-        else items.push(u.name);
-        input.value = items.join(', ');
-        syncUpsellChipStates();
-      }
-
-      function syncUpsellChipStates() {
-        const serv = toListArr(document.getElementById('bfServices').value).map(s => s.toLowerCase());
-        const menu = toListArr(document.getElementById('bfMenu').value).map(s => s.toLowerCase());
-        document.querySelectorAll('#upsellPills .toggle-chip').forEach(btn => {
-          const u = QUICK_UPSELLS[Number(btn.dataset.up)];
-          const pool = u.target === 'menu' ? menu : serv;
-          const active = pool.some(x => x.includes(u.name.toLowerCase()));
-          btn.classList.toggle('active', active);
-          btn.textContent = (active ? '✓ ' : '+ ') + u.name;
-        });
       }
 
       function resetDeleteButton() {
@@ -2370,14 +3020,33 @@
         btn.textContent = 'Удалить';
       }
 
-      function openBookingModal(booking = null, preset = {}) {
+      async function setModalMode(mode) {
+        if (mode === 'pos' && (!state.editingBooking || state.editingBooking.id.startsWith('LOCAL-'))) {
+          // Если бронь новая — сначала сохраним на сервер, чтобы получить реальный Booking_ID
+          const ok = await saveBookingFromModal(true);
+          if (!ok) return;
+        }
+        state.modalMode = mode;
+        state.posVoidingItemId = null;
+        document.getElementById('modeBtnBooking').classList.toggle('active', mode === 'booking');
+        document.getElementById('modeBtnPos').classList.toggle('active', mode === 'pos');
+        document.getElementById('bookingView').classList.toggle('hidden', mode !== 'booking');
+        document.getElementById('posView').classList.toggle('hidden', mode !== 'pos');
+        document.getElementById('bmSave').classList.toggle('hidden', mode === 'pos');
+        if (mode === 'pos') renderPosView();
+        else updateFinancePreview();
+      }
+
+      function openBookingModal(booking = null, preset = {}, initialMode = 'booking') {
         state.editingBooking = booking;
+        state.posVoidingItemId = null;
+        document.getElementById('posDiscountBar').classList.add('hidden');
         const isEdit = Boolean(booking);
         resetDeleteButton();
 
         document.getElementById('bmTitle').textContent = isEdit ? `Бронь ${booking.id}` : 'Новая бронь';
         document.getElementById('bmSub').textContent = isEdit
-          ? `${booking.updatedBy || booking.source} • v${booking.version}`
+          ? `${booking.cabinName} • ${fmtDateRu(booking.date)} ${booking.startTime}`
           : '';
 
         const soonWarn = document.getElementById('bfComingSoonWarn');
@@ -2397,19 +3066,16 @@
 
         document.getElementById('bfDate').value = isEdit ? booking.date : (preset.date || state.selectedDate);
         const startH = isEdit ? booking.startHour : (preset.startHour ?? 18);
-        const clampedStart = Math.max(WORK_START_HOUR, Math.min(WORK_END_HOUR - 1, startH));
-        document.getElementById('bfStartHour').value = clampedStart;
+        document.getElementById('bfStartHour').value = Math.max(WORK_START_HOUR, Math.min(WORK_END_HOUR - 1, startH));
         document.getElementById('bfDuration').value = isEdit ? booking.durationHours : (state.pricing.rentMinHours || 3);
         document.getElementById('bfGuests').value = isEdit ? booking.guests : 6;
         document.getElementById('bfName').value = isEdit ? booking.clientName : (preset.clientName || '');
         document.getElementById('bfPhone').value = isEdit ? formatPhonePretty(booking.clientPhone) : (preset.clientPhone || '');
-        document.getElementById('bfServices').value = isEdit ? booking.services : '';
-        document.getElementById('bfMenu').value = isEdit ? booking.menu : '';
         document.getElementById('bfComment').value = isEdit ? booking.comment : '';
         document.getElementById('bfForce').checked = false;
 
         if (isEdit) {
-          document.getElementById('bfTotal').value = booking.totalPrice;
+          document.getElementById('bfBaseTotal').value = booking.baseTotal;
           document.getElementById('bfKaspi').value = booking.paidKaspi;
           document.getElementById('bfCash').value = booking.paidCash;
           state.editingOriginalTotal = booking.totalPrice;
@@ -2423,16 +3089,14 @@
         }
 
         document.getElementById('btnDeleteBooking').classList.toggle('hidden', !(isEdit && canDelete()));
-        document.getElementById('bfRbacPriceWarn').textContent = (isEdit && !canDecreasePrice())
-          ? 'Снижение чека — только Владелец'
-          : '';
+        document.getElementById('bfRbacPriceWarn').textContent = (isEdit && !canDecreasePrice()) ? 'Снижение — Владелец' : '';
         document.getElementById('waTemplatesBlock').classList.toggle('hidden', !isEdit);
 
-        syncUpsellChipStates();
         updateTariffBadgeInModal();
         updateGuestHintInModal();
         updateFinancePreview();
         document.getElementById('bookingModalWrap').classList.remove('hidden');
+        setModalMode(isEdit ? initialMode : 'booking');
       }
 
       function updateTariffBadgeInModal() {
@@ -2452,12 +3116,46 @@
         tag.textContent = g ? `${g.tier} • ${g.visitsCount} виз.` : '';
       }
 
+      function getCurrentModalFinancials() {
+        const b = state.editingBooking;
+        const baseTotal = Math.max(0, Number(document.getElementById('bfBaseTotal').value) || 0);
+        const posTotal = b ? b.posTotal : 0;
+        const discount = b ? b.discount : 0;
+        const total = Math.max(0, baseTotal + posTotal - discount);
+        const kaspi = Math.max(0, Number(document.getElementById('bfKaspi').value) || 0);
+        const cash = Math.max(0, Number(document.getElementById('bfCash').value) || 0);
+        const paid = kaspi + cash;
+        const rest = Math.max(0, total - paid);
+        const activeCount = b ? b.posItems.filter(i => i.status === 'active').reduce((s, i) => s + i.qty, 0) : 0;
+        return { baseTotal, posTotal, discount, total, kaspi, cash, paid, rest, activeCount };
+      }
+
+      function updateFinancePreview() {
+        const f = getCurrentModalFinancials();
+        document.getElementById('modePosBadge').textContent = fmtMoney(f.posTotal);
+        document.getElementById('posJumpText').textContent = `Допы и кухня: ${f.activeCount} поз. на ${fmtMoney(f.posTotal)}`;
+
+        const brk = document.getElementById('bfTotalBreakdown');
+        if (f.posTotal > 0 || f.discount > 0) {
+          brk.textContent = `База ${fmtMoney(f.baseTotal)} + Чек ${fmtMoney(f.posTotal)}${f.discount > 0 ? ' − Скидка ' + fmtMoney(f.discount) : ''} = Итого ${fmtMoney(f.total)}`;
+        } else {
+          brk.textContent = `Итого: ${fmtMoney(f.total)}`;
+        }
+
+        const el = document.getElementById('fsRestBadge');
+        if (f.total > 0 && f.rest === 0) {
+          el.textContent = 'Оплачено 100%';
+          el.style.color = 'var(--green)';
+        } else {
+          el.textContent = `Остаток: ${fmtMoney(f.rest)}`;
+          el.style.color = f.rest > 0 ? 'var(--amber)' : 'var(--ink-muted)';
+        }
+      }
+
       function recalcBookingPrice(setDefaultDur = false) {
         const format = document.getElementById('bfFormat').value;
         const guestsEl = document.getElementById('bfGuests');
-        if (format === 'program_lite' && Number(guestsEl.value) > 6) {
-          guestsEl.value = 6;
-        }
+        if (format === 'program_lite' && Number(guestsEl.value) > 6) guestsEl.value = 6;
         if (setDefaultDur) {
           if (format === 'program_lite') document.getElementById('bfDuration').value = state.pricing.programLiteHours || 3;
           else if (format === 'program_full') document.getElementById('bfDuration').value = state.pricing.programFullDefaultHours || PROGRAM_FULL_DURATION_HOURS;
@@ -2471,29 +3169,15 @@
           guests: Number(guestsEl.value),
           durationHours: Number(document.getElementById('bfDuration').value)
         });
-        if (state.editingBooking && !canDecreasePrice() && calc.total < state.editingOriginalTotal) {
+        const posT = state.editingBooking ? state.editingBooking.posTotal : 0;
+        const disc = state.editingBooking ? state.editingBooking.discount : 0;
+        if (state.editingBooking && !canDecreasePrice() && (calc.total + posT - disc) < state.editingOriginalTotal) {
           showToast('Админ не может снизить чек ниже текущего', 'error');
           return;
         }
-        document.getElementById('bfTotal').value = calc.total;
+        document.getElementById('bfBaseTotal').value = calc.total;
         updateTariffBadgeInModal();
         updateFinancePreview();
-      }
-
-      function updateFinancePreview() {
-        const total = Math.max(0, Number(document.getElementById('bfTotal').value) || 0);
-        const kaspi = Math.max(0, Number(document.getElementById('bfKaspi').value) || 0);
-        const cash = Math.max(0, Number(document.getElementById('bfCash').value) || 0);
-        const paid = kaspi + cash;
-        const rest = Math.max(0, total - paid);
-        const el = document.getElementById('fsRestBadge');
-        if (total > 0 && rest === 0) {
-          el.textContent = 'Оплачено 100%';
-          el.style.color = 'var(--green)';
-        } else {
-          el.textContent = `Остаток: ${fmtMoney(rest)}`;
-          el.style.color = rest > 0 ? 'var(--amber)' : 'var(--ink-muted)';
-        }
       }
 
       function extendOneHour() {
@@ -2503,23 +3187,18 @@
         const nextDur = (Number(document.getElementById('bfDuration').value) || 3) + 1;
         const ignoreId = document.getElementById('bfId').value;
 
-        if (startHour + nextDur > WORK_END_HOUR) {
-          showToast('Выходит за график работы (до 24:00)', 'error');
-          return;
-        }
+        if (startHour + nextDur > WORK_END_HOUR) return showToast('Выходит за график работы (до 24:00)', 'error');
         const conflict = findLocalOverlap({ cabinId, date, startHour, durationHours: nextDur }, ignoreId);
-        if (conflict) {
-          showToast(`Пересечение с ${conflict.clientName} (${conflict.startTime})`, 'error');
-          return;
-        }
+        if (conflict) return showToast(`Пересечение с ${conflict.clientName} (${conflict.startTime})`, 'error');
+
         document.getElementById('bfDuration').value = nextDur;
         const hourly = getHourlyRate(state.pricing, getTariffDayType(date), Number(document.getElementById('bfGuests').value) || 6);
-        const totalEl = document.getElementById('bfTotal');
-        totalEl.value = (Number(totalEl.value) || 0) + hourly;
+        const baseEl = document.getElementById('bfBaseTotal');
+        baseEl.value = (Number(baseEl.value) || 0) + hourly;
         updateFinancePreview();
       }
 
-      function saveBookingFromModal() {
+      async function saveBookingFromModal(stayOpenForPos = false) {
         const id = document.getElementById('bfId').value.trim();
         const isEdit = Boolean(id);
         const cabinId = document.getElementById('bfHouse').value;
@@ -2531,22 +3210,18 @@
         const clientName = document.getElementById('bfName').value.trim();
         const clientPhone = normalizePhone(document.getElementById('bfPhone').value);
         const status = document.getElementById('bfStatus').value;
-        const totalPrice = Math.max(0, Number(document.getElementById('bfTotal').value) || 0);
-        const paidKaspi = Math.max(0, Number(document.getElementById('bfKaspi').value) || 0);
-        const paidCash = Math.max(0, Number(document.getElementById('bfCash').value) || 0);
-        const prepayment = paidKaspi + paidCash;
+        const f = getCurrentModalFinancials();
         const force = document.getElementById('bfForce').checked;
 
-        if (!isHouseActive(cabinId)) return showToast('Выберите действующий банный дом', 'error');
-        if (!date || !clientName || clientPhone.length < 10) return showToast('Заполните дату, имя и телефон', 'error');
-
+        if (!isHouseActive(cabinId)) { showToast('Выберите действующий банный дом', 'error'); return false; }
+        if (!date || !clientName || clientPhone.length < 10) { showToast('Заполните дату, имя и телефон', 'error'); return false; }
         if (isEdit && !canDecreasePrice()) {
-          if (totalPrice < state.editingOriginalTotal) return showToast('Админ не может снижать итоговую сумму', 'error');
-          if (prepayment < state.editingOriginalPaid) return showToast('Админ не может уменьшать принятую оплату', 'error');
+          if (f.total < state.editingOriginalTotal) { showToast('Админ не может снижать итоговую сумму', 'error'); return false; }
+          if (f.paid < state.editingOriginalPaid) { showToast('Админ не может уменьшать принятую оплату', 'error'); return false; }
         }
         if (status !== 'cancelled' && !force) {
           const conflict = findLocalOverlap({ cabinId, date, startHour, durationHours }, id);
-          if (conflict) return showToast(`Время занято: ${conflict.clientName} (${conflict.startTime}–${fmtEndHour(conflict.startHour, conflict.durationHours)})`, 'error');
+          if (conflict) { showToast(`Время занято: ${conflict.clientName} (${conflict.startTime}–${fmtEndHour(conflict.startHour, conflict.durationHours)})`, 'error'); return false; }
         }
 
         const calcLabel = calculateSaqPrice({ date, format, guests, durationHours }).label;
@@ -2558,12 +3233,44 @@
           status, cabinId, cabinName: getHouseName(cabinId),
           date, startHour, startTime: fmtHour(startHour), durationHours, format,
           durationLabel: calcLabel, guests, clientName, clientPhone,
-          services: toListArr(document.getElementById('bfServices').value),
-          menu: toListArr(document.getElementById('bfMenu').value),
-          totalPrice, paidKaspi, paidCash, prepayment,
+          baseTotal: f.baseTotal,
+          totalPrice: f.total,
+          paidKaspi: f.kaspi,
+          paidCash: f.cash,
+          prepayment: f.paid,
           comment: document.getElementById('bfComment').value.trim(),
           force
         };
+
+        // Если нужно сразу открыть POS-чек для новой брони — создаём синхронно на сервере
+        if (stayOpenForPos && !isEdit) {
+          if (!navigator.onLine) { showToast('Для открытия POS-чека нужна сеть', 'error'); return false; }
+          try {
+            const res = await apiPost('create_booking', payload);
+            if (res && res.ok && (res.data?.booking || res.booking)) {
+              const created = normalizeBooking(res.data?.booking || res.booking);
+              state.bookings.push(created);
+              state.knownIds.add(created.id);
+              state.editingBooking = created;
+              document.getElementById('bfId').value = created.id;
+              document.getElementById('bfVersion').value = created.version;
+              document.getElementById('bmTitle').textContent = `Бронь ${created.id}`;
+              document.getElementById('bmSub').textContent = `${created.cabinName} • ${fmtDateRu(created.date)} ${created.startTime}`;
+              document.getElementById('waTemplatesBlock').classList.remove('hidden');
+              document.getElementById('btnDeleteBooking').classList.toggle('hidden', !canDelete());
+              saveJson(STORE_KEYS.bookings, state.bookings);
+              state.selectedDate = date;
+              renderAll();
+              showToast('Бронь создана — чек открыт', 'ok');
+              return true;
+            }
+            showToast(res?.message || 'Не удалось создать бронь', 'error');
+            return false;
+          } catch (e) {
+            if (e.message !== 'unauthorized') showToast('Ошибка сети', 'error');
+            return false;
+          }
+        }
 
         if (isEdit) {
           const idx = state.bookings.findIndex(b => b.id === id);
@@ -2582,6 +3289,7 @@
         state.selectedDate = date;
         document.getElementById('bookingModalWrap').classList.add('hidden');
         renderAll();
+        return true;
       }
 
       function handleDeleteClick() {
@@ -2604,10 +3312,503 @@
         showToast(`Бронь ${b.id} удалена`, 'ok');
       }
 
-      /* ================= WHATSAPP, FREE WINDOWS (11:00–24:00) & CLOSE SHIFT ================= */
+      /* ================= POS UI & API ACTIONS ================= */
+      function renderPosView() {
+        renderPosTiles();
+        renderPosItemsList();
+        renderPosSummary();
+      }
+
+      function renderPosTiles() {
+        const isCustom = state.posCategory === 'custom';
+        const grid = document.getElementById('posTilesGrid');
+        const customBar = document.getElementById('posCustomBar');
+        grid.classList.toggle('hidden', isCustom);
+        customBar.classList.toggle('hidden', !isCustom);
+        if (isCustom) return;
+
+        const items = state.catalog
+          .filter(i => i.active && i.category === state.posCategory)
+          .sort((a, b) => a.sortOrder - b.sortOrder);
+
+        if (!items.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:18px;font-size:12.5px;">Нет доступных позиций</div>`;
+          return;
+        }
+
+        grid.innerHTML = items.map(item => `
+          <button type="button" class="pos-tile" data-sku="${escapeHtml(item.sku)}">
+            <span class="pos-tile-name">${escapeHtml(item.name)}</span>
+            <span class="pos-tile-foot">
+              <span class="pos-tile-price num">${fmtMoney(item.price)}</span>
+              ${item.trackStock ? `<span class="pos-tile-stock num ${item.stockQty <= 5 ? 'low' : ''}">${item.stockQty} ${escapeHtml(item.unit)}</span>` : ''}
+            </span>
+          </button>
+        `).join('');
+
+        grid.querySelectorAll('.pos-tile').forEach(btn => {
+          btn.onclick = () => addPosItemFromCatalog(btn.dataset.sku);
+        });
+      }
+
+      function canAdminModifyPosItem(item) {
+        if (isOwner()) return true;
+        if (!item.addedAt) return true;
+        const ts = Date.parse(item.addedAt);
+        if (isNaN(ts)) return true;
+        return (Date.now() - ts) <= ADMIN_VOID_WINDOW_MS;
+      }
+
+      function recalcLocalBookingPosTotals(b) {
+        const activeSum = b.posItems.filter(i => i.status === 'active').reduce((s, i) => s + i.lineTotal, 0);
+        b.posTotal = activeSum;
+        b.totalPrice = Math.max(0, b.baseTotal + b.posTotal - b.discount);
+      }
+
+      function applyServerBookingUpdate(serverBooking) {
+        if (!serverBooking) return;
+        const fresh = normalizeBooking(serverBooking);
+        const idx = state.bookings.findIndex(x => x.id === fresh.id);
+        if (idx !== -1) state.bookings[idx] = fresh;
+        else state.bookings.push(fresh);
+        if (state.editingBooking && state.editingBooking.id === fresh.id) {
+          state.editingBooking = fresh;
+          document.getElementById('bfVersion').value = fresh.version;
+          document.getElementById('bfBaseTotal').value = fresh.baseTotal;
+          document.getElementById('bfKaspi').value = fresh.paidKaspi;
+          document.getElementById('bfCash').value = fresh.paidCash;
+          state.editingOriginalTotal = fresh.totalPrice;
+          state.editingOriginalPaid = fresh.prepayment;
+        }
+        saveJson(STORE_KEYS.bookings, state.bookings);
+        renderAll();
+        if (state.modalMode === 'pos') renderPosView();
+        else updateFinancePreview();
+      }
+
+      async function addPosItemFromCatalog(sku) {
+        const b = state.editingBooking;
+        if (!b || !b.id) return;
+        const catItem = state.catalog.find(x => x.sku === sku);
+        if (!catItem) return;
+
+        // Оптимистичное обновление UI без подтверждений
+        const snapshot = JSON.stringify(b);
+        const tempId = 'TMP-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+        b.posItems.push(normalizePosItem({
+          itemId: tempId,
+          bookingId: b.id,
+          sku: catItem.sku,
+          name: catItem.name,
+          category: catItem.category,
+          station: catItem.station,
+          qty: 1,
+          unitPrice: catItem.price,
+          lineTotal: catItem.price,
+          status: 'active',
+          addedAt: new Date().toISOString(),
+          addedBy: `${state.session?.role || 'crm'}:${state.session?.actorName || ''}`
+        }));
+        if (catItem.trackStock && catItem.stockQty > 0) catItem.stockQty -= 1;
+        recalcLocalBookingPosTotals(b);
+        renderPosView();
+        updateFinancePreview();
+
+        try {
+          const res = await apiPost('add_order_item', { bookingId: b.id, sku: catItem.sku, qty: 1 });
+          if (res && res.ok) {
+            const srvB = res.data?.booking || res.booking;
+            if (srvB) applyServerBookingUpdate(srvB);
+            else syncBookings(true, true);
+          } else {
+            Object.assign(b, JSON.parse(snapshot));
+            if (catItem.trackStock) catItem.stockQty += 1;
+            renderPosView();
+            updateFinancePreview();
+            showToast(res?.message || 'Не удалось добавить позицию', 'error');
+          }
+        } catch (e) {
+          Object.assign(b, JSON.parse(snapshot));
+          if (catItem.trackStock) catItem.stockQty += 1;
+          renderPosView();
+          updateFinancePreview();
+          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
+        }
+      }
+
+      async function addCustomPosItem() {
+        const b = state.editingBooking;
+        if (!b || !b.id) return;
+        const nameEl = document.getElementById('posCustomName');
+        const priceEl = document.getElementById('posCustomPrice');
+        const category = document.getElementById('posCustomCat').value;
+        const name = nameEl.value.trim();
+        const unitPrice = Math.max(0, Number(priceEl.value) || 0);
+
+        if (!name || unitPrice <= 0) return showToast('Укажите название и цену', 'error');
+
+        const snapshot = JSON.stringify(b);
+        const tempId = 'TMP-' + Date.now();
+        b.posItems.push(normalizePosItem({
+          itemId: tempId,
+          bookingId: b.id,
+          sku: 'CUSTOM',
+          name,
+          category,
+          station: category === 'kitchen' ? 'kitchen' : category === 'minibar' ? 'bar' : 'service',
+          qty: 1,
+          unitPrice,
+          lineTotal: unitPrice,
+          status: 'active',
+          addedAt: new Date().toISOString(),
+          addedBy: `${state.session?.role || 'crm'}:${state.session?.actorName || ''}`
+        }));
+        recalcLocalBookingPosTotals(b);
+        nameEl.value = '';
+        priceEl.value = '';
+        renderPosView();
+        updateFinancePreview();
+
+        try {
+          const res = await apiPost('add_order_item', {
+            bookingId: b.id,
+            sku: 'CUSTOM',
+            name,
+            category,
+            unitPrice,
+            price: unitPrice,
+            qty: 1
+          });
+          if (res && res.ok) {
+            const srvB = res.data?.booking || res.booking;
+            if (srvB) applyServerBookingUpdate(srvB);
+            else syncBookings(true, true);
+          } else {
+            Object.assign(b, JSON.parse(snapshot));
+            renderPosView();
+            updateFinancePreview();
+            showToast(res?.message || 'Ошибка добавления', 'error');
+          }
+        } catch (e) {
+          Object.assign(b, JSON.parse(snapshot));
+          renderPosView();
+          updateFinancePreview();
+          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
+        }
+      }
+
+      async function stepPosItemQty(itemId, delta) {
+        const b = state.editingBooking;
+        if (!b) return;
+        const item = b.posItems.find(x => x.itemId === itemId && x.status === 'active');
+        if (!item) return;
+
+        if (delta < 0 && !canAdminModifyPosItem(item)) {
+          return showToast('Уменьшение спустя 5 мин — только через владельца', 'error');
+        }
+        const nextQty = item.qty + delta;
+        if (nextQty <= 0) {
+          state.posVoidingItemId = itemId;
+          renderPosItemsList();
+          return;
+        }
+
+        const snapshot = JSON.stringify(b);
+        item.qty = nextQty;
+        item.lineTotal = item.qty * item.unitPrice;
+        recalcLocalBookingPosTotals(b);
+        renderPosItemsList();
+        renderPosSummary();
+        updateFinancePreview();
+
+        try {
+          const res = await apiPost('update_order_item_qty', {
+            bookingId: b.id,
+            itemId,
+            qty: nextQty,
+            delta
+          });
+          if (res && res.ok) {
+            const srvB = res.data?.booking || res.booking;
+            if (srvB) applyServerBookingUpdate(srvB);
+            else syncBookings(true, true);
+          } else {
+            Object.assign(b, JSON.parse(snapshot));
+            renderPosView();
+            updateFinancePreview();
+            showToast(res?.message || 'Отклонено сервером', 'error');
+          }
+        } catch (e) {
+          Object.assign(b, JSON.parse(snapshot));
+          renderPosView();
+          updateFinancePreview();
+          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
+        }
+      }
+
+      async function confirmVoidPosItem(itemId, reason) {
+        const b = state.editingBooking;
+        if (!b) return;
+        const cleanReason = String(reason || '').trim();
+        if (!cleanReason) return showToast('Укажите причину отмены', 'error');
+
+        const item = b.posItems.find(x => x.itemId === itemId);
+        if (!item) return;
+        if (!canAdminModifyPosItem(item)) {
+          return showToast('Отмена позиции старше 5 мин — через владельца', 'error');
+        }
+
+        const snapshot = JSON.stringify(b);
+        item.status = 'voided';
+        item.voidReason = cleanReason;
+        item.voidedAt = new Date().toISOString();
+        item.voidedBy = `${state.session?.role || 'crm'}:${state.session?.actorName || ''}`;
+        state.posVoidingItemId = null;
+        recalcLocalBookingPosTotals(b);
+        renderPosView();
+        updateFinancePreview();
+
+        try {
+          const res = await apiPost('void_order_item', {
+            bookingId: b.id,
+            itemId,
+            reason: cleanReason
+          });
+          if (res && res.ok) {
+            const srvB = res.data?.booking || res.booking;
+            if (srvB) applyServerBookingUpdate(srvB);
+            else syncBookings(true, true);
+            showToast('Позиция отменена', 'ok');
+          } else {
+            Object.assign(b, JSON.parse(snapshot));
+            renderPosView();
+            updateFinancePreview();
+            showToast(res?.message || 'Отмена отклонена сервером', 'error');
+          }
+        } catch (e) {
+          Object.assign(b, JSON.parse(snapshot));
+          renderPosView();
+          updateFinancePreview();
+          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
+        }
+      }
+
+      async function applyOwnerDiscount() {
+        if (!isOwner() || !state.editingBooking) return;
+        const b = state.editingBooking;
+        const val = Math.max(0, Number(document.getElementById('posDiscValue').value) || 0);
+        const reason = document.getElementById('posDiscReason').value.trim();
+        if (!reason) return showToast('Укажите причину скидки', 'error');
+
+        const payload = state.posDiscMode === 'percent'
+          ? { bookingId: b.id, type: 'percent', discountType: 'percent', percent: Math.min(100, val), value: Math.min(100, val), reason }
+          : { bookingId: b.id, type: 'amount', discountType: 'amount', amount: val, value: val, reason };
+
+        const btn = document.getElementById('btnApplyDiscount');
+        btn.disabled = true;
+        try {
+          const res = await apiPost('apply_discount', payload);
+          if (res && res.ok) {
+            const srvB = res.data?.booking || res.booking;
+            if (srvB) applyServerBookingUpdate(srvB);
+            else syncBookings(true, true);
+            document.getElementById('posDiscountBar').classList.add('hidden');
+            document.getElementById('posDiscValue').value = '';
+            document.getElementById('posDiscReason').value = '';
+            showToast('Скидка применена', 'ok');
+          } else {
+            showToast(res?.message || 'Не удалось применить скидку', 'error');
+          }
+        } catch (e) {
+          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function renderPosItemsList() {
+        const b = state.editingBooking;
+        const container = document.getElementById('posItemsList');
+        const titleEl = document.getElementById('posItemsTitle');
+        if (!b) { container.innerHTML = ''; return; }
+
+        const showVoided = isOwner() && document.getElementById('posShowVoided').checked;
+        const activeItems = b.posItems.filter(i => i.status === 'active');
+        const visibleItems = showVoided ? b.posItems : activeItems;
+        const activeQty = activeItems.reduce((s, i) => s + i.qty, 0);
+        titleEl.textContent = `В чеке: ${activeQty} поз. (${fmtMoney(b.posTotal)})`;
+
+        if (!visibleItems.length) {
+          container.innerHTML = `<div style="padding:16px;text-align:center;color:var(--ink-muted);font-size:12.5px;">Чек пуст — нажмите на плитку выше</div>`;
+          return;
+        }
+
+        container.innerHTML = visibleItems.map(item => {
+          const isVoid = item.status === 'voided';
+          const canMod = !isVoid && canAdminModifyPosItem(item);
+          const isVoidingThis = !isVoid && state.posVoidingItemId === item.itemId;
+          const timeStr = item.addedAt ? String(item.addedAt).slice(11, 16) : '';
+
+          if (isVoid) {
+            return `
+              <div class="pos-item-row voided">
+                <div class="pi-main">
+                  <div class="pi-info">
+                    <div class="pi-name">${escapeHtml(item.name)} × ${item.qty}</div>
+                    <div class="pi-meta">Отменено: ${escapeHtml(item.voidedBy || '—')} • ${escapeHtml(item.voidReason || 'без причины')}</div>
+                  </div>
+                  <div class="pi-total num">${fmtMoney(item.lineTotal)}</div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="pos-item-row" data-item-id="${escapeHtml(item.itemId)}">
+              <div class="pi-main">
+                <div class="pi-info">
+                  <div class="pi-name">${escapeHtml(item.name)}</div>
+                  <div class="pi-meta num">${fmtMoney(item.unitPrice)}${timeStr ? ' • ' + timeStr : ''}${!canMod ? ' • <span class="lock-hint-tag">Отмена через владельца</span>' : ''}</div>
+                </div>
+                <div class="pi-controls">
+                  <div class="stepper">
+                    <button type="button" class="step-btn" data-step="-1" data-id="${escapeHtml(item.itemId)}" ${!canMod ? 'disabled title="Отмена через владельца"' : ''}>−</button>
+                    <span class="step-val num">${item.qty}</span>
+                    <button type="button" class="step-btn" data-step="1" data-id="${escapeHtml(item.itemId)}">+</button>
+                  </div>
+                  <div class="pi-total num">${fmtMoney(item.lineTotal)}</div>
+                  <button type="button" class="void-x-btn" data-void-open="${escapeHtml(item.itemId)}" ${!canMod ? 'disabled title="Отмена через владельца"' : 'title="Отменить позицию"'}>×</button>
+                </div>
+              </div>
+              ${isVoidingThis ? `
+                <div class="inline-void-bar">
+                  <input type="text" class="text-input" id="voidReasonInput" placeholder="Причина отмены" maxlength="100" />
+                  <button type="button" class="btn btn-danger btn-xs" id="btnConfirmVoid">Отменить</button>
+                  <button type="button" class="btn btn-outline btn-xs" id="btnCancelVoid">Нет</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-step]').forEach(btn => {
+          btn.onclick = () => stepPosItemQty(btn.dataset.id, Number(btn.dataset.step));
+        });
+        container.querySelectorAll('[data-void-open]').forEach(btn => {
+          btn.onclick = () => {
+            state.posVoidingItemId = btn.dataset.voidOpen;
+            renderPosItemsList();
+            document.getElementById('voidReasonInput')?.focus();
+          };
+        });
+        const confirmBtn = document.getElementById('btnConfirmVoid');
+        const cancelBtn = document.getElementById('btnCancelVoid');
+        const reasonInput = document.getElementById('voidReasonInput');
+        if (confirmBtn && reasonInput) {
+          confirmBtn.onclick = () => confirmVoidPosItem(state.posVoidingItemId, reasonInput.value);
+          reasonInput.onkeydown = (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); confirmVoidPosItem(state.posVoidingItemId, reasonInput.value); }
+          };
+        }
+        if (cancelBtn) {
+          cancelBtn.onclick = () => { state.posVoidingItemId = null; renderPosItemsList(); };
+        }
+      }
+
+      function renderPosSummary() {
+        const b = state.editingBooking;
+        if (!b) return;
+        const f = getCurrentModalFinancials();
+        const discPart = f.discount > 0 ? ` − Скидка ${fmtMoney(f.discount)}` : '';
+        document.getElementById('posFormulaLine').innerHTML =
+          `<span>База ${fmtMoney(f.baseTotal)} + Чек ${fmtMoney(f.posTotal)}${discPart}</span><strong>Итого: ${fmtMoney(f.total)}</strong>`;
+        document.getElementById('posPaidSummary').textContent =
+          `Оплачено: ${fmtMoney(f.paid)} (Kaspi ${fmtMoney(f.kaspi)} + Нал ${fmtMoney(f.cash)})`;
+        const restEl = document.getElementById('posRestSummary');
+        restEl.textContent = f.rest === 0 && f.total > 0 ? 'Оплачено 100%' : `К оплате: ${fmtMoney(f.rest)}`;
+        restEl.style.color = f.rest === 0 && f.total > 0 ? 'var(--green)' : 'var(--amber)';
+        document.getElementById('modePosBadge').textContent = fmtMoney(f.posTotal);
+      }
+
+      /* ================= PRECHECK (WHATSAPP + 80MM THERMAL PRINT) ================= */
+      function openPrecheckWhatsApp() {
+        const b = state.editingBooking;
+        if (!b) return;
+        const f = getCurrentModalFinancials();
+        const phone = normalizePhone(document.getElementById('bfPhone').value || b.clientPhone);
+        const activeItems = b.posItems.filter(i => i.status === 'active');
+
+        const lines = [
+          `SAQ — Пречек (${b.id})`,
+          `Банный дом: ${b.cabinName}`,
+          `Дата и время: ${fmtDateRu(b.date)}, ${b.startTime}–${fmtEndHour(b.startHour, b.durationHours)}`,
+          `Гостей: ${b.guests}`,
+          `────────────────────`,
+          `• ${b.durationLabel}: ${fmtMoney(f.baseTotal)}`
+        ];
+        activeItems.forEach(i => {
+          lines.push(`• ${i.name} × ${i.qty} — ${fmtMoney(i.lineTotal)}`);
+        });
+        lines.push(`────────────────────`);
+        if (f.discount > 0) lines.push(`Скидка: −${fmtMoney(f.discount)}`);
+        lines.push(`Итого: ${fmtMoney(f.total)}`);
+        lines.push(`Предоплата: ${fmtMoney(f.paid)}`);
+        lines.push(`Остаток к оплате: ${fmtMoney(f.rest)}`);
+        if (f.rest > 0) {
+          lines.push(``);
+          lines.push(`Kaspi перевод: ${state.settings.kaspiPhone} (${state.settings.kaspiName})`);
+        }
+
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+      }
+
+      function printThermalReceipt80() {
+        const b = state.editingBooking;
+        if (!b) return;
+        const f = getCurrentModalFinancials();
+        const activeItems = b.posItems.filter(i => i.status === 'active');
+        const nowStr = new Date().toLocaleString('ru-RU', { timeZone: ALMATY_TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        document.getElementById('printReceipt').innerHTML = `
+          <div class="pr-center">
+            <div class="pr-brand">SAQ</div>
+            <div class="pr-sub">Сакский банный комплекс</div>
+            <div class="pr-small">ПРЕЧЕК № ${escapeHtml(b.id)}</div>
+            <div class="pr-small">${escapeHtml(nowStr)}</div>
+          </div>
+          <div class="pr-sep"></div>
+          <div class="pr-row"><span>Банный дом:</span><span class="pr-val">${escapeHtml(b.cabinName)}</span></div>
+          <div class="pr-row"><span>Дата:</span><span class="pr-val">${escapeHtml(fmtDateRu(b.date))}</span></div>
+          <div class="pr-row"><span>Время:</span><span class="pr-val">${b.startTime}–${fmtEndHour(b.startHour, b.durationHours)}</span></div>
+          <div class="pr-row"><span>Гость:</span><span class="pr-val">${escapeHtml(b.clientName || '—')}</span></div>
+          <div class="pr-sep"></div>
+          <div class="pr-row"><span>${escapeHtml(b.durationLabel)}</span><span class="pr-val">${fmtMoney(f.baseTotal)}</span></div>
+          ${activeItems.map(i => `
+            <div class="pr-row">
+              <span>${escapeHtml(i.name)} × ${i.qty}</span>
+              <span class="pr-val">${fmtMoney(i.lineTotal)}</span>
+            </div>
+          `).join('')}
+          <div class="pr-sep"></div>
+          ${f.discount > 0 ? `<div class="pr-row"><span>Скидка:</span><span class="pr-val">−${fmtMoney(f.discount)}</span></div>` : ''}
+          <div class="pr-row pr-bold"><span>ИТОГО:</span><span class="pr-val">${fmtMoney(f.total)}</span></div>
+          <div class="pr-row"><span>Оплачено (Kaspi):</span><span class="pr-val">${fmtMoney(f.kaspi)}</span></div>
+          <div class="pr-row"><span>Оплачено (Нал):</span><span class="pr-val">${fmtMoney(f.cash)}</span></div>
+          <div class="pr-row pr-bold"><span>К ОПЛАТЕ:</span><span class="pr-val">${fmtMoney(f.rest)}</span></div>
+          <div class="pr-sep"></div>
+          <div class="pr-center pr-small">
+            Kaspi: ${escapeHtml(state.settings.kaspiPhone)} (${escapeHtml(state.settings.kaspiName)})<br />
+            Благодарим за визит в SAQ
+          </div>
+        `;
+        window.print();
+      }
+
+      /* ================= WHATSAPP, FREE WINDOWS & CLOSE SHIFT ================= */
       function openWaTemplate(type) {
         const b = state.editingBooking;
         if (!b) return;
+        const f = getCurrentModalFinancials();
         const phone = normalizePhone(document.getElementById('bfPhone').value || b.clientPhone);
         const name = document.getElementById('bfName').value || b.clientName || 'Уважаемый гость';
         const house = getHouseName(document.getElementById('bfHouse').value);
@@ -2615,16 +3816,13 @@
         const startH = Number(document.getElementById('bfStartHour').value);
         const dur = Number(document.getElementById('bfDuration').value);
         const timeRange = `${fmtHour(startH)} – ${fmtEndHour(startH, dur)}`;
-        const total = Number(document.getElementById('bfTotal').value) || 0;
-        const paid = (Number(document.getElementById('bfKaspi').value) || 0) + (Number(document.getElementById('bfCash').value) || 0);
-        const prepayNeed = Math.round(total * ((state.settings.prepayPct || 30) / 100));
-        const rest = Math.max(0, total - paid);
+        const prepayNeed = Math.round(f.total * ((state.settings.prepayPct || 30) / 100));
 
         let text = '';
         if (type === 'prepay') {
-          text = `Здравствуйте, ${name}.\nБлагодарим за обращение в банный комплекс SAQ.\n\nБанный дом: ${house}\nДата и время: ${date}, ${timeRange}\nСумма заказа: ${fmtMoney(total)}\n\nДля закрепления времени просим внести предоплату ${state.settings.prepayPct}% — ${fmtMoney(prepayNeed)}.\nKaspi перевод: ${state.settings.kaspiPhone} (${state.settings.kaspiName}).\nПосле перевода направьте чек в этот чат.`;
+          text = `Здравствуйте, ${name}.\nБлагодарим за обращение в банный комплекс SAQ.\n\nБанный дом: ${house}\nДата и время: ${date}, ${timeRange}\nСумма заказа: ${fmtMoney(f.total)}\n\nДля закрепления времени просим внести предоплату ${state.settings.prepayPct}% — ${fmtMoney(prepayNeed)}.\nKaspi перевод: ${state.settings.kaspiPhone} (${state.settings.kaspiName}).\nПосле перевода направьте чек в этот чат.`;
         } else if (type === 'paid') {
-          text = `Здравствуйте, ${name}.\nПредоплата ${fmtMoney(paid)} получена — ваша бронь в SAQ подтверждена.\n\nБанный дом: ${house}\nДата и время: ${date}, ${timeRange}\nОстаток к доплате на месте: ${fmtMoney(rest)}\n\nК вашему приезду парная и горячий чан будут готовы. Ждём вас.`;
+          text = `Здравствуйте, ${name}.\nПредоплата ${fmtMoney(f.paid)} получена — ваша бронь в SAQ подтверждена.\n\nБанный дом: ${house}\nДата и время: ${date}, ${timeRange}\nОстаток к доплате на месте: ${fmtMoney(f.rest)}\n\nК вашему приезду парная и горячий чан будут готовы. Ждём вас.`;
         } else if (type === 'remind') {
           text = `Здравствуйте, ${name}.\nНапоминаем о вашем визите в SAQ ${date} к ${fmtHour(startH)} (банный дом «${house}»).\n\nАдрес: ${ADDRESS_TEXT}\nМаршрут в 2ГИС: ${GIS_URL}\nПарковка расположена у банного дома на закрытой территории.`;
         } else {
@@ -2661,7 +3859,7 @@
         );
       }
 
-      function buildShiftReport() {
+      function buildShiftReport(serverOverride = null) {
         const date = state.selectedDate;
         const dayAll = state.bookings.filter(b => b.date === date && !b.isComingSoon);
         const active = dayAll.filter(b => b.status !== 'cancelled');
@@ -2670,34 +3868,71 @@
         const kaspi = active.reduce((s, b) => s + b.paidKaspi, 0);
         const cash = active.reduce((s, b) => s + b.paidCash, 0);
         const rest = Math.max(0, rev - (kaspi + cash));
+        const localBreak = computeLocalCategoryBreakdown(state.bookings, date);
+        const cats = extractCategoriesFromServer(serverOverride, localBreak.cats);
+        const voidedTotal = Number.isFinite(Number(serverOverride?.voidedTotal)) ? Number(serverOverride.voidedTotal) : localBreak.voidedTotal;
+        const discountTotal = Number.isFinite(Number(serverOverride?.discountTotal)) ? Number(serverOverride.discountTotal) : localBreak.discountTotal;
         const notes = document.getElementById('shiftNotes').value.trim();
+
         const text = [
           `SAQ — Закрытие смены (${fmtDateRu(date)})`,
           `Ответственный: ${state.session?.actorName || 'Админ'}`,
           `Активных: ${active.length} | Отмен: ${cancelled}`,
           `Выручка: ${fmtMoney(rev)} | Kaspi: ${fmtMoney(kaspi)} | Нал: ${fmtMoney(cash)}`,
           `Остаток: ${fmtMoney(rest)}`,
+          `Аренда: ${fmtMoney(cats.rent)} | Программы: ${fmtMoney(cats.programs)}`,
+          `Кухня: ${fmtMoney(cats.kitchen)} | Минибар: ${fmtMoney(cats.minibar)}`,
+          `Банные допы: ${fmtMoney(cats.bath)} | Парение: ${fmtMoney(cats.spa)}`,
+          `Контроль — Отмены: ${fmtMoney(voidedTotal)} | Скидки: ${fmtMoney(discountTotal)}`,
           notes ? `Заметка: ${notes}` : ''
         ].filter(Boolean).join('\n');
-        return { date, activeCount: active.length, cancelled, rev, kaspi, cash, rest, notes, text };
+
+        return { date, activeCount: active.length, cancelled, rev, kaspi, cash, rest, cats, voidedTotal, discountTotal, notes, text };
       }
 
-      function openShiftModal() {
-        document.getElementById('shiftNotes').value = '';
-        document.getElementById('shiftForce').checked = false;
-        const r = buildShiftReport();
+      function renderShiftModalData(serverOverride = null) {
+        const r = buildShiftReport(serverOverride);
         document.getElementById('shiftDateSub').textContent = fmtDateRu(r.date);
         document.getElementById('shiftSummaryBox').innerHTML = `
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
             <div>Активных: <strong class="num">${r.activeCount}</strong></div>
-            <div>Отмен: <strong class="num">${r.cancelled}</strong></div>
+            <div>Отмен броней: <strong class="num">${r.cancelled}</strong></div>
             <div>Выручка: <strong class="num">${fmtMoney(r.rev)}</strong></div>
             <div>Остаток: <strong class="num" style="color:${r.rest > 0 ? 'var(--amber)' : 'var(--green)'};">${fmtMoney(r.rest)}</strong></div>
             <div>Kaspi: <strong class="num">${fmtMoney(r.kaspi)}</strong></div>
             <div>Наличные: <strong class="num">${fmtMoney(r.cash)}</strong></div>
           </div>
         `;
+        document.getElementById('shiftCategoriesBox').innerHTML = `
+          <div class="block-head"><span>Выручка по категориям</span></div>
+          <div class="cat-mini-grid num">
+            <div class="cat-mini-row"><span>Аренда</span><strong>${fmtMoney(r.cats.rent)}</strong></div>
+            <div class="cat-mini-row"><span>Программы</span><strong>${fmtMoney(r.cats.programs)}</strong></div>
+            <div class="cat-mini-row"><span>Кухня</span><strong>${fmtMoney(r.cats.kitchen)}</strong></div>
+            <div class="cat-mini-row"><span>Минибар</span><strong>${fmtMoney(r.cats.minibar)}</strong></div>
+            <div class="cat-mini-row"><span>Банные допы</span><strong>${fmtMoney(r.cats.bath)}</strong></div>
+            <div class="cat-mini-row"><span>Парение</span><strong>${fmtMoney(r.cats.spa)}</strong></div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:7px;display:flex;justify-content:space-between;font-size:12px;color:var(--danger);" class="num">
+            <span>Отмены POS: <strong>${fmtMoney(r.voidedTotal)}</strong></span>
+            <span>Скидки: <strong>${fmtMoney(r.discountTotal)}</strong></span>
+          </div>
+        `;
+      }
+
+      async function openShiftModal() {
+        document.getElementById('shiftNotes').value = '';
+        document.getElementById('shiftForce').checked = false;
+        renderShiftModalData(null);
         document.getElementById('shiftModalWrap').classList.remove('hidden');
+
+        // Если вошёл владелец — подтянем точную серверную разбивку за этот день
+        if (isOwner() && navigator.onLine && state.session?.token) {
+          try {
+            const res = await apiPost('get_analytics', { from: state.selectedDate, to: state.selectedDate });
+            if (res && res.ok && res.data) renderShiftModalData(res.data);
+          } catch (e) {}
+        }
       }
 
       async function submitCloseShift() {
@@ -2708,6 +3943,7 @@
         try {
           const res = await apiPost('close_shift', { date: r.date, notes: r.notes, force });
           if (res && res.ok) {
+            if (res.data) renderShiftModalData(res.data);
             showToast(res.data?.telegramSent ? 'Смена закрыта и отправлена в Telegram' : 'Смена закрыта', 'ok');
             document.getElementById('shiftModalWrap').classList.add('hidden');
           } else {
@@ -2756,14 +3992,15 @@
       }
 
       function switchTab(tab) {
-        if (tab === 'analytics' && !isOwner()) return;
+        if ((tab === 'analytics' || tab === 'catalog') && !isOwner()) return;
         state.activeTab = tab;
-        ['gantt', 'list', 'guests', 'analytics', 'settings'].forEach(t => {
+        ['gantt', 'list', 'guests', 'catalog', 'analytics', 'settings'].forEach(t => {
           document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         });
         document.querySelectorAll('[data-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
         if (tab === 'list') renderBookingsTable();
         if (tab === 'guests') fetchServerGuests();
+        if (tab === 'catalog') { renderCatalogTable(); fetchCatalog(false); }
         if (tab === 'analytics') fetchServerAnalyticsAndAudit();
         if (tab === 'settings') fillSettingsForm();
       }
@@ -2776,15 +4013,16 @@
             if (/^\d$/.test(e.key)) handlePinKey(e.key);
             if (e.key === 'Backspace') handlePinKey('back');
           } else if (e.key === 'Escape') {
-            ['bookingModalWrap', 'shiftModalWrap', 'guestModalWrap'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['bookingModalWrap', 'catalogModalWrap', 'shiftModalWrap', 'guestModalWrap'].forEach(id => document.getElementById(id).classList.add('hidden'));
           }
         });
 
         document.querySelectorAll('[data-tab]').forEach(btn => { btn.onclick = () => switchTab(btn.dataset.tab); });
-        document.getElementById('syncPill').onclick = () => syncBookings(false, true);
+        document.getElementById('syncPill').onclick = () => { syncBookings(false, true); fetchCatalog(false); };
         document.getElementById('logoutBtn').onclick = () => logout(true);
         document.getElementById('leadBannerClose').onclick = () => document.getElementById('leadBanner').classList.add('hidden');
 
+        // Gantt toolbar
         document.getElementById('ganttDatePicker').onchange = (e) => { if (e.target.value) { state.selectedDate = e.target.value; renderDateRibbon(); renderGanttAndKpi(); } };
         document.getElementById('btnPrevDay').onclick = () => { state.selectedDate = addDaysIso(state.selectedDate, -1); renderDateRibbon(); renderGanttAndKpi(); };
         document.getElementById('btnNextDay').onclick = () => { state.selectedDate = addDaysIso(state.selectedDate, 1); renderDateRibbon(); renderGanttAndKpi(); };
@@ -2795,6 +4033,7 @@
         document.getElementById('btnNewBookingList').onclick = () => openBookingModal(null);
         document.getElementById('attentionToggle').onclick = () => document.getElementById('attentionList').classList.toggle('hidden');
 
+        // List & Guests filters
         document.getElementById('listSearch').oninput = renderBookingsTable;
         document.querySelectorAll('#statusFilterChips .filter-chip').forEach(ch => {
           ch.onclick = () => {
@@ -2803,7 +4042,6 @@
             renderBookingsTable();
           };
         });
-
         document.getElementById('guestSearch').oninput = renderGuestsTable;
         document.getElementById('btnRefreshGuests').onclick = fetchServerGuests;
         document.querySelectorAll('#guestFilterChips .filter-chip').forEach(ch => {
@@ -2814,6 +4052,22 @@
           };
         });
 
+        // Catalog (Owner)
+        document.getElementById('catalogSearch').oninput = renderCatalogTable;
+        document.getElementById('btnRefreshCatalog').onclick = () => fetchCatalog(true);
+        document.getElementById('btnAddCatalogItem').onclick = () => openCatalogModal(null);
+        document.querySelectorAll('#catalogCatChips .filter-chip').forEach(ch => {
+          ch.onclick = () => {
+            state.catalogCatFilter = ch.dataset.cat;
+            document.querySelectorAll('#catalogCatChips .filter-chip').forEach(x => x.classList.toggle('active', x === ch));
+            renderCatalogTable();
+          };
+        });
+        document.getElementById('cmClose').onclick = () => document.getElementById('catalogModalWrap').classList.add('hidden');
+        document.getElementById('cmCancel').onclick = () => document.getElementById('catalogModalWrap').classList.add('hidden');
+        document.getElementById('cmSave').onclick = saveCatalogModal;
+
+        // Analytics
         document.querySelectorAll('#analyticsPeriodChips .filter-chip').forEach(ch => {
           ch.onclick = () => {
             state.analyticsDays = Number(ch.dataset.days);
@@ -2824,12 +4078,26 @@
         document.getElementById('btnRefreshAnalytics').onclick = fetchServerAnalyticsAndAudit;
         document.getElementById('btnLoadAudit').onclick = fetchServerAnalyticsAndAudit;
 
+        // Booking + POS modal
         document.getElementById('bmClose').onclick = () => document.getElementById('bookingModalWrap').classList.add('hidden');
         document.getElementById('bmCancel').onclick = () => document.getElementById('bookingModalWrap').classList.add('hidden');
-        document.getElementById('bmSave').onclick = saveBookingFromModal;
+        document.getElementById('bmSave').onclick = () => saveBookingFromModal(false);
         document.getElementById('btnDeleteBooking').onclick = handleDeleteClick;
         document.getElementById('btnExtendHour').onclick = extendOneHour;
         document.getElementById('btnRecalcPrice').onclick = () => recalcBookingPrice(false);
+        document.getElementById('modeBtnBooking').onclick = () => setModalMode('booking');
+        document.getElementById('modeBtnPos').onclick = () => setModalMode('pos');
+        document.getElementById('btnJumpToPos').onclick = () => setModalMode('pos');
+
+        // POS controls
+        document.getElementById('btnAddCustomPos').onclick = addCustomPosItem;
+        document.getElementById('posShowVoided').onchange = renderPosItemsList;
+        document.getElementById('btnToggleDiscount').onclick = () => {
+          document.getElementById('posDiscountBar').classList.toggle('hidden');
+        };
+        document.getElementById('btnApplyDiscount').onclick = applyOwnerDiscount;
+        document.getElementById('btnPrecheckWa').onclick = openPrecheckWhatsApp;
+        document.getElementById('btnPrint80').onclick = printThermalReceipt80;
 
         ['bfDate', 'bfGuests', 'bfDuration'].forEach(id => {
           document.getElementById(id).onchange = () => {
@@ -2837,28 +4105,27 @@
             if (!state.editingBooking) recalcBookingPrice(false);
           };
         });
-        ['bfTotal', 'bfKaspi', 'bfCash'].forEach(id => { document.getElementById(id).oninput = updateFinancePreview; });
-        ['bfServices', 'bfMenu'].forEach(id => { document.getElementById(id).oninput = syncUpsellChipStates; });
+        ['bfBaseTotal', 'bfKaspi', 'bfCash'].forEach(id => { document.getElementById(id).oninput = updateFinancePreview; });
         document.getElementById('bfPhone').oninput = updateGuestHintInModal;
 
         document.querySelectorAll('[data-pay]').forEach(btn => {
           btn.onclick = () => {
-            const total = Number(document.getElementById('bfTotal').value) || 0;
-            const curKaspi = Number(document.getElementById('bfKaspi').value) || 0;
-            const curCash = Number(document.getElementById('bfCash').value) || 0;
-            if (btn.dataset.pay === 'kaspi30') document.getElementById('bfKaspi').value = Math.round(total * ((state.settings.prepayPct || 30) / 100));
-            else if (btn.dataset.pay === 'kaspi100') document.getElementById('bfKaspi').value = Math.max(curKaspi, total - curCash);
-            else if (btn.dataset.pay === 'cash100') document.getElementById('bfCash').value = Math.max(curCash, total - curKaspi);
+            const f = getCurrentModalFinancials();
+            if (btn.dataset.pay === 'kaspi30') document.getElementById('bfKaspi').value = Math.round(f.total * ((state.settings.prepayPct || 30) / 100));
+            else if (btn.dataset.pay === 'kaspi100') document.getElementById('bfKaspi').value = Math.max(f.kaspi, f.total - f.cash);
+            else if (btn.dataset.pay === 'cash100') document.getElementById('bfCash').value = Math.max(f.cash, f.total - f.kaspi);
             updateFinancePreview();
           };
         });
         document.querySelectorAll('[data-wa]').forEach(btn => { btn.onclick = () => openWaTemplate(btn.dataset.wa); });
 
+        // Shift & Guest modals
         document.getElementById('shiftClose').onclick = () => document.getElementById('shiftModalWrap').classList.add('hidden');
         document.getElementById('btnCopyShiftText').onclick = () => navigator.clipboard?.writeText(buildShiftReport().text).then(() => showToast('Скопировано', 'ok'));
         document.getElementById('btnSubmitShift').onclick = submitCloseShift;
         document.getElementById('gmClose').onclick = () => document.getElementById('guestModalWrap').classList.add('hidden');
 
+        // Settings
         document.getElementById('btnSaveSettings').onclick = saveSettingsForm;
         document.getElementById('btnSyncTariffs').onclick = () => fetchServerTariffs(true);
         document.getElementById('btnTestApi').onclick = async () => {
@@ -2874,15 +4141,15 @@
         };
         document.getElementById('btnTestSound').onclick = playChime;
         document.getElementById('btnFlushQueue').onclick = flushQueue;
-        document.getElementById('btnExportJson').onclick = () => downloadFile(`saq-crm-backup-${getAlmatyTodayIso()}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), bookings: state.bookings }, null, 2), 'application/json');
+        document.getElementById('btnExportJson').onclick = () => downloadFile(`saq-crm-backup-${getAlmatyTodayIso()}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), bookings: state.bookings, catalog: state.catalog }, null, 2), 'application/json');
         document.getElementById('btnExportCsv').onclick = () => {
-          const head = ['ID','Дата','Время','Длит','Банный дом','Формат','Гостей','Имя','Телефон','Статус','Итого','Kaspi','Нал','Источник','UTM'];
+          const head = ['ID','Дата','Время','Длит','Банный дом','Формат','Гостей','Имя','Телефон','Статус','База','POS','Скидка','Итого','Kaspi','Нал','Источник'];
           const lines = [head.join(';')];
-          state.bookings.forEach(b => lines.push([b.id, b.date, b.startTime, b.durationHours, b.cabinName, b.format, b.guests, b.clientName, b.clientPhone, b.status, b.totalPrice, b.paidKaspi, b.paidCash, b.source, b.utm?.source || ''].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')));
+          state.bookings.forEach(b => lines.push([b.id, b.date, b.startTime, b.durationHours, b.cabinName, b.format, b.guests, b.clientName, b.clientPhone, b.status, b.baseTotal, b.posTotal, b.discount, b.totalPrice, b.paidKaspi, b.paidCash, b.source].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')));
           downloadFile(`saq-bookings-${getAlmatyTodayIso()}.csv`, '\uFEFF' + lines.join('\n'), 'text/csv;charset=utf-8');
         };
 
-        window.addEventListener('online', () => { showToast('Сеть восстановлена', 'ok'); flushQueue(); syncBookings(true, true); });
+        window.addEventListener('online', () => { showToast('Сеть восстановлена', 'ok'); flushQueue(); syncBookings(true, true); fetchCatalog(false); });
         window.addEventListener('offline', () => updateSyncIndicator('offline', 'Офлайн'));
       }
 
@@ -2906,6 +4173,7 @@
           applyRoleUI();
           renderAll();
           fetchServerTariffs(false);
+          fetchCatalog(false);
           startPolling();
           syncBookings(true, true);
         } else {
@@ -2920,3 +4188,4 @@
   </script>
 </body>
 </html>
+     
