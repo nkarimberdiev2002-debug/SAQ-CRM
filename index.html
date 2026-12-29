@@ -1761,8 +1761,11 @@
   (() => {
       'use strict';
 
+     (() => {
+      'use strict';
+
       /* ================= CONFIG & CONSTANTS ================= */
-      const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzTMm0ukWHKqTdubcJVs7wMxt1eLafCfUsrbWPNVuejalstRRsmlhfcSWaXUAyjMltbxw/exec';
+      const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwF34S54MAHVDiUeBXw3o19_sOdQBsVg4U85VRl0dTzoYdwBurTnaksy8sq-ccX1QRDUA/exec';
       const ALMATY_TZ = 'Asia/Almaty';
       const ADDRESS_TEXT = 'с. Береке, ул. Жандосова, 1а (Талгарский район)';
       const GIS_URL = 'https://2gis.kz/almaty/firm/70000001116530269';
@@ -1772,6 +1775,8 @@
       const WORK_TOTAL_HOURS = WORK_END_HOUR - WORK_START_HOUR; // 13 ч (11:00–24:00)
       const PROGRAM_FULL_DURATION_HOURS = 4;
       const ADMIN_VOID_WINDOW_MS = 5 * 60 * 1000;
+      const POS_BATCH_MS = 450;   // склейка быстрых тапов в 1 запрос
+      const STEP_DEBOUNCE_MS = 400; // склейка быстрых +/- по одной строке
 
       const ACTIVE_HOUSES = [
         { id: 'besshatyr', name: 'Бесшатыр', cap: 15, status: 'active' },
@@ -1787,7 +1792,7 @@
 
       const ROLE_LABELS = {
         owner: 'Владелец', admin: 'Админ', waiter: 'Официант',
-        kitchen: 'Кухня', bar: 'Бар', laundry: 'Прачка', service: 'Сервис'
+        kitchen: 'Кухня + Бар', bar: 'Кухня + Бар', laundry: 'Прачка', service: 'Сервис'
       };
       const ROLE_HOME_TAB = {
         owner: 'gantt', admin: 'gantt', waiter: 'waiter',
@@ -1861,6 +1866,10 @@
         session: loadJson(STORE_KEYS.session, null),
         bookings: loadJson(STORE_KEYS.bookings, []),
         queue: loadJson(STORE_KEYS.queue, []),
+        queueRunning: false,
+        posBatchTimers: {},      // bookingId -> timeoutId
+        posBatchItems: {},       // bookingId -> Map(sku -> itemPayload)
+        stepDebounceTimers: {},  // itemId -> timeoutId
         pricing: loadJson(STORE_KEYS.pricing, DEFAULT_PRICING_CONFIG),
         catalog: loadJson(STORE_KEYS.catalog, DEFAULT_CATALOG),
         expenses: loadJson(STORE_KEYS.expenses, []),
@@ -1882,7 +1891,7 @@
         // Waiter draft
         waiterBookingId: '',
         waiterCat: 'kitchen',
-        waiterDraft: [], // { sku, name, category, station, unitPrice, qty }
+        waiterDraft: [],
         waiterCourse: 'asap',
         waiterMods: new Set(),
         // UI navigation
@@ -1914,6 +1923,7 @@
         pollTimer: null,
         kdsPollTimer: null,
         slaTickTimer: null,
+        reconcileTimer: null,
         syncing: false,
         pinBuffer: ''
       };
@@ -1998,6 +2008,11 @@
       function getHouseName(id) { const h = ALL_HOUSES.find(x => x.id === id); return h ? h.name : String(id || 'Бесшатыр'); }
       function isHouseActive(id) { return ACTIVE_HOUSES.some(h => h.id === id); }
       function toListStr(v) { return Array.isArray(v) ? v.filter(Boolean).join(', ') : String(v || '').trim(); }
+      function hasPendingLocalWork() {
+        return state.queue.length > 0 || state.queueRunning ||
+          Object.keys(state.posBatchTimers).length > 0 ||
+          Object.keys(state.stepDebounceTimers).length > 0;
+      }
 
       /* ================= NORMALIZERS ================= */
       function normalizeCatalogItem(r) {
@@ -2146,7 +2161,7 @@
             osc.connect(gain); gain.connect(ctx.destination);
             osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.45);
           });
-          if (navigator.vibrate) navigator.vibrate(type === 'ready' ? [120, 60, 120] : 100);
+          if (navigator.vibrate) navigator.vibrate(type === 'ready' ? [120, 60, 120] : 80);
         } catch (e) {}
       }
       function sendBrowserNotification(title, body) {
@@ -2160,7 +2175,7 @@
         el.className = 'toast ' + (type === 'error' ? 'err' : type === 'ok' ? 'ok' : '');
         el.textContent = msg;
         wrap.appendChild(el);
-        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 200); }, 3400);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 180); }, 2800);
       }
 
       /* ================= API v3.0 TRANSPORT ================= */
@@ -2199,6 +2214,7 @@
       function userRole() { return state.session?.role || ''; }
       function isOwner() { return userRole() === 'owner'; }
       function isAdminOrOwner() { return userRole() === 'owner' || userRole() === 'admin'; }
+      function isKitchenBarRole() { return userRole() === 'kitchen' || userRole() === 'bar'; }
       function isWaiterCapable() { return ['owner', 'admin', 'waiter'].includes(userRole()); }
       function isKdsCapable() { return ['owner', 'admin', 'kitchen', 'bar', 'laundry', 'service'].includes(userRole()); }
       function canDelete() { return isOwner() || Boolean(state.session?.permissions?.canDelete); }
@@ -2274,6 +2290,38 @@
         document.getElementById('lockScreen').classList.remove('hidden');
       }
 
+      function renderKdsStationTabs() {
+        const wrap = document.getElementById('kdsStationTabs');
+        const kbMode = isKitchenBarRole();
+        const tabs = kbMode
+          ? [
+              { id: 'kitchen_bar', label: 'Кухня + Бар' },
+              { id: 'kitchen', label: 'Кухня' },
+              { id: 'bar', label: 'Бар' }
+            ]
+          : [
+              { id: 'all', label: 'Все цеха' },
+              { id: 'kitchen_bar', label: 'Кухня + Бар' },
+              { id: 'kitchen', label: 'Кухня' },
+              { id: 'bar', label: 'Бар' },
+              { id: 'laundry', label: 'Прачка' },
+              { id: 'service', label: 'Сервис' }
+            ];
+        state.kdsStationFilter = kbMode ? 'kitchen_bar' : 'all';
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = tabs.map(t =>
+          `<button class="filter-chip ${t.id === state.kdsStationFilter ? 'active' : ''}" data-station="${t.id}">${t.label}</button>`
+        ).join('');
+        wrap.querySelectorAll('.filter-chip').forEach(ch => {
+          ch.onclick = () => {
+            state.kdsStationFilter = ch.dataset.station;
+            wrap.querySelectorAll('.filter-chip').forEach(x => x.classList.toggle('active', x === ch));
+            renderKdsViews();
+            updateNavBadges();
+          };
+        });
+      }
+
       function applyRoleUI() {
         const role = userRole();
         const owner = isOwner();
@@ -2287,15 +2335,7 @@
         const chip = document.getElementById('roleChip');
         chip.classList.toggle('owner', owner);
         document.getElementById('roleLabel').textContent = `${ROLE_LABELS[role] || role}: ${state.session.actorName}`;
-
-        // KDS station tabs: lock kitchen/bar to their own station
-        if (role === 'kitchen' || role === 'bar') {
-          state.kdsStationFilter = role;
-          document.getElementById('kdsStationTabs').classList.add('hidden');
-        } else {
-          state.kdsStationFilter = 'all';
-          document.getElementById('kdsStationTabs').classList.remove('hidden');
-        }
+        renderKdsStationTabs();
       }
 
       function enterApp() {
@@ -2318,6 +2358,7 @@
         if (state.pollTimer) clearInterval(state.pollTimer);
         if (state.kdsPollTimer) clearInterval(state.kdsPollTimer);
         if (state.slaTickTimer) clearInterval(state.slaTickTimer);
+        if (state.reconcileTimer) clearTimeout(state.reconcileTimer);
       }
 
       function startTimers() {
@@ -2326,81 +2367,133 @@
         const kdsMs = Math.max(4, Number(state.settings.kdsPollSec) || 6) * 1000;
 
         state.pollTimer = setInterval(() => {
+          if (hasPendingLocalWork()) return;
           if (isAdminOrOwner() || userRole() === 'waiter') syncBookings(true, false);
           if (['owner', 'admin', 'laundry', 'service'].includes(userRole())) fetchHouseTasks();
         }, crmMs);
 
         state.kdsPollTimer = setInterval(() => {
+          if (hasPendingLocalWork()) return;
           if (isKdsCapable()) pollKdsQueue(false);
           if (isWaiterCapable()) pollWaiterAlerts();
         }, kdsMs);
 
-        // Live SLA timer refresh every 15 sec on KDS screen
         state.slaTickTimer = setInterval(() => {
           if (['kds', 'laundry', 'service'].includes(state.activeTab)) renderKdsViews();
         }, 15000);
       }
 
-      /* ================= SYNC & OFFLINE QUEUE ================= */
+      /* ================= SERIALIZED TURBO SYNC QUEUE (0 MS UI) ================= */
       function updateSyncIndicator(status, text) {
         const dot = document.getElementById('syncDot');
         dot.className = 'sync-dot ' + (status === 'syncing' ? 'syncing' : status === 'offline' ? 'offline' : '');
         const qLen = state.queue.length;
-        document.getElementById('syncText').textContent = qLen > 0 ? `Очередь: ${qLen}` : (text || 'Синхронизировано');
+        document.getElementById('syncText').textContent = qLen > 0 ? `Синхр. (${qLen})` : (text || 'Синхронизировано');
         document.getElementById('queueInfoText').textContent = qLen > 0 ? `В очереди: ${qLen} операц.` : 'Очередь пуста.';
       }
 
-      function enqueueMutation(action, payload) {
-        state.queue.push({ qid: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), action, payload });
+      function enqueueMutation(action, payload, opts = {}) {
+        state.queue.push({
+          qid: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          action,
+          payload,
+          kind: opts.kind || action
+        });
         saveJson(STORE_KEYS.queue, state.queue);
         updateSyncIndicator('syncing');
         flushQueue();
       }
 
+      function scheduleBackgroundReconcile(needBookings = false, needKds = false, needTasks = false) {
+        if (state.reconcileTimer) clearTimeout(state.reconcileTimer);
+        state.reconcileTimer = setTimeout(() => {
+          if (hasPendingLocalWork()) return;
+          if (needKds && isKdsCapable()) pollKdsQueue(true);
+          if (needTasks && ['owner','admin','laundry','service'].includes(userRole())) fetchHouseTasks();
+          if (needBookings && (isAdminOrOwner() || userRole() === 'waiter')) syncBookings(true, false);
+        }, 350);
+      }
+
       async function flushQueue() {
+        if (state.queueRunning) return;
         if (!navigator.onLine || !state.queue.length || !state.session?.token) {
           if (!navigator.onLine) updateSyncIndicator('offline', 'Офлайн');
           return;
         }
-        updateSyncIndicator('syncing', 'Отправка...');
-        const remaining = [];
-        let needResync = false;
+        state.queueRunning = true;
+        updateSyncIndicator('syncing');
 
-        for (const item of state.queue) {
-          try {
-            const res = await apiPost(item.action, item.payload);
-            if (res && res.ok) {
-              needResync = true;
-              const srvB = res.data?.booking || res.booking;
-              if (srvB && item.payload._tempId) {
-                const idx = state.bookings.findIndex(b => b.id === item.payload._tempId);
-                if (idx !== -1) state.bookings[idx] = normalizeBooking(srvB);
+        let needBookings = false, needKds = false, needTasks = false;
+
+        try {
+          while (state.queue.length > 0 && navigator.onLine) {
+            const item = state.queue[0];
+            try {
+              const res = await apiPost(item.action, item.payload);
+
+              if (res && res.ok) {
+                state.queue.shift();
+                saveJson(STORE_KEYS.queue, state.queue);
+
+                const srvB = res.data?.booking || res.booking;
+                if (srvB) {
+                  if (item.payload._tempId) {
+                    const idx = state.bookings.findIndex(b => b.id === item.payload._tempId);
+                    if (idx !== -1) state.bookings[idx] = normalizeBooking(srvB);
+                  } else {
+                    applyServerBookingUpdate(srvB, true);
+                  }
+                }
+                if (res.data?.kdsVersion) state.kdsVersion = String(res.data.kdsVersion);
+
+                if (item.action === 'send_ticket') { needKds = true; if (!srvB) needBookings = true; }
+                else if (item.action === 'update_kds_status') { needKds = true; }
+                else if (item.action === 'update_house_task') { needTasks = true; }
+                else if (['create_booking','update_booking','delete_booking','void_order_item','update_order_item_qty'].includes(item.action)) {
+                  if (!srvB) needBookings = true;
+                  if (item.action === 'void_order_item') needKds = true;
+                }
+              } else if (res && res.code === 503) {
+                // LockService busy -> wait briefly and retry
+                await new Promise(r => setTimeout(r, 700));
+                continue;
+              } else if (res && res.error === 'version_conflict') {
+                state.queue.shift();
+                saveJson(STORE_KEYS.queue, state.queue);
+                showToast(res.message || 'Бронь изменена другим сотрудником', 'error');
+                if (res.details?.currentBooking) applyServerBookingUpdate(res.details.currentBooking, true);
+                needBookings = true;
+              } else if (res && [400, 403, 404, 409].includes(res.code)) {
+                state.queue.shift();
+                saveJson(STORE_KEYS.queue, state.queue);
+                // Fallback for older v2.3 backend if send_ticket isn't recognized
+                if (item.action === 'send_ticket' && res.error === 'unknown_action' && Array.isArray(item.payload.items)) {
+                  for (const it of item.payload.items) {
+                    await apiPost('add_order_item', { bookingId: item.payload.bookingId, sku: it.sku, name: it.name, category: it.category, unitPrice: it.unitPrice, qty: it.qty });
+                  }
+                  needBookings = true;
+                } else {
+                  showToast(res.message || 'Сервер отклонил операцию', 'error');
+                  needBookings = true; needKds = true; needTasks = true;
+                }
+              } else {
+                break; // Unknown transient failure -> retry next cycle
               }
-            } else if (res && res.error === 'version_conflict') {
-              showToast(res.message || 'Бронь изменена другим сотрудником', 'error');
-              if (res.details?.currentBooking) applyServerBookingUpdate(res.details.currentBooking);
-              needResync = true;
-            } else if (res && [400, 403, 404, 409].includes(res.code)) {
-              showToast(res.message || 'Сервер отклонил операцию', 'error');
-              needResync = true;
-            } else {
-              remaining.push(item);
+            } catch (e) {
+              if (e.message === 'unauthorized') return;
+              break; // Network error -> keep in queue for retry
             }
-          } catch (e) {
-            if (e.message === 'unauthorized') return;
-            remaining.push(item);
           }
-        }
-        state.queue = remaining;
-        saveJson(STORE_KEYS.queue, state.queue);
-        if (needResync) {
-          saveJson(STORE_KEYS.bookings, state.bookings);
-          syncBookings(true, true);
-        } else {
-          updateSyncIndicator(remaining.length ? 'offline' : 'ok');
+        } finally {
+          state.queueRunning = false;
+          updateSyncIndicator(state.queue.length ? 'offline' : 'ok');
+          if (state.queue.length === 0 && (needBookings || needKds || needTasks)) {
+            scheduleBackgroundReconcile(needBookings, needKds, needTasks);
+          }
         }
       }
 
+      /* ================= DATA FETCHERS ================= */
       async function fetchServerTariffs(showMsg = false) {
         if (!navigator.onLine) return;
         try {
@@ -2433,11 +2526,11 @@
         if (state.syncing || !state.session?.token) return;
         if (isSessionExpired(state.session)) { showToast('Сессия истекла', 'error'); logout(true); return; }
         if (!navigator.onLine) { updateSyncIndicator('offline', 'Офлайн'); return; }
+        if (!forceFull && hasPendingLocalWork()) return;
 
         state.syncing = true;
         if (!silent) updateSyncIndicator('syncing', 'Обновление...');
         try {
-          if (state.queue.length > 0) await flushQueue();
           state.pollCount += 1;
           const doFull = forceFull || !state.lastServerTime || (state.pollCount % 4 === 0);
           const reqData = doFull
@@ -2445,6 +2538,7 @@
             : { updatedAfter: state.lastServerTime, includeCancelled: true };
 
           const res = await apiPost('list_bookings', reqData);
+          if (hasPendingLocalWork()) return; // Do not overwrite newer optimistic edits
           if (res && res.ok && Array.isArray(res.data?.bookings)) {
             const incoming = res.data.bookings.map(normalizeBooking).filter(b => b.id && b.date);
             if (state.knownBookingIds.size > 0 && isAdminOrOwner()) {
@@ -2491,17 +2585,27 @@
         sendBrowserNotification('SAQ — Новая заявка', `${b.cabinName}, ${b.date} ${b.startTime}`);
       }
 
-      /* ================= KDS QUEUE & WAITER ALERTS (REAL-TIME POLLING) ================= */
+      /* ================= KDS QUEUE & WAITER ALERTS ================= */
+      function matchesKdsFilter(station) {
+        const f = state.kdsStationFilter;
+        if (f === 'all') return true;
+        if (f === 'kitchen_bar') return station === 'kitchen' || station === 'bar';
+        return station === f;
+      }
+
       async function pollKdsQueue(force = false) {
         if (!navigator.onLine || !state.session?.token) return;
+        if (!force && hasPendingLocalWork()) return;
         const role = userRole();
-        const station = (['kitchen', 'bar', 'laundry', 'service'].includes(role)) ? role : 'all';
+        // Объединённый запрос для ролей kitchen / bar -> запрашиваем сразу оба цеха
+        const stationParam = isKitchenBarRole() ? 'kitchen,bar' : (role === 'laundry' || role === 'service') ? role : '';
         try {
           const res = await apiPost('get_kds_queue', {
-            station: station === 'all' ? '' : station,
+            station: stationParam,
+            stations: isKitchenBarRole() ? ['kitchen', 'bar'] : undefined,
             sinceVersion: force ? '' : state.kdsVersion
           });
-          if (!res || !res.ok) return;
+          if (!res || !res.ok || (!force && hasPendingLocalWork())) return;
           const d = res.data || {};
           if (d.kdsVersion) state.kdsVersion = String(d.kdsVersion);
           const nowHM = getAlmatyNowHM();
@@ -2510,7 +2614,6 @@
           if (d.unchanged) return;
 
           const tickets = Array.isArray(d.tickets) ? d.tickets : [];
-          // Detect brand-new incoming tickets for sound alert
           if (state.knownKdsTicketIds.size > 0) {
             const fresh = tickets.filter(t => !state.knownKdsTicketIds.has(t.ticketId) && (t.kdsStatus === 'sent' || t.kdsStatus === 'scheduled'));
             if (fresh.length > 0 && ['kitchen', 'bar', 'laundry', 'service'].includes(role)) {
@@ -2526,10 +2629,10 @@
       }
 
       async function pollWaiterAlerts() {
-        if (!navigator.onLine || !state.session?.token) return;
+        if (!navigator.onLine || !state.session?.token || hasPendingLocalWork()) return;
         try {
           const res = await apiPost('get_waiter_alerts', {});
-          if (!res || !res.ok) return;
+          if (!res || !res.ok || hasPendingLocalWork()) return;
           const alerts = Array.isArray(res.data?.alerts) ? res.data.alerts : (Array.isArray(res.data?.items) ? res.data.items : []);
           const newReady = alerts.filter(a => !state.knownReadyAlertIds.has(a.itemId || a.ticketId));
           if (newReady.length > 0 && state.knownReadyAlertIds.size > 0) {
@@ -2579,33 +2682,51 @@
         }
       }
 
-      async function markKdsStatus({ ticketId, itemId, status, assignedTo }) {
-        try {
-          const res = await apiPost('update_kds_status', { ticketId, itemId, status, assignedTo });
-          if (res && res.ok) {
-            if (status === 'served') {
-              state.waiterAlerts = state.waiterAlerts.filter(a => (itemId ? a.itemId !== itemId : a.ticketId !== ticketId));
-              renderWaiterReadyBanners();
-            }
-            pollKdsQueue(true);
-            if (isAdminOrOwner() || userRole() === 'waiter') syncBookings(true, false);
-            showToast(`Статус: ${KDS_STATUS_LABELS[status] || status}`, 'ok');
-          } else {
-            showToast(res?.message || 'Ошибка смены статуса', 'error');
+      /* === 0 MS OPTIMISTIC KDS STATUS UPDATE === */
+      function markKdsStatus({ ticketId, itemId, status, assignedTo }) {
+        // Защита от двойного нажатия: если статус уже установлен — выходим мгновенно
+        if (ticketId) {
+          const t = state.kdsTickets.find(x => x.ticketId === ticketId);
+          if (t) {
+            if (t.kdsStatus === status) return;
+            t.kdsStatus = status;
           }
-        } catch (e) {
-          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
         }
+        if (status === 'served') {
+          state.waiterAlerts = state.waiterAlerts.filter(a => (itemId ? a.itemId !== itemId : a.ticketId !== ticketId));
+          // Также сразу обновим бейдж в чеке дома
+          state.bookings.forEach(b => {
+            b.posItems.forEach(i => {
+              if ((itemId && i.itemId === itemId) || (ticketId && i.ticketId === ticketId)) i.kdsStatus = 'served';
+            });
+          });
+        } else if (ticketId) {
+          state.bookings.forEach(b => {
+            b.posItems.forEach(i => { if (i.ticketId === ticketId) i.kdsStatus = status; });
+          });
+        }
+
+        // Мгновенная перерисовка (0 мс)
+        renderKdsViews();
+        renderWaiterReadyBanners();
+        if (state.activeTab === 'waiter') {
+          const selB = state.bookings.find(b => b.id === state.waiterBookingId);
+          renderWaiterSentList(selB);
+        }
+        updateNavBadges();
+
+        // Фоновая отправка через последовательную очередь
+        enqueueMutation('update_kds_status', { ticketId, itemId, status, assignedTo });
       }
 
       /* ================= HOUSE TASKS & LAUNDRY ================= */
       async function fetchHouseTasks() {
-        if (!navigator.onLine || !state.session?.token) return;
+        if (!navigator.onLine || !state.session?.token || hasPendingLocalWork()) return;
         const role = userRole();
         const dept = (role === 'laundry' || role === 'service') ? role : '';
         try {
           const res = await apiPost('get_house_tasks', { date: state.selectedDate, department: dept });
-          if (!res || !res.ok) return;
+          if (!res || !res.ok || hasPendingLocalWork()) return;
           const d = res.data || {};
           if (Array.isArray(d.tasks)) state.houseTasks = d.tasks;
           if (d.houses && typeof d.houses === 'object') {
@@ -2628,25 +2749,24 @@
         } catch (e) {}
       }
 
-      async function updateHouseTaskStatus(taskId, status) {
-        const idx = state.houseTasks.findIndex(t => t.taskId === taskId);
-        if (idx !== -1) state.houseTasks[idx].status = status;
+      /* === 0 MS OPTIMISTIC HOUSE TASK UPDATE === */
+      function updateHouseTaskStatus(taskId, status) {
+        const t = state.houseTasks.find(x => x.taskId === taskId);
+        if (!t || t.status === status) return; // Защита от двойного нажатия
+        t.status = status;
+        t.assignedTo = state.session?.actorName || '';
+        if (t.department === 'laundry' && t.cabinId) {
+          const cid = normalizeHouseId(t.cabinId);
+          state.houseStatuses[cid] = status === 'done' ? 'ready' : 'cleaning';
+        }
         renderLaundryView();
         renderServiceView();
-        try {
-          const res = await apiPost('update_house_task', {
-            taskId, status, assignedTo: state.session?.staffId || state.session?.actorName || ''
-          });
-          if (res && res.ok) {
-            showToast('Задача обновлена', 'ok');
-            fetchHouseTasks();
-          } else {
-            showToast(res?.message || 'Ошибка обновления задачи', 'error');
-            fetchHouseTasks();
-          }
-        } catch (e) {
-          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
-        }
+        if (state.activeTab === 'gantt') renderGanttAndKpi();
+        updateNavBadges();
+
+        enqueueMutation('update_house_task', {
+          taskId, status, assignedTo: state.session?.staffId || state.session?.actorName || ''
+        });
       }
 
       async function submitLaundryMove() {
@@ -2664,15 +2784,10 @@
             if (Array.isArray(res.data?.balances)) state.laundryBalances = res.data.balances;
             document.getElementById('lmReason').value = '';
             renderLaundryBalanceTable();
-            showToast('Движение текстиля проведено', 'ok');
-          } else {
-            showToast(res?.message || 'Ошибка операции', 'error');
-          }
-        } catch (e) {
-          if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error');
-        } finally {
-          btn.disabled = false;
-        }
+            showToast('Проведено', 'ok');
+          } else showToast(res?.message || 'Ошибка операции', 'error');
+        } catch (e) { if (e.message !== 'unauthorized') showToast('Нет связи с сервером', 'error'); }
+        finally { btn.disabled = false; }
       }
 
       /* ================= NAV BADGES & RENDER ALL ================= */
@@ -2681,7 +2796,7 @@
         const setB = (id, n) => { const el = document.getElementById(id); if (!el) return; el.textContent = n; el.classList.toggle('hidden', !n); };
         setB('navNewBadge', newBookings);
         setB('navWaiterBadge', state.waiterAlerts.length);
-        const activeKds = state.kdsTickets.filter(t => ['sent', 'cooking'].includes(t.kdsStatus) && (state.kdsStationFilter === 'all' || t.station === state.kdsStationFilter)).length;
+        const activeKds = state.kdsTickets.filter(t => ['sent', 'cooking', 'scheduled'].includes(t.kdsStatus) && matchesKdsFilter(t.station)).length;
         setB('navKdsBadge', activeKds);
         const laundryPending = state.houseTasks.filter(t => t.department === 'laundry' && t.status !== 'done').length +
           state.kdsTickets.filter(t => t.station === 'laundry' && ['sent', 'cooking'].includes(t.kdsStatus)).length;
@@ -2858,7 +2973,7 @@
           </div>`;
       }
 
-      /* ================= TAB 2: WAITER (MOBILE-FIRST POS) ================= */
+      /* ================= TAB 2: WAITER (0 MS MOBILE POS) ================= */
       function getTodayActiveBookingsByHouse() {
         const today = getAlmatyTodayIso();
         const { h } = getAlmatyNowHM();
@@ -2925,10 +3040,7 @@
         if (isCustom) return;
 
         const items = state.catalog.filter(i => i.active && i.category === state.waiterCat).sort((a, b) => a.sortOrder - b.sortOrder);
-        if (!items.length) {
-          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:18px;">Нет доступных позиций</div>`;
-          return;
-        }
+        if (!items.length) { grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:18px;">Нет доступных позиций</div>`; return; }
         grid.innerHTML = items.map(item => `
           <button type="button" class="pos-tile" data-wsku="${escapeHtml(item.sku)}">
             <span class="pos-tile-name">${escapeHtml(item.name)}</span>
@@ -2937,14 +3049,11 @@
               ${item.trackStock ? `<span class="pos-tile-stock num ${item.stockQty <= 5 ? 'low' : ''}">${item.stockQty} ${escapeHtml(item.unit)}</span>` : ''}
             </span>
           </button>`).join('');
-
-        grid.querySelectorAll('[data-wsku]').forEach(btn => {
-          btn.onclick = () => addToWaiterDraft(btn.dataset.wsku);
-        });
+        grid.querySelectorAll('[data-wsku]').forEach(btn => { btn.onclick = () => addToWaiterDraft(btn.dataset.wsku); });
       }
 
       function addToWaiterDraft(sku) {
-        if (!state.waiterBookingId) return showToast('Сначала выберите активный дом сверху', 'error');
+        if (!state.waiterBookingId) return showToast('Выберите активный дом сверху', 'error');
         const item = state.catalog.find(x => x.sku === sku);
         if (!item) return;
         const existing = state.waiterDraft.find(x => x.sku === sku && x.sku !== 'CUSTOM');
@@ -2954,7 +3063,7 @@
       }
 
       function addCustomToWaiterDraft() {
-        if (!state.waiterBookingId) return showToast('Сначала выберите активный дом', 'error');
+        if (!state.waiterBookingId) return showToast('Выберите активный дом', 'error');
         const name = document.getElementById('waiterCustomName').value.trim();
         const price = Math.max(0, Number(document.getElementById('waiterCustomPrice').value) || 0);
         const category = document.getElementById('waiterCustomCat').value;
@@ -2975,7 +3084,7 @@
         document.getElementById('btnWaiterSend').disabled = !totalQty || !state.waiterBookingId;
 
         if (!state.waiterDraft.length) {
-          list.innerHTML = `<div style="text-align:center;color:var(--ink-muted);padding:14px;font-size:12.5px;">Нажимайте на плитки слева — позиции появятся здесь</div>`;
+          list.innerHTML = `<div style="text-align:center;color:var(--ink-muted);padding:14px;font-size:12.5px;">Нажимайте на плитки слева</div>`;
           return;
         }
         list.innerHTML = state.waiterDraft.map((d, idx) => `
@@ -2991,7 +3100,6 @@
             </div>
             <div class="num" style="min-width:68px;text-align:right;font-weight:600;font-size:13px;">${fmtMoney(d.qty * d.unitPrice)}</div>
           </div>`).join('');
-
         list.querySelectorAll('[data-dstep]').forEach(btn => {
           btn.onclick = () => {
             const idx = Number(btn.dataset.didx);
@@ -3002,54 +3110,48 @@
         });
       }
 
-      async function sendWaiterTicket() {
+      /* === 0 MS OPTIMISTIC WAITER SEND === */
+      function sendWaiterTicket() {
         const b = state.bookings.find(x => x.id === state.waiterBookingId);
         if (!b || !state.waiterDraft.length) return;
 
         const serveAt = state.waiterCourse === 'by_time' ? document.getElementById('waiterServeAt').value : '';
         const modifiers = Array.from(state.waiterMods).join(', ');
         const note = document.getElementById('waiterOrderNote').value.trim();
+        const nowIso = new Date().toISOString();
+        const localTktId = 'TKT-LOC-' + Date.now().toString().slice(-4);
+        const draftCopy = state.waiterDraft.map(d => ({ ...d }));
 
+        // 1. Мгновенно добавляем позиции в чек дома (0 мс)
+        draftCopy.forEach((d, idx) => {
+          b.posItems.push(normalizePosItem({
+            itemId: `TMP-${Date.now()}-${idx}`,
+            bookingId: b.id, sku: d.sku, name: d.name, category: d.category, station: d.station,
+            qty: d.qty, unitPrice: d.unitPrice, lineTotal: d.qty * d.unitPrice,
+            status: 'active', ticketId: localTktId, kdsStatus: serveAt ? 'scheduled' : 'sent',
+            course: state.waiterCourse, serveAt, modifiers, note, addedAt: nowIso
+          }));
+          const catItem = state.catalog.find(c => c.sku === d.sku);
+          if (catItem && catItem.trackStock) catItem.stockQty = Math.max(0, catItem.stockQty - d.qty);
+        });
+        recalcLocalBookingPosTotals(b);
+        saveJson(STORE_KEYS.bookings, state.bookings);
+
+        // 2. Очищаем черновик и мгновенно обновляем экран
         const payload = {
           bookingId: b.id,
           idempotencyKey: 'tkt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          items: state.waiterDraft.map(d => ({
+          items: draftCopy.map(d => ({
             sku: d.sku, name: d.name, price: d.unitPrice, unitPrice: d.unitPrice, category: d.category,
             qty: d.qty, course: state.waiterCourse, serveAt, modifiers, note
           }))
         };
+        clearWaiterDraft();
+        renderWaiterView();
+        showToast('Заказ отправлен на цеха', 'ok');
 
-        const btn = document.getElementById('btnWaiterSend');
-        btn.disabled = true;
-
-        if (!navigator.onLine) {
-          enqueueMutation('send_ticket', payload);
-          clearWaiterDraft();
-          showToast('Офлайн: заказ поставлен в очередь отправки', 'ok');
-          btn.disabled = false;
-          return;
-        }
-
-        try {
-          const res = await apiPost('send_ticket', payload);
-          if (res && res.ok) {
-            if (res.data?.booking) applyServerBookingUpdate(res.data.booking);
-            else syncBookings(true, true);
-            clearWaiterDraft();
-            pollKdsQueue(true);
-            showToast(`Заказ отправлен на цеха (${res.data?.ticketId || 'OK'})`, 'ok');
-          } else {
-            showToast(res?.message || 'Ошибка отправки заказа', 'error');
-          }
-        } catch (e) {
-          if (e.message !== 'unauthorized') {
-            enqueueMutation('send_ticket', payload);
-            clearWaiterDraft();
-            showToast('Слабая сеть — заказ в очереди автоотправки', 'info');
-          }
-        } finally {
-          btn.disabled = false;
-        }
+        // 3. Отправка на сервер в фоне через FIFO очередь
+        enqueueMutation('send_ticket', payload);
       }
 
       function clearWaiterDraft() {
@@ -3085,7 +3187,7 @@
           </div>`;
       }
 
-      /* ================= TAB 3: KDS (KITCHEN / BAR / LAUNDRY / SERVICE) ================= */
+      /* ================= TAB 3: KDS (UNIFIED KITCHEN + BAR) ================= */
       function buildKdsTicketCardHtml(t, allowClaim = false) {
         const sentMs = Date.parse(t.sentAt || '');
         const elapsedMin = isNaN(sentMs) ? 0 : Math.max(0, Math.floor((Date.now() - sentMs) / 60000));
@@ -3093,16 +3195,20 @@
         const slaCls = elapsedMin >= sla ? 'sla-late' : (elapsedMin >= sla * 0.75 ? 'sla-warn' : 'sla-ok');
         const timerCls = elapsedMin >= sla ? 'late' : (elapsedMin >= sla * 0.75 ? 'warn' : '');
         const items = Array.isArray(t.items) ? t.items : [];
+        const stationBadgeCls = t.station === 'bar' ? 'badge-cooking' : 'badge-regular';
 
         return `
           <div class="kds-card ${slaCls} st-${escapeHtml(t.kdsStatus)}">
             <div class="kds-card-head">
               <div>
-                <div class="kds-house">${escapeHtml(t.cabinName || getHouseName(t.cabinId))}</div>
+                <div style="display:flex;align-items:center;gap:7px;">
+                  <span class="kds-house">${escapeHtml(t.cabinName || getHouseName(t.cabinId))}</span>
+                  <span class="badge ${stationBadgeCls}">${STATION_LABELS[t.station] || t.station}</span>
+                </div>
                 <div class="kds-meta">
-                  ${escapeHtml(t.ticketId || '')} • ${STATION_LABELS[t.station] || t.station}
+                  ${escapeHtml(t.ticketId || '')}
                   ${t.guests ? `• ${t.guests} г.` : ''}
-                  ${t.serveAt ? `• <strong>Подача ${escapeHtml(t.serveAt)}</strong>` : ''}
+                  ${t.serveAt ? `• <strong>Подать ${escapeHtml(t.serveAt)}</strong>` : ''}
                   ${t.course && t.course !== 'asap' ? `• Курс ${escapeHtml(t.course)}` : ''}
                 </div>
               </div>
@@ -3152,10 +3258,8 @@
       }
 
       function renderKdsViews() {
-        // 1. Main KDS tab (Kitchen / Bar / All)
         const filtered = state.kdsTickets.filter(t =>
-          t.kdsStatus !== 'served' && t.kdsStatus !== 'voided' &&
-          (state.kdsStationFilter === 'all' || t.station === state.kdsStationFilter)
+          t.kdsStatus !== 'served' && t.kdsStatus !== 'voided' && matchesKdsFilter(t.station)
         );
         document.getElementById('kdsCountLabel').textContent = `${filtered.length} тикетов`;
         const grid = document.getElementById('kdsGrid');
@@ -3166,7 +3270,6 @@
           bindKdsContainerActions(grid);
         }
 
-        // 2. Laundry tickets sub-tab
         const lGrid = document.getElementById('laundryTicketsGrid');
         const lTickets = state.kdsTickets.filter(t => t.station === 'laundry' && t.kdsStatus !== 'served' && t.kdsStatus !== 'voided');
         lGrid.innerHTML = lTickets.length
@@ -3174,7 +3277,6 @@
           : `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:28px;">Заказов на выдачу текстиля нет</div>`;
         bindKdsContainerActions(lGrid);
 
-        // 3. Service tickets sub-tab (parmasters / brooms)
         const sGrid = document.getElementById('serviceTicketsGrid');
         const sTickets = state.kdsTickets.filter(t => t.station === 'service' && t.kdsStatus !== 'served' && t.kdsStatus !== 'voided');
         sGrid.innerHTML = sTickets.length
@@ -3183,9 +3285,8 @@
         bindKdsContainerActions(sGrid);
       }
 
-      /* ================= TAB 4 & 5: LAUNDRY & SERVICE TASKS ================= */
+      /* ================= TAB 4 & 5: LAUNDRY & SERVICE ================= */
       function renderLaundryView() {
-        // House cards
         const hkWrap = document.getElementById('laundryHouseCards');
         hkWrap.innerHTML = ACTIVE_HOUSES.map(h => {
           const st = state.houseStatuses[h.id] || 'clean';
@@ -3208,21 +3309,19 @@
           btn.onclick = () => updateHouseTaskStatus(btn.dataset.htId, btn.dataset.htSt);
         });
 
-        // Laundry tasks list
         const tasks = state.houseTasks.filter(t => t.department === 'laundry');
         const listEl = document.getElementById('laundryTasksList');
-        listEl.innerHTML = tasks.length ? tasks.map(renderHouseTaskCardHtml).join('') : `<div style="color:var(--ink-muted);font-size:13px;">Задач прачки на выбранную дату нет</div>`;
+        listEl.innerHTML = tasks.length ? tasks.map(renderHouseTaskCardHtml).join('') : `<div style="color:var(--ink-muted);font-size:13px;">Задач прачки нет</div>`;
         listEl.querySelectorAll('[data-ht-id]').forEach(btn => {
           btn.onclick = () => updateHouseTaskStatus(btn.dataset.htId, btn.dataset.htSt);
         });
-
         renderLaundryBalanceTable();
       }
 
       function renderLaundryBalanceTable() {
         const tbody = document.getElementById('laundryBalanceTable');
         if (!state.laundryBalances.length) {
-          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-muted);padding:18px;">Проведите первую операцию слева для отображения баланса</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-muted);padding:18px;">Проведите операцию слева для расчёта баланса</td></tr>`;
           return;
         }
         tbody.innerHTML = state.laundryBalances.map(r => `
@@ -3238,7 +3337,7 @@
       function renderServiceView() {
         const tasks = state.houseTasks.filter(t => t.department === 'service');
         const listEl = document.getElementById('serviceTasksList');
-        listEl.innerHTML = tasks.length ? tasks.map(renderHouseTaskCardHtml).join('') : `<div class="panel" style="text-align:center;color:var(--ink-muted);padding:26px;">Задач по растопке и чанам на сегодня нет</div>`;
+        listEl.innerHTML = tasks.length ? tasks.map(renderHouseTaskCardHtml).join('') : `<div class="panel" style="text-align:center;color:var(--ink-muted);padding:26px;">Задач по растопке и чанам нет</div>`;
         listEl.querySelectorAll('[data-ht-id]').forEach(btn => {
           btn.onclick = () => updateHouseTaskStatus(btn.dataset.htId, btn.dataset.htSt);
         });
@@ -3527,12 +3626,7 @@
           if (rawQty === '') return;
           const qty = Number(rawQty);
           if (type !== 'inventory' && qty <= 0) return;
-          items.push({
-            targetType: 'catalog',
-            targetId: tr.dataset.stSku,
-            qty,
-            unitCost: Number(tr.querySelector('.stock-cost-in').value) || 0
-          });
+          items.push({ targetType: 'catalog', targetId: tr.dataset.stSku, qty, unitCost: Number(tr.querySelector('.stock-cost-in').value) || 0 });
         });
         if (!items.length) return showToast('Введите количество хотя бы по одной позиции', 'error');
 
@@ -3558,21 +3652,14 @@
         const comment = document.getElementById('expComment').value.trim();
         if (amount <= 0) return showToast('Введите сумму расхода', 'error');
 
-        const btn = document.getElementById('btnAddExpense');
-        btn.disabled = true;
-        try {
-          const res = await apiPost('add_expense', { date, category, amount, paymentMethod, comment });
-          if (res && res.ok) {
-            state.expenses.unshift({ date, category, amount, paymentMethod, comment, actor: state.session?.actorName || '' });
-            state.expenses = state.expenses.slice(0, 60);
-            saveJson(STORE_KEYS.expenses, state.expenses);
-            document.getElementById('expAmount').value = '';
-            document.getElementById('expComment').value = '';
-            renderExpensesList();
-            showToast('Расход записан', 'ok');
-          } else showToast(res?.message || 'Ошибка записи расхода', 'error');
-        } catch (e) { if (e.message !== 'unauthorized') showToast('Нет связи', 'error'); }
-        finally { btn.disabled = false; }
+        state.expenses.unshift({ date, category, amount, paymentMethod, comment, actor: state.session?.actorName || '' });
+        state.expenses = state.expenses.slice(0, 60);
+        saveJson(STORE_KEYS.expenses, state.expenses);
+        document.getElementById('expAmount').value = '';
+        document.getElementById('expComment').value = '';
+        renderExpensesList();
+        showToast('Расход записан', 'ok');
+        enqueueMutation('add_expense', { date, category, amount, paymentMethod, comment });
       }
 
       function renderExpensesList() {
@@ -3625,8 +3712,7 @@
         document.getElementById('expDate').value = document.getElementById('expDate').value || getAlmatyTodayIso();
         renderExpensesList();
         if (!isOwner() || !navigator.onLine || !state.session?.token) return renderFinanceView();
-        const to = getAlmatyTodayIso();
-        const from = addDaysIso(to, -(state.analyticsDays - 1));
+        const to = getAlmatyTodayIso(), from = addDaysIso(to, -(state.analyticsDays - 1));
         try {
           const [pnlRes, anRes, auRes] = await Promise.all([
             apiPost('get_pnl_report', { from, to }),
@@ -3778,6 +3864,7 @@
       }
 
       async function setModalMode(mode) {
+        flushAllPosBatches();
         if (mode === 'pos' && (!state.editingBooking || state.editingBooking.id.startsWith('LOCAL-'))) {
           const ok = await saveBookingFromModal(true);
           if (!ok) return;
@@ -3790,6 +3877,11 @@
         document.getElementById('posView').classList.toggle('hidden', mode !== 'pos');
         document.getElementById('bmSave').classList.toggle('hidden', mode === 'pos');
         if (mode === 'pos') renderPosView(); else updateFinancePreview();
+      }
+
+      function closeBookingModal() {
+        flushAllPosBatches();
+        document.getElementById('bookingModalWrap').classList.add('hidden');
       }
 
       function openBookingModal(booking = null, preset = {}, initialMode = 'booking') {
@@ -4006,9 +4098,10 @@
         showToast(`Бронь ${b.id} удалена`, 'ok');
       }
 
-      /* ================= POS INSIDE BOOKING MODAL ================= */
-      function applyServerBookingUpdate(serverBooking) {
+      /* ================= POS INSIDE BOOKING (SMART TAP BATCHER) ================= */
+      function applyServerBookingUpdate(serverBooking, fromQueue = false) {
         if (!serverBooking) return;
+        if (fromQueue && Object.keys(state.posBatchTimers).length > 0) return;
         const fresh = normalizeBooking(serverBooking);
         const idx = state.bookings.findIndex(x => x.id === fresh.id);
         if (idx !== -1) state.bookings[idx] = fresh; else state.bookings.push(fresh);
@@ -4060,37 +4153,63 @@
         grid.querySelectorAll('.pos-tile').forEach(btn => { btn.onclick = () => addPosItemFromCatalog(btn.dataset.sku); });
       }
 
-      async function addPosItemFromCatalog(sku) {
+      function flushPosBatchFor(bookingId) {
+        if (state.posBatchTimers[bookingId]) {
+          clearTimeout(state.posBatchTimers[bookingId]);
+          delete state.posBatchTimers[bookingId];
+        }
+        const map = state.posBatchItems[bookingId];
+        if (!map || !map.size) return;
+        const items = Array.from(map.values());
+        delete state.posBatchItems[bookingId];
+
+        enqueueMutation('send_ticket', {
+          bookingId,
+          idempotencyKey: 'posb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          items
+        });
+      }
+
+      function flushAllPosBatches() {
+        Object.keys(state.posBatchItems).forEach(flushPosBatchFor);
+      }
+
+      /* === 0 MS TAP + 450 MS SMART BATCHING === */
+      function addPosItemFromCatalog(sku) {
         const b = state.editingBooking;
         const catItem = state.catalog.find(x => x.sku === sku);
         if (!b || !catItem) return;
-        const snap = JSON.stringify(b);
-        b.posItems.push(normalizePosItem({
-          itemId: 'TMP-' + Date.now(), bookingId: b.id, sku: catItem.sku, name: catItem.name,
-          category: catItem.category, station: catItem.station, qty: 1, unitPrice: catItem.price,
-          lineTotal: catItem.price, status: 'active', kdsStatus: 'sent', addedAt: new Date().toISOString()
-        }));
-        if (catItem.trackStock && catItem.stockQty > 0) catItem.stockQty -= 1;
-        recalcLocalBookingPosTotals(b); renderPosView(); updateFinancePreview();
 
-        try {
-          const res = await apiPost('send_ticket', {
-            bookingId: b.id, idempotencyKey: 'pos_' + Date.now(),
-            items: [{ sku: catItem.sku, qty: 1, course: 'asap' }]
-          });
-          if (res && res.ok) {
-            if (res.data?.booking) applyServerBookingUpdate(res.data.booking); else syncBookings(true, true);
-            pollKdsQueue(true);
-          } else {
-            // Fallback to v2.3 add_order_item if send_ticket not supported
-            const r2 = await apiPost('add_order_item', { bookingId: b.id, sku: catItem.sku, qty: 1 });
-            if (r2 && r2.ok) { if (r2.data?.booking) applyServerBookingUpdate(r2.data.booking); else syncBookings(true, true); }
-            else { Object.assign(b, JSON.parse(snap)); if (catItem.trackStock) catItem.stockQty += 1; renderPosView(); showToast(r2?.message || 'Ошибка добавления', 'error'); }
-          }
-        } catch (e) { Object.assign(b, JSON.parse(snap)); if (catItem.trackStock) catItem.stockQty += 1; renderPosView(); }
+        // 1. Оптимистично объединяем в текущей пачке (0 мс)
+        const existingPending = b.posItems.find(i => i.itemId.startsWith('BATCH-') && i.sku === catItem.sku && i.status === 'active');
+        if (existingPending) {
+          existingPending.qty += 1;
+          existingPending.lineTotal = existingPending.qty * existingPending.unitPrice;
+        } else {
+          b.posItems.push(normalizePosItem({
+            itemId: 'BATCH-' + Date.now() + '-' + catItem.sku,
+            bookingId: b.id, sku: catItem.sku, name: catItem.name,
+            category: catItem.category, station: catItem.station, qty: 1, unitPrice: catItem.price,
+            lineTotal: catItem.price, status: 'active', kdsStatus: 'sent', addedAt: new Date().toISOString()
+          }));
+        }
+        if (catItem.trackStock && catItem.stockQty > 0) catItem.stockQty -= 1;
+        recalcLocalBookingPosTotals(b);
+        saveJson(STORE_KEYS.bookings, state.bookings);
+        renderPosView();
+        updateFinancePreview();
+
+        // 2. Складываем в 450мс батч -> 5 тапов = 1 запрос на сервер!
+        if (!state.posBatchItems[b.id]) state.posBatchItems[b.id] = new Map();
+        const prev = state.posBatchItems[b.id].get(catItem.sku);
+        if (prev) prev.qty += 1;
+        else state.posBatchItems[b.id].set(catItem.sku, { sku: catItem.sku, qty: 1, course: 'asap' });
+
+        if (state.posBatchTimers[b.id]) clearTimeout(state.posBatchTimers[b.id]);
+        state.posBatchTimers[b.id] = setTimeout(() => flushPosBatchFor(b.id), POS_BATCH_MS);
       }
 
-      async function addCustomPosItem() {
+      function addCustomPosItem() {
         const b = state.editingBooking;
         if (!b) return;
         const name = document.getElementById('posCustomName').value.trim();
@@ -4098,55 +4217,70 @@
         const category = document.getElementById('posCustomCat').value;
         if (!name || unitPrice <= 0) return showToast('Укажите название и цену', 'error');
 
-        const snap = JSON.stringify(b);
-        b.posItems.push(normalizePosItem({ itemId: 'TMP-' + Date.now(), bookingId: b.id, sku: 'CUSTOM', name, category, qty: 1, unitPrice, lineTotal: unitPrice, status: 'active', kdsStatus: 'sent', addedAt: new Date().toISOString() }));
+        b.posItems.push(normalizePosItem({
+          itemId: 'TMP-' + Date.now(), bookingId: b.id, sku: 'CUSTOM', name, category,
+          qty: 1, unitPrice, lineTotal: unitPrice, status: 'active', kdsStatus: 'sent', addedAt: new Date().toISOString()
+        }));
         recalcLocalBookingPosTotals(b);
-        document.getElementById('posCustomName').value = ''; document.getElementById('posCustomPrice').value = '';
+        document.getElementById('posCustomName').value = '';
+        document.getElementById('posCustomPrice').value = '';
         renderPosView(); updateFinancePreview();
 
-        try {
-          const res = await apiPost('send_ticket', {
-            bookingId: b.id, idempotencyKey: 'posc_' + Date.now(),
-            items: [{ sku: 'CUSTOM', name, category, price: unitPrice, unitPrice, qty: 1, course: 'asap' }]
-          });
-          if (res && res.ok) { if (res.data?.booking) applyServerBookingUpdate(res.data.booking); else syncBookings(true, true); pollKdsQueue(true); }
-          else { Object.assign(b, JSON.parse(snap)); renderPosView(); showToast(res?.message || 'Ошибка', 'error'); }
-        } catch (e) { Object.assign(b, JSON.parse(snap)); renderPosView(); }
+        enqueueMutation('send_ticket', {
+          bookingId: b.id,
+          idempotencyKey: 'posc_' + Date.now(),
+          items: [{ sku: 'CUSTOM', name, category, price: unitPrice, unitPrice, qty: 1, course: 'asap' }]
+        });
       }
 
-      async function stepPosItemQty(itemId, delta) {
+      function stepPosItemQty(itemId, delta) {
         const b = state.editingBooking;
         const item = b?.posItems.find(x => x.itemId === itemId && x.status === 'active');
         if (!item) return;
         if (delta < 0 && !canAdminModifyPosItem(item)) return showToast('Отмена после взятия в работу / 5 мин — через владельца', 'error');
         const nextQty = item.qty + delta;
+
+        // Если позиция ещё в локальном 450мс батче — правим прямо в батче
+        if (itemId.startsWith('BATCH-')) {
+          const map = state.posBatchItems[b.id];
+          if (nextQty <= 0) {
+            b.posItems = b.posItems.filter(x => x.itemId !== itemId);
+            if (map) map.delete(item.sku);
+          } else {
+            item.qty = nextQty; item.lineTotal = item.qty * item.unitPrice;
+            if (map && map.has(item.sku)) map.get(item.sku).qty = nextQty;
+          }
+          recalcLocalBookingPosTotals(b);
+          renderPosItemsList(); renderPosSummary(); updateFinancePreview();
+          return;
+        }
+
         if (nextQty <= 0) { state.posVoidingItemId = itemId; renderPosItemsList(); return; }
 
-        const snap = JSON.stringify(b);
         item.qty = nextQty; item.lineTotal = item.qty * item.unitPrice;
-        recalcLocalBookingPosTotals(b); renderPosItemsList(); renderPosSummary(); updateFinancePreview();
-        try {
-          const res = await apiPost('update_order_item_qty', { bookingId: b.id, itemId, qty: nextQty, delta });
-          if (res && res.ok) { if (res.data?.booking) applyServerBookingUpdate(res.data.booking); else syncBookings(true, true); }
-          else { Object.assign(b, JSON.parse(snap)); renderPosView(); showToast(res?.message || 'Отклонено', 'error'); }
-        } catch (e) { Object.assign(b, JSON.parse(snap)); renderPosView(); }
+        recalcLocalBookingPosTotals(b);
+        renderPosItemsList(); renderPosSummary(); updateFinancePreview();
+
+        if (state.stepDebounceTimers[itemId]) clearTimeout(state.stepDebounceTimers[itemId]);
+        state.stepDebounceTimers[itemId] = setTimeout(() => {
+          delete state.stepDebounceTimers[itemId];
+          enqueueMutation('update_order_item_qty', { bookingId: b.id, itemId, qty: item.qty });
+        }, STEP_DEBOUNCE_MS);
       }
 
-      async function confirmVoidPosItem(itemId, reason) {
+      function confirmVoidPosItem(itemId, reason) {
         const b = state.editingBooking;
         const item = b?.posItems.find(x => x.itemId === itemId);
         const clean = String(reason || '').trim();
         if (!item || !clean) return showToast('Укажите причину отмены', 'error');
         if (!canAdminModifyPosItem(item)) return showToast('Отмена через владельца', 'error');
 
-        const snap = JSON.stringify(b);
         item.status = 'voided'; item.voidReason = clean; item.voidedAt = new Date().toISOString();
-        state.posVoidingItemId = null; recalcLocalBookingPosTotals(b); renderPosView(); updateFinancePreview();
-        try {
-          const res = await apiPost('void_order_item', { bookingId: b.id, itemId, reason: clean });
-          if (res && res.ok) { if (res.data?.booking) applyServerBookingUpdate(res.data.booking); else syncBookings(true, true); pollKdsQueue(true); showToast('Позиция отменена', 'ok'); }
-          else { Object.assign(b, JSON.parse(snap)); renderPosView(); showToast(res?.message || 'Отклонено', 'error'); }
-        } catch (e) { Object.assign(b, JSON.parse(snap)); renderPosView(); }
+        state.posVoidingItemId = null;
+        recalcLocalBookingPosTotals(b);
+        renderPosView(); updateFinancePreview();
+        showToast('Позиция отменена', 'ok');
+        enqueueMutation('void_order_item', { bookingId: b.id, itemId, reason: clean });
       }
 
       async function applyOwnerDiscount() {
@@ -4487,12 +4621,15 @@
             if (/^\d$/.test(e.key)) handlePinKey(e.key);
             if (e.key === 'Backspace') handlePinKey('back');
           } else if (e.key === 'Escape') {
-            ['bookingModalWrap','catalogModalWrap','shiftModalWrap','guestModalWrap'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            closeBookingModal();
+            ['catalogModalWrap','shiftModalWrap','guestModalWrap'].forEach(id => document.getElementById(id).classList.add('hidden'));
           }
         });
 
         document.querySelectorAll('[data-tab]').forEach(btn => { btn.onclick = () => switchTab(btn.dataset.tab); });
         document.getElementById('syncPill').onclick = () => {
+          flushAllPosBatches();
+          flushQueue();
           if (isAdminOrOwner() || userRole() === 'waiter') { syncBookings(false, true); fetchCatalog(false); }
           if (isKdsCapable()) pollKdsQueue(true);
           if (['owner','admin','laundry','service'].includes(userRole())) fetchHouseTasks();
@@ -4540,13 +4677,6 @@
         document.getElementById('btnWaiterPrint80').onclick = () => { const b = state.bookings.find(x => x.id === state.waiterBookingId); if (b) printThermalReceipt80(b); };
 
         // KDS
-        document.querySelectorAll('#kdsStationTabs .filter-chip').forEach(ch => {
-          ch.onclick = () => {
-            state.kdsStationFilter = ch.dataset.station;
-            document.querySelectorAll('#kdsStationTabs .filter-chip').forEach(x => x.classList.toggle('active', x === ch));
-            renderKdsViews(); updateNavBadges();
-          };
-        });
         document.getElementById('kdsSoundToggle').onclick = (e) => { state.kdsSoundOn = !state.kdsSoundOn; e.target.textContent = `Звук: ${state.kdsSoundOn ? 'ВКЛ' : 'ВЫКЛ'}`; };
         document.getElementById('btnKdsRefresh').onclick = () => pollKdsQueue(true);
 
@@ -4617,8 +4747,8 @@
         document.getElementById('btnLoadAudit').onclick = fetchFinanceAndAudit;
 
         // Booking + POS modal
-        document.getElementById('bmClose').onclick = () => document.getElementById('bookingModalWrap').classList.add('hidden');
-        document.getElementById('bmCancel').onclick = () => document.getElementById('bookingModalWrap').classList.add('hidden');
+        document.getElementById('bmClose').onclick = closeBookingModal;
+        document.getElementById('bmCancel').onclick = closeBookingModal;
         document.getElementById('bmSave').onclick = () => saveBookingFromModal(false);
         document.getElementById('btnDeleteBooking').onclick = handleDeleteClick;
         document.getElementById('btnExtendHour').onclick = extendOneHour;
@@ -4667,7 +4797,7 @@
           showToast(p === 'granted' ? 'Уведомления включены' : 'Доступ отклонён', p === 'granted' ? 'ok' : 'error');
         };
         document.getElementById('btnTestSound').onclick = () => playChime('ready');
-        document.getElementById('btnFlushQueue').onclick = flushQueue;
+        document.getElementById('btnFlushQueue').onclick = () => { flushAllPosBatches(); flushQueue(); };
         document.getElementById('btnExportJson').onclick = () => downloadFile(`saq-os-backup-${getAlmatyTodayIso()}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), bookings: state.bookings, catalog: state.catalog }, null, 2), 'application/json');
         document.getElementById('btnExportCsv').onclick = () => {
           const head = ['ID','Дата','Время','Длит','Банный дом','Формат','Гостей','Имя','Телефон','Статус','База','POS','Скидка','Итого','Kaspi','Нал'];
